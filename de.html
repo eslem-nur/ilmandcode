@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://eslem-nur.github.io/official/de.html">
+
+    <!-- Hreflang Alternativen -->
+    <link rel="alternate" hreflang="tr" href="https://eslem-nur.github.io/official/index.html">
+    <link rel="alternate" hreflang="en" href="https://eslem-nur.github.io/official/en.html">
+    <link rel="alternate" hreflang="de" href="https://eslem-nur.github.io/official/de.html">
+    <link rel="alternate" hreflang="fr" href="https://eslem-nur.github.io/official/fr.html">
+    <link rel="alternate" hreflang="ar" href="https://eslem-nur.github.io/official/ar.html">
+    <link rel="alternate" hreflang="x-default" href="https://eslem-nur.github.io/official/de.html">
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Eslem Nur Çetin",
+        "url": "https://eslem-nur.github.io/official/de.html",
+        "sameAs": [
+            "https://github.com/eslem-nur"
+        ],
+        "jobTitle": "Theologiestudentin & Webentwicklerin",
+        "description": "Ilm und Code: Abitur an einer Imam-Hatip-Schule, Studentin der Theologie; Entwicklerin, die moderne Technologien mit islamischen Wissenschaften verbindet.",
+        "knowsLanguage": ["tr", "de", "en", "fr", "ar"],
+        "hasOccupation": {
+            "@type": "Occupation",
+            "name": "Web Developer",
+            "occupationLocation": {
+                "@type": "Country",
+                "name": "Germany"
+            }
+        }
+    }
+    </script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- SEO & Meta-Tags -->
+    <title>Eslem Nur Çetin • Ilm & Code</title>
+    <meta name="description" content="Portfolio von Eslem Nur Çetin - Theologiestudentin und Webentwicklerin. Qur'an-Notizen und digitale Wissensprojekte.">
+    <meta name="keywords" content="Islamische Studien, Webentwicklung, Tafseer, Arabisch, Proton, Eslem Nur Çetin, Digitale Notizen, Portfolio">
+    <meta name="author" content="Eslem Nur Çetin">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Eslem Nur Çetin • Ilm & Code">
+    <meta property="og:description" content="Portfolio der Wissenserwerbin und Entwicklerin. Kostenlose wissenschaftliche Notizen und digitale Anwendungen.">
+    <meta property="og:image" content="https://i.pinimg.com/736x/98/a5/ca/98a5ca07841720013645e7a35330fa02.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://eslem-nur.github.io/official/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+
+    <!-- Font Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" as="style">
+  
+    <!-- PWA Manifest -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/official/PWA/png/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/official/PWA/png/favicon-96x96.png" />
+    <link rel="manifest" href="/official/PWA/manifest/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/official/PWA/svg/favicon.svg" />
+    <link rel="shortcut icon" href="/official/PWA/icon/favicon.ico" />
+
+    <!-- PWA Service Worker Registrierung -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/official/PWA/js-files/sw.js', { scope: '/official/' })
+            .then(reg => console.log('Service Worker erfolgreich registriert!', reg.scope))
+            .catch(err => console.log('Service Worker Registrierung fehlgeschlagen:', err));
+        });
+      }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="png/logo/logo.png" alt="Eslem Nur Çetin" class="site-logo">
+                    ENÇ
+                </a>
+                <div class="nav-controls">
+                    <!-- Sprach-Toggle Button -->
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button class="theme-toggle" onclick="toggleLangMenu()" aria-label="Sprache ändern">
+                            <i class="fa fa-globe" aria-hidden="true"></i>
+                        </button>
+                        <div class="lang-dropdown-menu">
+                            <a href="index.html">Türkçe</a>
+                            <a href="en.html">󠁧󠁢󠁥󠁮󠁧󠁿 English</a>
+                            <a href="de.html">Deutsch</a>
+                            <a href="fr.html">Français</a>
+                            <a href="ar.html">العربية</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="theme-toggle" aria-label="Theme umschalten">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+
+                    <a href="portal.html" class="theme-toggle portal-nav-btn" aria-label="Portal" title="Portal">
+                        <i class="fas fa-user" aria-hidden="true"></i>
+                    </a>
+                    
+                    <!-- Hamburger-Menü -->
+                    <button class="hamburger" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#about" id="nav-about">Über mich</a>
+                    <a href="#skills" id="nav-skills">Fähigkeiten</a>
+                    <a href="projeler/de.html" id="nav-projects">Projekte</a>
+                    <a href="hizmet/de.html" id="nav-services">Service</a>
+                    <a href="shop/de.html" id="nav-shop">Shop</a>
+                    <a href="#contact" id="nav-contact">Kontakt</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="basmala-hero" aria-label="Bismillah">بسم الله الرحمن الرحيم</div>
+            <h1>Wissenssuchende,<br><span class="gradient-text">die Code schreibt</span></h1>
+            <p class="hero-subtitle">Abiturientin einer Imam-Hatip-Schule und Erstsemesterin der Theologie; eine Entwicklerin, die moderne Technologien mit islamischen Wissenschaften verbinden möchte.</p>
+            <div class="hero-badges">
+                <span class="badge">Koran</span>
+                <span class="badge">Arabisch</span>
+                <span class="badge">Tafseer</span>
+                <span class="badge">HTML/CSS</span>
+                <span class="badge">Webentwicklung</span>
+            </div>
+            <div class="hero-actions">
+                <a href="projeler/de.html" class="btn-primary">Meine Projekte ansehen</a>
+                <a href="assets/CV-DE.html" class="btn-cv" target="_blank" rel="noopener noreferrer" aria-label="Meinen Lebenslauf ansehen"> 
+                    <i class="fas fa-file-pdf"></i> CV herunterladen
+                </a>
+                <button id="installBtn" class="btn-install" style="display:none;">
+        <i class="fas fa-download"></i> App installieren
+    </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÜBER MICH -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Über mich</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><span class="arabic-text">السلام عليكم ورحمة الله وبركاته</span> Ich bin Eslem Nur. Ich versuche, Wissen mit meinem Herzen zu verbinden und Code mit meinem Geist. Während meiner Ausbildung an der Imam-Hatip-Oberschule habe ich islamische Grundlagen erworben, die ich an der theologischen Fakultät, mit Allahs Erlaubnis, vertiefen und Wege finden möchte, sie in der heutigen digitalen Welt zu teilen.</p>
+                    <p>Als sowohl <strong>Wissenssuchende</strong> (Theologiestudentin) als auch <strong>sich weiterentwickelnde</strong> Entwicklerin strebe ich danach, sinnvolle digitale Werke mit modernen Webtechnologien zu schaffen.</p>
+                    <p><strong class="underline">Mein Ziel:</strong><span class="arabic-text-small">إن شاء الله</span> Wissen nicht nur auf Papier zu belassen, sondern es in der digitalen Welt zu verbreiten und Technologie auf dem Weg des Guten einzusetzen.</p>
+                </div>
+                <div class="about-visual">
+                    <div class="icon-box">✿</div>
+                    <h3 class="about-visual-title">Ilm & Technologie</h3>
+                    <p class="about-visual-text">Nach dem Gebet "Oh Allah, mehre mein Wissen" versuche ich, diese Welt und das Jenseits zu gewinnen, indem ich jeden Tag etwas Neues lerne.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FÄHIGKEITEN -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">Meine Fähigkeiten</h2>
+            
+            <div class="tab-controls">
+                <button class="tab-btn skill-tab-btn active" tabindex="0" onclick="switchSkillTab('yetenekler')" aria-selected="true">Fähigkeiten</button>
+                <button class="tab-btn skill-tab-btn" tabindex="0" onclick="switchSkillTab('sertifika')" aria-selected="false">Zertifikate</button>
+            </div>
+
+            <!-- Fähigkeiten Inhalt -->
+            <div id="group-yetenekler" class="skill-group active">
+                <div class="skills-container">
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">📖</div>
+                            <div class="skill-title">Islamische Studien</div>
+                        </div>
+                        <ul class="skill-list">
+                            <li>Tafseer und Übersetzungslesen</li>
+                            <li>Arabisch Grammatik</li>
+                            <li>Tajwid-Regeln</li>
+                            <li>Hadith und Fiqh Grundlagen</li>
+                            <li>Islamische Geschichte</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">💻</div>
+                            <div class="skill-title">Software & Design</div>
+                        </div>
+                        <ul class="skill-list">
+                            <li>HTML5 & CSS3 (Semantisch & Responsiv)</li>
+                            <li>JavaScript (Grundniveau)</li>
+                            <li>Webdesign (UI/UX)</li>
+                            <li>Digitale Notenverwaltung</li>
+                            <li>Dateiformate (PDF, EPUB)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">🌸</div>
+                            <div class="skill-title">Persönliche Eigenschaften</div>
+                        </div>
+                        <ul class="skill-list">
+                            <li>Systematische Arbeit</li>
+                            <li>Forschung & Analyse</li>
+                            <li>Digitale Inhaltsproduktion</li>
+                            <li>Zeitmanagement</li>
+                            <li>Familien- und Gemeinschaftsprojekte</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zertifikate Inhalt -->
+            <div id="group-sertifika" class="skill-group hidden">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="png/sertifika/Python.webp" alt="Python Programmierzertifikat" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Python-Zertifikat</div>
+                            <p class="project-desc">Von freeCodeCamp im Jahr 2025 aktualisiertes Lehrplanprogramm, das fortgeschrittene Python-Programmierung, Datenstrukturen und moderne Softwareentwicklungsprinzipien umfasst, projektbasiert und durch Prüfung bestätigtes Kompetenzzertifikat.</p>
+                            <a href="https://drive.proton.me/urls/43SXAYP9SM#pdByWAIoVSRZ" target="_blank" rel="noopener noreferrer" class="btn-outline">Zertifikat ansehen</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="png/sertifika/csharp.webp" alt="C# Programmierzertifikat" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">C#-Zertifikat</div>
+                            <p class="project-desc">In Zusammenarbeit mit Microsoft entwickelt, abdeckend die grundlegende Syntax der C#-Programmiersprache, Datenstrukturen, Steuermechanismen und Debugging-Prozesse, 35-stündige praktische Schulung und durch Prüfung bestätigtes Kompetenzzertifikat.</p>
+                            <a href="https://drive.proton.me/urls/N4SDZPR7Y4#neLvaileRg2a" target="_blank" rel="noopener noreferrer" class="btn-outline">Zertifikat ansehen</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="png/sertifika/css-html-js.webp" alt="Frontend Development Zertifizierungen" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Frontend Development</div>
+        <p class="project-desc">Drei aufeinanderfolgende Zertifizierungen: Responsive Web Design (HTML5, CSS3, Flexbox, Grid), JavaScript Algorithms & Data Structures (ES6+, OOP, funktionale Programmierung) und Front End Development Libraries (Bootstrap, jQuery, Sass, React, Redux). Enthält 15+ Zertifizierungsprojekte zur Entwicklung responsiver, zugänglicher Anwendungen.</p>
+        <a href="https://drive.proton.me/urls/A9P2AHZ0S8#3ZR4AqdkmRob" target="_blank" rel="noopener noreferrer" class="btn-outline">Zertifikate Ansehen</a>
+    </div>
+</div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://plus.unsplash.com/premium_photo-1685086785054-d047cdc0e525?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Englisch B1 Zertifikat" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Englisch für Entwickler (B1)</div>
+                            <p class="project-desc">Speziell für Softwareentwickler erstellt, bescheinigt Englischkenntnisse (Niveau B1) erforderlich zum Lesen technischer Dokumentation, internationaler Teamkommunikation und Vorstellungsgespräche, berufsorientiertes Fachterminologie-Zertifikat.</p>
+                            <a href="https://drive.proton.me/urls/ZDY4YH3J94#6MEwomoWjkB6" target="_blank" rel="noopener noreferrer" class="btn-outline">Zertifikat ansehen</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="png/sertifika/Canva.webp" alt="Canva Zertifikate" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Design & UI/UX Grundlagen</div>
+                            <p class="project-desc">Bescheinigt Expertise in Farblehre, Typografie und Layoutprinzipien nach Canva Design School-Lehrplan; verschiedene Formatprojekte produzierend wie Logo-Entwürfe, Social-Media-Inhalte, Infografiken und professionelle Präsentationen zur Beweisführung moderner visueller Kommunikationslösungen.</p>
+                            <a href="https://drive.proton.me/urls/RXP92H17R0#6uhkNEGDMhJC" target="_blank" rel="noopener noreferrer" class="btn-outline">Zertifikat ansehen</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJEKTE - TEASER -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Meine Projekte</h2>
+            <p class="section-description">
+                Kostenlose digitale Notizen und Webprojekte, die ich vorbereitet habe. Ich teile sie alle mit der Absicht fortwährender Wohltätigkeit.
+            </p>
+
+            <!-- TEASER: Alle Projekte jetzt auf separater Seite -->
+            <div class="card" style="text-align: center; padding: 40px;">
+                <div class="icon-box" style="font-size: 3rem; margin-bottom: 20px;">📚</div>
+                <h3 style="margin-bottom: 15px;">Digitale Ilm-Projektsammlung</h3>
+                <p style="margin-bottom: 30px; color: var(--text-secondary);">
+                    Von Qur'an-Anwendungen bis digitaler Dhikr-Zähler, von Arabisch-Lernwerkzeugen bis Wissensverfolgungssystemen — 
+                    Ich habe Projekte aus einem breiten Spektrum vorbereitet. Jedes wird kostenlos angeboten, um Wissensverteilung zu erleichtern.
+                </p>
+                <div class="hero-actions">
+                    <a href="projeler/de.html" class="btn-primary">
+                        <i class="fas fa-folder-open" style="margin-right: 8px;"></i>
+                        Alle Projekte ansehen
+                    </a>
+                    <a href="de/nur-kuran-de.html" class="btn-outline">
+                        <i class="fas fa-quran" style="margin-right: 8px;"></i>
+                        Qur'an-App öffnen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP TEASER -->
+    <section id="shop" class="section" >
+        <div class="container">
+            <h2 class="section-title">Shop</h2>
+            <p class="section-description">
+                Sie finden hier meine digitalen Produkte und handgefertigte Kalligrafiewerke.
+            </p>
+
+            <!-- TEASER: Shop jetzt auf separater Seite -->
+            <div class="card" style="text-align: center; padding: 40px;">
+                <div class="icon-box" style="font-size: 3rem; margin-bottom: 20px;">🛍️</div>
+                <h3 style="margin-bottom: 15px;">Digitale Notizbücher & Kalligrafiekunst</h3>
+                <p style="margin-bottom: 30px; color: var(--text-secondary);">
+                    Spezielle digitale Notizbücher für GoodNotes, PDF-Vorlagen und personalisierte Leinwanddrucke. 
+                    Jedes Produkt wurde sorgfältig zubereitet, um Ihre Ilm-Reise zu unterstützen.
+                </p>
+                <div class="hero-actions">
+                    <a href="shop/de.html" class="btn-primary">
+                        <i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>
+                        Laden ansehen
+                    </a>
+                    <a href="https://ko-fi.com/eslemnur_notes" class="btn-outline" target="_blank">
+                        <i class="fas fa-coffee" style="margin-right: 8px;"></i>
+                        Ko-fi Unterstützung
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="footer-arabic">رَبِّ زِدْنَا عِلْمًا</div>
+            <p class="footer-quote">Oh Allah, mehre unser Wissen.</p>
+            
+            <div class="social-links">
+                <a href="https://eslem-nur.github.io/Business-Card/de.html" target="_blank" rel="noopener noreferrer" class="social-link" title="Business-Card" aria-label="Business-Card">
+                    <i class="fa fa-vcard"></i>
+                </a>
+
+                <a href="https://www.freecodecamp.org/eslemnur" target="_blank" rel="noopener noreferrer" class="social-link" title="freeCodeCamp" aria-label="freeCodeCamp">
+                    <i class="fa-brands fa-free-code-camp"></i>
+                </a>
+            </div>
+
+            <!-- KONTAKTFORMULARE + STERNBEWERTUNG (WEB3FORMS) -->
+            <section id="contact-form-section" class="contact-section">
+                <div class="container">
+                    <h2 class="section-title">Kontakt</h2>
+                    <p class="section-description">Haben Sie eine Frage? Sie können eines der folgenden Formulare wählen.</p>
+                    
+                    <!-- TAB STEUERUNGEN -->
+                    <div class="tab-controls">
+                        <button class="tab-btn contact-tab-btn active" tabindex="0" onclick="switchContactTab('iletisim')" aria-selected="true">
+                            <i class="fas fa-envelope"></i> Kontaktformular
+                        </button>
+                        <button class="tab-btn contact-tab-btn" tabindex="0" onclick="switchContactTab('oneri')" aria-selected="false">
+                            <i class="fas fa-comment-dots"></i> Feedback & Vorschläge
+                        </button>
+                    </div>
+
+                    <!-- KONTAKTFORMULAR -->
+                    <div id="group-iletisim" class="contact-form-group active">
+                        <form id="contactForm" class="contact-form"
+                              action="https://api.web3forms.com/submit"
+                              method="POST"
+                              novalidate>
+
+                            <!-- WEB3FORMS VERSTECKTE EINSTELLUNGEN -->
+                            <input type="hidden" name="access_key" value="d0e701bb-d62f-4f73-b9eb-ae260cb02a14">
+                            <input type="hidden" name="subject" value="Neue Kontaktformular-Nachricht">
+                            <input type="hidden" name="from_name" value="Eslem Nur Çetin Webseite">
+
+                            <!-- SPAM-FALLE -->
+                            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"
+                                   style="display:none !important" aria-hidden="true">
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="contactName">Ihr Name *</label>
+                                    <input type="text" id="contactName" name="name"
+                                           placeholder="Vor- und Nachname" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contactEmail">E-Mail *</label>
+                                    <input type="email" id="contactEmail" name="email"
+                                           placeholder="beispiel@email.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject">Betreff *</label>
+                                <input type="text" id="contactSubject" name="subject"
+                                       placeholder="Thema Ihrer Nachricht" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage">Ihre Nachricht *</label>
+                                <textarea id="contactMessage" name="message"
+                                          placeholder="Schreiben Sie hier Ihre Nachricht..." rows="6" required></textarea>
+                            </div>
+
+                            <!-- STERNBEWERTUNG -->
+                            <div class="feedback-section">
+                                <h3>Meine Webseite bewerten</h3>
+                                <div class="star-rating" id="starRating" role="radiogroup" aria-label="Webseitenbewertung">
+                                    <span class="star" data-value="1" role="radio" tabindex="0" aria-label="1 Stern">★</span>
+                                    <span class="star" data-value="2" role="radio" tabindex="0" aria-label="2 Sterne">★</span>
+                                    <span class="star" data-value="3" role="radio" tabindex="0" aria-label="3 Sterne">★</span>
+                                    <span class="star" data-value="4" role="radio" tabindex="0" aria-label="4 Sterne">★</span>
+                                    <span class="star" data-value="5" role="radio" tabindex="0" aria-label="5 Sterne">★</span>
+                                </div>
+                                <p class="rating-text" id="ratingText">Sie haben noch nicht bewertet</p>
+                                <input type="hidden" name="rating" id="ratingValue" value="0">
+                            </div>
+
+                            <div id="formFeedback" class="form-feedback" style="display: none;"></div>
+
+                            <button type="submit" class="btn-primary">Senden</button>
+                        </form>
+                    </div>
+
+                    <!-- FEEDBACK & VORSCHLAGSFORMULAR -->
+                    <div id="group-oneri" class="contact-form-group hidden">
+                        <form id="surveyForm" class="contact-form survey-form"
+                              action="https://api.web3forms.com/submit"
+                              method="POST"
+                              novalidate>
+
+                            <!-- WEB3FORMS VERSTECKTE EINSTELLUNGEN -->
+                            <input type="hidden" name="access_key" value="89cd6b30-1faa-4403-9ec4-e698874407d3">
+                            <input type="hidden" name="subject" value="Neues Feedback- und Vorschlagsformular Nachricht">
+                            <input type="hidden" name="from_name" value="Eslem Nur Çetin Webseite">
+
+                            <!-- SPAM-FALLE -->
+                            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"
+                                   style="display:none !important" aria-hidden="true">
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="surveyName">Ihr Name</label>
+                                    <input type="text" id="surveyName" name="name"
+                                           placeholder="Vor- und Nachname" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="surveyEmail">E-Mail</label>
+                                    <input type="email" id="surveyEmail" name="email"
+                                           placeholder="beispiel@email.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="surveyAge">Ihr Alter (optional)</label>
+                                <input type="number" id="surveyAge" name="age"
+                                       placeholder="Alter" min="10" max="99">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="surveyRole">Was beschreibt Sie am besten?</label>
+                                <select id="surveyRole" name="role">
+                                    <option value="">Auswählen</option>
+                                    <option value="ilim-talebesi">Wissensuchender</option>
+                                    <option value="ogrenci">Student</option>
+                                    <option value="calisan">Vollzeitbeschäftigter</option>
+                                    <option value="veli">Elternteil/Tutor</option>
+                                    <option value="diger">Andere</option>
+                                </select>
+                            </div>
+
+                            <fieldset>
+                                <legend>Würden Sie diese Website jemandem empfehlen?</legend>
+                                <label class="choice">
+                                    <input type="radio" name="recommend" value="kesinlikle" checked>
+                                    <span>Bestimmt</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="radio" name="recommend" value="belki">
+                                    <span>Vielleicht</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="radio" name="recommend" value="emin-degilim">
+                                    <span>Ich bin nicht sicher</span>
+                                </label>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Was möchten Sie, dass ich verbessere? (Mehrere Auswahl möglich)</legend>
+                                <label class="choice">
+                                    <input type="checkbox" name="improve" value="dijital-notlar">
+                                    <span>Digitale Notizen</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="checkbox" name="improve" value="web-uygulamalari">
+                                    <span>Web-Anwendungen</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="checkbox" name="improve" value="shop">
+                                    <span>Shop-Produkte</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="checkbox" name="improve" value="tasarim">
+                                    <span>Design und Lesbarkeit</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="checkbox" name="improve" value="icerik">
+                                    <span>Neuer Inhalt</span>
+                                </label>
+                            </fieldset>
+
+                            <div class="form-group">
+                                <label for="surveyComments">Kommentare und Vorschläge</label>
+                                <textarea id="surveyComments" name="comments" rows="6"
+                                          placeholder="Sie können hier Ihre Gedanken schreiben..."></textarea>
+                            </div>
+
+                            <div id="surveyFeedback" class="form-feedback" style="display: none;"></div>
+
+                            <button type="submit" class="btn-primary">Senden</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <p class="copyright">© <span id="current-year"></span> Eslem Nur Çetin | Persönliches Portfolio. Alle Rechte vorbehalten.</p>
+            <p class="trademark-notice">
+                <strong>Marken:</strong> 
+                <span class="brand-badge">Eslem Nur Notes™</span> 
+                <span class="separator">•</span> 
+                <span class="brand-badge">Ilm & Code™</span> 
+                <span class="separator">•</span> 
+                <span class="brand-badge">Eslem Nur Kalligrafie™</span>
+            </p>
+
+            <p class="logo-reference">
+                <a href="/official/logo-reference/official-logo-de.html" class="btn-outline logo-ref-btn" target="_blank">
+                    <i class="fas fa-shield-alt"></i> Logo Referenz
+                </a>
+            </p>
+
+            <!-- RECHTLICHE LINKS HINZUGEFÜGT --
+            <p class="legal-links" style="margin-top: 20px;">
+                <a href="legal/impressum-de.html" class="btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
+                    Impressum
+                </a>
+                <span style="margin: 0 8px; color: var(--text-muted);">•</span>
+                <a href="legal/datenschutz-de.html" class="btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
+                    Datenschutzerklärung
+                </a>
+            </p> -->
+
+            <p class="legal-note">™ kennzeichnet eingetragenes nicht Warenzeichen. Persönliches Markenprojekt • Deutschland</p>
+        </div>
+        
+        <!-- Ko-fi Widget -->
+        <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+        <script>
+            kofiWidgetOverlay.draw('ilmandcode', {
+                'type': 'floating-chat',
+                'floating-chat.donateButton.text': 'Unterstützen',
+                'floating-chat.donateButton.background-color': '#D4A5A5',
+                'floating-chat.donateButton.text-color': '#fff'
+            });
+        </script>
+    </footer>
+    
+    <script src="scripts.js"></script>
+    <!-- PWA iOS Talimat Kartı -->
+<div id="pwaHelp" class="pwa-help-overlay" aria-hidden="true">
+  <div class="pwa-help-card" role="dialog" aria-modal="true" dir="auto">
+    <button class="pwa-help-close" id="pwaHelpClose" aria-label="Kapat">&times;</button>
+    <div class="pwa-help-icon"><i class="fas fa-mobile-screen"></i></div>
+    <h3 id="pwaHelpTitle"></h3>
+    <ol class="pwa-steps" id="pwaSteps"></ol>
+  </div>
+</div>
+</body>
+</html>
