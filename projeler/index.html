@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://eslem-nur.github.io/official/projeler/index.html">
+
+    <!-- Hreflang Alternatives -->
+    <link rel="alternate" hreflang="tr" href="https://eslem-nur.github.io/official/projeler/index.html">
+    <link rel="alternate" hreflang="en" href="https://eslem-nur.github.io/official/projeler/en.html">
+    <link rel="alternate" hreflang="de" href="https://eslem-nur.github.io/official/projeler/de.html">
+    <link rel="alternate" hreflang="fr" href="https://eslem-nur.github.io/official/projeler/fr.html">
+    <link rel="alternate" hreflang="ar" href="https://eslem-nur.github.io/official/projeler/ar.html">
+    <link rel="alternate" hreflang="x-default" href="https://eslem-nur.github.io/official/projeler/en.html">
+    
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Projelerim • Eslem Nur Çetin",
+        "url": "https://eslem-nur.github.io/official/projeler/index.html",
+        "description": "Ücretsiz dijital ilim notları ve web uygulamaları koleksiyonu.",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "Eslem Nur Çetin",
+            "url": "https://eslem-nur.github.io/official/"
+        },
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://eslem-nur.github.io/official/index.html" },
+                { "@type": "ListItem", "position": 2, "name": "Projeler" }
+            ]
+        }
+    }
+    </script>
+
+    <!-- Paylaşılan Stiller -->
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../page.css">
+
+    <!-- SEO & Meta Etiketleri -->
+    <title>Projelerim • Eslem Nur Çetin</title>
+    <meta name="description" content="Eslem Nur Çetin'in ücretsiz dijital ilim notları ve web uygulamaları: Kur'an uygulamaları, Arapça araçları, zikir sayacı ve ders özetleri.">
+    <meta name="keywords" content="Dijital Notlar, Kur'an Uygulaması, Arapça, Tefsir, Tecvid, İslami Web Uygulamaları, Eslem Nur Çetin">
+    <meta name="author" content="Eslem Nur Çetin">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Projelerim • Eslem Nur Çetin">
+    <meta property="og:description" content="Ücretsiz dijital ilim notları ve web uygulamaları koleksiyonu.">
+    <meta property="og:image" content="https://i.pinimg.com/736x/98/a5/ca/98a5ca07841720013645e7a35330fa02.jpg">
+    <meta property="og:url" content="https://eslem-nur.github.io/official/projeler/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+
+    <!-- Font Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" as="style">
+
+    <!-- PWA -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/official/PWA/png/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/official/PWA/png/favicon-96x96.png" />
+    <link rel="manifest" href="/official/PWA/manifest/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/official/PWA/svg/favicon.svg" />
+    <link rel="shortcut icon" href="/official/PWA/icon/favicon.ico" />
+
+    <!-- PWA Service Worker Kaydı -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/official/PWA/js-files/sw.js', { scope: '/official/' })
+            .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
+            .catch(err => console.log('Service Worker kaydı başarısız:', err));
+        });
+      }
+    </script>
+
+    <!-- Fontlar & İkonlar -->
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVIGASYON -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="../png/logo/logo.png" alt="Eslem Nur Çetin" class="site-logo">
+                    ENÇ
+                </a>
+                <div class="nav-controls">
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button class="theme-toggle" onclick="toggleLangMenu()" aria-label="Dili Değiştir">
+                            <i class="fa fa-globe" aria-hidden="true"></i>
+                        </button>
+                        <div class="lang-dropdown-menu">
+                            <a href="index.html">Türkçe</a>
+                            <a href="en.html">󠁧󠁢󠁥󠁮󠁧󠁿 English</a>
+                            <a href="de.html">Deutsch</a>
+                            <a href="en.html">Français</a>
+                            <a href="en.html">العربية</a>
+                        </div>
+                    </div>
+
+                    <button id="themeToggle" class="theme-toggle" aria-label="Temayı Değiştir">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+
+                    <a href="../portal.html" class="theme-toggle portal-nav-btn" aria-label="Portal" title="Portal">
+                        <i class="fas fa-user" aria-hidden="true"></i>
+                    </a>
+
+                    <button class="hamburger" onclick="toggleMenu()" aria-label="Menüyü Aç">☰</button>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html#about">Hakkımda</a>
+                    <a href="../index.html#skills">Yetenekler</a>
+                    <a href="index.html" class="current" aria-current="page">Projeler</a>
+                    <a href="../hizmet/index.html">Hizmetler</a>
+                    <a href="../shop/index.html">Shop</a>
+                    <a href="../index.html#contact">İletişim</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Ana Sayfa</a>
+                <span class="sep">/</span>
+                <span aria-current="page">Projeler</span>
+            </div>
+            <h1 class="page-title">Projelerim</h1>
+            <p class="page-subtitle">
+                Hazırladığım ücretsiz dijital notlar ve web uygulamaları. Hepsini sadaka-i cariye niyetiyle,
+                hiçbir ücret talep etmeden paylaşıyorum.
+            </p>
+        </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section id="projects" class="section">
+        <div class="container">
+
+            <div class="tab-controls">
+                <button class="tab-btn project-tab-btn active" tabindex="0" onclick="switchProjectTab('pdf')" aria-selected="true">Şablon & Notlar</button>
+                <button class="tab-btn project-tab-btn" tabindex="0" onclick="switchProjectTab('web')" aria-selected="false">Web Uygulamaları</button>
+                <button class="tab-btn project-tab-btn" tabindex="0" onclick="switchProjectTab('other')" aria-selected="false">Diğer Projelerim</button>
+            </div>
+
+            <!-- ==================== PDF GRUBU ==================== -->
+            <div id="group-pdf" class="project-group active">
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/ef/1b/28/ef1b28c9f2232802cbde69e1c32133b8.jpg" alt="Gölgeli Kur'an" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Gölgeli Kur'an</div>
+                            <p class="project-desc">Kur'an-ı Kerim'i yazarak öğrenmek için hazırlanmış zarif şablon.</p>
+                            <a href="https://drive.proton.me/urls/QADJ318QJR#JmAVkU5icdO9" target="_blank" rel="noopener noreferrer" class="btn-outline">İndir</a>
+                            <div class="repo-link">
+                                <i class="far fa-file-pdf"></i>
+                                <span>PDF • Gölgeli Tasarım</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/8a/1c/98/8a1c9854b4498412f68cf8ddb85f3118.jpg" alt="Tefsir Notları" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Tefsir Notlarım (Özet)</div>
+                            <p class="project-desc">Tefsir derslerimin özetleri.</p>
+                            <a href="https://heyzine.com/flip-book/10ffc7c254.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-book"></i>
+                                <span>FlipBook • Heyzine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/a6/96/d7/a696d7208dc10222a799b7e4643436cf.jpg" alt="Tecvid" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Tecvid Notlarım (Özet)</div>
+                            <p class="project-desc">Tecvid derslerimin özetleri.</p>
+                            <a href="https://heyzine.com/flip-book/d847a03603.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-book"></i>
+                                <span>FlipBook • Tecvid Kuralları</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/70/df/68/70df683db7f74c781a61742871a1513d.jpg" alt="Arapça" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Arapça Gramer Notlarım</div>
+                            <p class="project-desc">Arapça derslerimin özetleri.</p>
+                            <a href="https://heyzine.com/flip-book/5f861c34df.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-book"></i>
+                                <span>FlipBook • Arapça</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/islam.PNG" alt="Lise" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">islam Lise Notlarım</div>
+                            <p class="project-desc">İmam Hatip Lise dersleri için özetler.</p>
+                            <a href="https://heyzine.com/flip-book/6b560308d3.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-book"></i>
+                                <span>FlipBook • Eğitim</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/f8/37/18/f83718dabcf69f922b336b2c63ec0fe6.jpg" alt="Lise" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">TYT/AYT Lise Notları</div>
+                            <p class="project-desc">TYT/AYT sınavları için bazı özet notlar.</p>
+                            <a href="https://drive.proton.me/urls/F3Y2NASQPC#pCWxyfr2bI3S" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="far fa-file-pdf"></i>
+                                <span>PDF • Eğitim</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/osmanli.PNG" alt="Lise" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Osmanlı Türkçesi Özet</div>
+                            <p class="project-desc">İmam Hatip Lisesi Osmanlı Türkçesi dersi için özet notlar.</p>
+                            <a href="https://heyzine.com/flip-book/71a3e00e44.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-book"></i>
+                                <span>FlipBook • Eğitim</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/dinler-tarihi.PNG" alt="Lise" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Dinler Tarihi Özet</div>
+                            <p class="project-desc">İmam Hatip Lisesi Dinler Tarihi dersi için özet notlar.</p>
+                            <a href="https://heyzine.com/flip-book/f8d670669e.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-book"></i>
+                                <span>FlipBook • Eğitim</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/41/be/45/41be45346d9f960381abff4f5bb7858f.jpg" alt="Dualar" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Günlük Dualar</div>
+                            <p class="project-desc">Sabah-akşam ve günlük duaların özetleri.</p>
+                            <a href="https://drive.proton.me/urls/5HWA7GZHXW#CK509RcHWmcB" target="_blank" rel="noopener noreferrer" class="btn-outline">İndir</a>
+                            <div class="repo-link">
+                                <i class="far fa-file-pdf"></i>
+                                <span>PDF • Dualar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://storage.ko-fi.com/cdn/useruploads/display/ecc1262e-986f-4288-9592-678289f17642_img_1725.jpeg" alt="Şablon" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Notlar Şablonu</div>
+                            <p class="project-desc">Ders notlarınızı düzenli alabileceğiniz farklı renklerde şablon seti.</p>
+                            <a href="https://drive.proton.me/urls/C6QHTEMVD0#FwxRwhZHJixb" target="_blank" rel="noopener noreferrer" class="btn-outline">İndir</a>
+                            <div class="repo-link">
+                                <i class="far fa-file-pdf"></i>
+                                <span>PDF • Şablon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://storage.ko-fi.com/cdn/useruploads/display/709d35e1-1e58-44de-b8df-94e4b2c4e2e6_img_1539.jpeg" alt="Çizelgeler" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">3 Aylar Çizelgeleri</div>
+                            <p class="project-desc">1 senelik kaza namazı çizelgesi ve 30 günlük oruç takibi.</p>
+                            <a href="https://drive.proton.me/urls/5GXK5R8AAC#eRBT4uIdrL43" target="_blank" rel="noopener noreferrer" class="btn-outline">İndir</a>
+                            <div class="repo-link">
+                                <i class="far fa-file-pdf"></i>
+                                <span>PDF • Takip</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ==================== WEB GRUBU ==================== -->
+            <div id="group-web" class="project-group hidden">
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/nur-kuran.png" alt="Nur Kuran" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Nur Kuran-ı Kerim</div>
+                            <p class="project-desc">Diyanet API'si ile çalışan, Arapça ve Türkçe mealini gösteren modern uygulama.</p>
+                            <a href="../tr/kuran.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Aç</a>
+                            <div class="repo-link">
+                                <i class="fab fa-html5"></i><span>HTML5</span> •
+                                <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+                                <i class="fab fa-js"></i><span>JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/hizf.png" alt="Hifz" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Hifz — Hafızlık Takibi</div>
+                            <p class="project-desc">Klasik hafızlık metoduna uygun dijital takip: Sabak (yeni ezber), Sabki (7 günlük tekrar) ve Manzil (eski ezber döngüsü). 604 sayfalık mushaf haritasında ilerlemen renklenir; zorlandığın sayfalar hata defterine kaydedilir, tekrar asistanı her gün neyi okuyacağını otomatik hesaplar. Veriler yalnızca cihazında saklanır.</p>
+                            <a href="../tr/hifz.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Aç</a>
+                            <div class="repo-link">
+                                <i class="fab fa-js"></i><span>JavaScript</span> •
+                                <i class="fas fa-save"></i><span>LocalStorage</span> •
+                                <i class="fas fa-chart-simple"></i><span>İstatistik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/sure-defteri.png" alt="Sure Defteri" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">İlim Defteri</div>
+        <p class="project-desc">114 sure için kişisel dijital çalışma defteri (Arapça, Hadis vb.). Not al, tamamladığın sureleri işaretle, ilerlemeni takip et, kaldığın yerden devam et ve PDF olarak yazdır. Veriler yalnızca cihazında saklanır, sunucuya gönderilmez.</p>
+        <a href="../tr/ilim-defteri.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Defteri Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-js"></i><span>JavaScript</span> •
+            <i class="fas fa-save"></i><span>LocalStorage</span> •
+            <i class="fas fa-print"></i><span>PDF</span>
+        </div>
+    </div>
+</div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/barakah.png" alt="Benim Bereketim" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Barakah Planlayıcı</div>
+        <p class="project-desc">Saliha hanımlara özel dijital planlayıcı — namaz, hıfz, hicab, âdet döngüsü, hedefler ve duâ günlüğü bir arada.</p>
+        <a href="../tr/my-barakah.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-js"></i><span>JavaScript</span> •
+            <i class="fas fa-save"></i><span>LocalStorage</span>
+        </div>
+    </div>
+</div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/takip.png" alt="İlim Takibi" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">İlim ve İbadet Takibi</div>
+                            <p class="project-desc">Günlük ibadet ve ilim çalışmalarınızı takip eden, seviye sistemi olan uygulama.</p>
+                            <a href="../tr/gelisim.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Aç</a>
+                            <div class="repo-link">
+                                <i class="fab fa-js"></i><span>JavaScript</span> •
+                                <i class="fas fa-save"></i><span>LocalStorage</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/kelime-oyunu.png" alt="Kelime Avı" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Dini Literatür Kelime Avı</div>
+                            <p class="project-desc">İslami terimleri oyunlaştırarak öğrenen, KPSS ve Diyanet soruları içeren uygulama.</p>
+                            <a href="../tr/kelime-oyunu.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Oyunu Başlat</a>
+                            <div class="repo-link">
+                                <i class="fab fa-js"></i><span>JavaScript</span> •
+                                <i class="fas fa-gamepad"></i><span>Oyunlaştırma</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/planlayici.png" alt="Planlayıcı" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Akıllı İlim & İbadet Planlayıcısı</div>
+                            <p class="project-desc">Hedeflerinizi günlük görevlerle birleştiren, koyu mod ve yedekleme özellikli sistem.</p>
+                            <a href="../tr/planner.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Başlat</a>
+                            <div class="repo-link">
+                                <i class="fab fa-html5"></i><span>HTML5</span> •
+                                <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+                                <i class="fab fa-js"></i><span>JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/zikir.png" alt="Zikir" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Dijital Zikir Sayacı</div>
+                            <p class="project-desc">Geleneksel tesbihin dijital dünyadaki hali. Zarif, minimalist ve karanlık mod destekli.</p>
+                            <a href="../tr/zikir.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Başlat</a>
+                            <div class="repo-link">
+                                <i class="fab fa-js"></i><span>JavaScript</span> •
+                                <i class="fas fa-minimize"></i><span>Minimalist</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/arapça-kelime.png" alt="Arapça" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Ayet-i Kelim</div>
+                            <p class="project-desc">Kur'an kıssalarını dil laboratuvarına dönüştüren, bağlamsal kelime öğrenimi uygulaması.</p>
+                            <a href="../tr/arapca.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Uygulamayı Başlat</a>
+                            <div class="repo-link">
+                                <i class="fab fa-js"></i><span>JavaScript</span> •
+                                <i class="fas fa-code"></i><span>API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/zekat-hesaplama.png" alt="İslami Zekat Hesaplama" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">İslami Zekat Hesaplama</div>
+        <p class="project-desc">Mal varlığınızı girerek İslami ölçülere göre zekatınızı hesaplayın. Nisap kontrolü (80.18 gr altın), altın/gümüş/nakit/ticari mallar girişi, borç düşümü ve %2.5 oranla otomatik hesaplama.</p>
+        <a href="../tr/zekat-hesaplama.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Hesaplayıcıyı Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-calculator"></i><span>Hesaplama</span>
+        </div>
+    </div>
+</div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/İKuran.png" alt="iKuran" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">iKuran</div>
+                            <p class="project-desc">iPod tasarımının nostaljik hissini modern teknolojiyle birleştiren Kur'an dinleme arayüzü.</p>
+                            <a href="../tr/ikuran-pink.html" target="_blank" rel="noopener noreferrer" class="btn-outline" style="margin-bottom: 10px">Pembe</a>
+                            <a href="../tr/ikuran-black.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Siyah</a>
+                            <div class="repo-link">
+                                <i class="fab fa-html5"></i><span>HTML5</span> •
+                                <i class="fas fa-code"></i><span>API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/" alt="İlim Rehberi" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">İlim Rehberi</div>
+        <p class="project-desc">Kur'an, tefsir, hadis, fıkıh ve Arapça gramer konularında kapsamlı dokümantasyon. Sidebar navigasyon, bölüm ilerleme takibi (localStorage), arama fonksiyonu ve interaktif kod örnekleri ile modern öğrenme platformu.</p>
+        <a href="../tr/ilim-rehberi.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Rehbere Git</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-book-open"></i><span>Dokümantasyon</span>
+        </div>
+    </div>
+</div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="../png/hac-umre.png" alt="Hac" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Adım Adım Hac ve Umre</div>
+                            <p class="project-desc">Kutsal topraklardaki yolculuğunuzu adım adım, dualarla takip edebileceğiniz rehber.</p>
+                            <a href="../tr/umre-hac.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Rehberi Aç</a>
+                            <div class="repo-link">
+                                <i class="fab fa-html5"></i><span>HTML5</span> •
+                                <i class="fas fa-map-marked-alt"></i><span>İnteraktif Rehber</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/markdown-html.png" alt="İslami Not Dönüştürücü" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">İslami Not Dönüştürücü</div>
+        <p class="project-desc">Markdown ile ders notları, hutbe taslakları veya ilmi metinler yazın; anında HTML'e dönüşsün. 3 panelli layout (giriş/raw HTML/önizleme), başlık/alıntı/kalın/italik/bağlantı/Resim desteği ve gerçek zamanlı önizleme. Verileriniz hiçbir sunucuya gönderilmez</p>
+        <a href="../tr/markdown-html.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Dönüştürücüyü Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-file-code"></i><span>Markdown</span>
+        </div>
+    </div>
+</div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/nur-kartlar.png" alt="Nur Kartları" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Nur Kartları</div>
+        <p class="project-desc">Hicri takvimin on iki ayını, ana site tasarım diliyle hazırlanmış etkileşimli bilgi kartlarıyla tanıtan sayfa.</p>
+        <a href="../tr/nur-kartlari.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Görüntüle</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fab fa-js"></i><span>JavaScript</span>
+        </div>
+    </div>
+</div>
+
+
+                </div>
+            </div>
+
+            
+                <!-- ==================== DİĞER PROJELER GRUBU ==================== -->
+<div id="group-other" class="project-group hidden">
+    <div class="projects-grid">
+
+        
+        
+        <div class="project-card">
+    <div class="project-img">
+        <img src="../" alt="Nur Kartları" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Anket &amp; Oylama Sistemi</div>
+        <p class="project-desc">JavaScript ile interaktif anket sistemi. Seçenek ekleme, oy toplama, sonuç görüntüleme — saf JS, framework yok.</p>
+        <a href="../tr/anket-sistemi.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Görüntüle</a>
+        <div class="repo-link">
+            <i class="fas fa-code"></i><span>API</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fab fa-js"></i><span>JavaScript</span>
+        </div>
+    </div>
+</div>
+
+
+        <div class="project-card">
+    <div class="project-img">
+        <img src="../png/öneri-form.png" alt="Görüş ve Öneri Formu" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Görüş &amp; Öneri Formu</div>
+        <p class="project-desc">Ziyaretçilerin site hakkındaki düşüncelerini çoktan seçmeli sorular ve serbest yorum alanıyla toplayan, Web3Forms entegrasyonlu anket sayfası.</p>
+        <a href="../tr/gorus-formu.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Formu Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-code"></i><span>API</span>
+        </div>
+    </div>
+</div>
+
+<div class="project-card">
+    <div class="project-img">
+        <img src="../png/galeri.png" alt="İlim & Güzel Sanatlar Galeri" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">İlim & Güzel Sanatlar Galeri</div>
+        <p class="project-desc">İslami güzel sanatlar ve ilham veren görseller koleksiyonu. Kabe, Kur'an sayfaları ve ibadet temalı kartlarla, koyu mod destekli responsive galeri tasarımı.</p>
+        <a href="../tr/galeri.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Galeriyi Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-images"></i><span>Galeri</span>
+        </div>
+    </div>
+</div>
+
+<div class="project-card">
+    <div class="project-img">
+        <img src="../png/kütüphane.png" alt="Kütüphane Envanteri" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Kütüphane Envanteri</div>
+        <p class="project-desc">Klasik İslami ilim eserlerinin kişisel okuma takibi. Okundu/devam ediyor/okunacak durumlarıyla renkli satır vurgusu, 3 aşamalı yıldız değerlendirmesi ve responsive tablo tasarımı.</p>
+        <a href="../tr/book-inventory.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Envanteri Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-book"></i><span>Envanter</span>
+        </div>
+    </div>
+</div>
+
+<div class="project-card">
+    <div class="project-img">
+        <img src="../png/tic-tac-toe.PNG" alt="Tic-Tac-Toe Game" loading="lazy">
+    </div>
+    <div class="project-content">
+    <div class="project-title">Tic-Tac-Toe</div>
+    <p class="project-desc">Etkileşimli React oyunu. React 18 ve Babel Standalone kullanılarak geliştirildi. Kazanma algılama, berabere tanıma ve responsive tasarım ile klasik X/O oynanışı.</p>
+        <span class="language-badge" >🇬🇧 İçerik İngilizce</span>
+    <br>
+    <a href="../en/Tic-Tac-Toe-Game/index.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Oyna</a>
+    <div class="repo-link">
+        <i class="fab fa-react"></i><span>React</span> •
+        <i class="fas fa-gamepad"></i><span>Oyun</span>
+    </div>
+</div>
+</div>
+
+<div class="project-card">
+    <div class="project-img">
+        <img src="../png/en/currency.png" alt="Currency Converter" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Currency Converter</div>
+        <p class="project-desc">USD, EUR, GBP ve JPY arasında anlık kur dönüşümü. React 18 ve Babel Standalone ile geliştirildi; useMemo optimizasyonu ve sitenizin tasarım sistemi ile anında hesaplama.</p>
+        <span class="language-badge" >🇬🇧 İçerik İngilizce</span>
+        <br>
+        <a href="../en/currency-converter/index.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Dönüştürücüyü Aç</a>
+        <div class="repo-link">
+            <i class="fab fa-react"></i><span>React</span> •
+            <i class="fas fa-coins"></i><span>Finans</span>
+        </div>
+    </div>
+</div>
+
+<div class="project-card">
+    <div class="project-img">
+        <img src="../png/hava.png" alt="Weather Dashboard" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Weather Dashboard</div>
+        <p class="project-desc">6 büyük şehir (New York, Los Angeles, Chicago, Paris, Tokyo, London) için anlık hava durumu bilgisi. Sıcaklık, nem, rüzgar hızı/raftalanması, hissedilen sıcaklık ve hava durumu ikonları gösterir. OpenWeatherMap API entegrasyonu.</p>
+        <span class="language-badge" >🇬🇧 İçerik İngilizce</span>
+        <br>
+        <a href="../en/weather-app.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Hava Durumunu Kontrol Et</a>
+        <div class="repo-link">
+            <i class="fab fa-html5"></i><span>HTML5</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fas fa-cloud"></i><span>Hava</span>
+        </div>
+    </div>
+</div>
+
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://i.pinimg.com/736x/94/d1/d7/94d1d76481345d689af76363b48ca8a3.jpg" alt="Notion" loading="lazy">
+                        </div>
+                        <div class="project-content">
+                            <div class="project-title">Notion Planlayıcım</div>
+                            <p class="project-desc">Akademik hedefleriniz ile manevi sorumluluklarınızı tek çatıda birleştiren planlayıcı.</p>
+                            <a href="https://app.notion.com/p/eslemnur-notes/l-i-m-K-o-d-e4b93c2f46cb8376a55181356527361a?source=copy_link" target="_blank" rel="noopener noreferrer" class="btn-outline">Sayfayı Aç</a>
+                            <div class="repo-link">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Notion Template</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+    <div class="project-img">
+        <img src="../png/bank-icon.png" alt="Banka Hesabı" loading="lazy">
+    </div>
+    <div class="project-content">
+        <div class="project-title">Banka Hesabı Sistemi</div>
+        <p class="project-desc">ES6 Class ile banka hesap simülasyonu. Einzahlung, Auszahlung, transaction tracking — objekt tabanlı.</p>
+        <a href="../tr/banka-hesabi.html" target="_blank" rel="noopener noreferrer" class="btn-outline">Görüntüle</a>
+        <div class="repo-link">
+            <i class="fas fa-code"></i><span>Class API</span> •
+            <i class="fab fa-css3-alt"></i><span>CSS3</span> •
+            <i class="fab fa-js"></i><span>JavaScript</span>
+        </div>
+    </div>
+</div>
+
+
+    </div>
+</div>
+            
+
+            <!-- SAYFA SONU ÇAĞRI -->
+            <div class="page-cta">
+                <h3>Bu projeleri faydalı buldunuz mu?</h3>
+                <p>
+                    Hepsi ücretsiz ve herkesin kullanımına açık. Dua etmeniz, benim için en kıymetli destektir.
+                </p>
+                <div class="hero-actions">
+                    <a href="../index.html#contact" class="btn-primary">
+                        <i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                        Görüş Bildir
+                    </a>
+                    <a href="../shop/index.html" class="btn-outline">
+                        <i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>
+                        Mağazayı Gör
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-arabic">رَبِّ زِدْنَا عِلْمًا</div>
+            <p class="footer-quote">Rabbim, ilmimizi arttır.</p>
+
+            <div class="social-links">
+                <a href="https://eslem-nur.github.io/Business-Card/index.html" target="_blank" rel="noopener noreferrer" class="social-link" title="Business-Card" aria-label="Business-Card">
+                    <i class="fa fa-vcard"></i>
+                </a>
+                <a href="https://www.freecodecamp.org/eslemnur" target="_blank" rel="noopener noreferrer" class="social-link" title="freeCodeCamp" aria-label="freeCodeCamp">
+                    <i class="fa-brands fa-free-code-camp"></i>
+                </a>
+            </div>
+
+            <div class="back-home-bar">
+                <a href="../index.html" class="btn-outline">
+                    <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön
+                </a>
+            </div>
+
+            <p class="copyright">© <span id="current-year"></span> Eslem Nur Çetin | Kişisel Portfolyo. Tüm hakları saklıdır.</p>
+            <p class="trademark-notice">
+                <strong>Markalar:</strong>
+                <span class="brand-badge">Eslem Nur Notes™</span>
+                <span class="separator">•</span> 
+                <span class="brand-badge">Ilm & Code™</span> 
+                <span class="separator">•</span>
+                <span class="brand-badge">Eslem Nur Kalligrafie™</span>
+            </p>
+<!----
+            <p class="legal-links">
+                <a href="../legal/impressum.html" class="btn-outline">Impressum</a>
+                <span class="dot">•</span>
+                <a href="../legal/datenschutz.html" class="btn-outline">Datenschutz</a>
+            </p> -->
+
+            <p class="legal-note">™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya</p>
+        </div>
+
+        <!-- Ko-fi Widget -->
+        <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+        <script>
+            kofiWidgetOverlay.draw('ilmandcode', {
+                'type': 'floating-chat',
+                'floating-chat.donateButton.text': 'Destekle',
+                'floating-chat.donateButton.background-color': '#D4A5A5',
+                'floating-chat.donateButton.text-color': '#fff'
+            });
+        </script>
+    </footer>
+
+    <script src="../scripts.js"></script>
+
+    <!-- FLIPBOOK MODAL -->
+<div id="flipbookModal" class="fb-modal" aria-hidden="true">
+    <div class="fb-modal-backdrop" onclick="closeFlipbook()"></div>
+    <div class="fb-modal-box">
+        <button class="fb-modal-close" onclick="closeFlipbook()" aria-label="Kapat">✕</button>
+        <iframe id="flipbookFrame" allowfullscreen
+                allow="autoplay; fullscreen; clipboard-write"
+                scrolling="no" title="Flipbook Görüntüleyici">
+        </iframe>
+    </div>
+</div>
+</body>
+</html>
