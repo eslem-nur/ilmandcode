@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kütüphane Envanteri | İslami İlimler</title>
+  <meta name="description" content="Klasik İslami eserlerden oluşan kişisel kütüphane envanteri — okuma durumu ve değerlendirme.">
+  <meta name="author" content="Eslem Nur Çetin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style-sheets/book-inventory.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <span class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
+    <h1>Kütüphane Envanteri</h1>
+    <p>Klasik İslami ilimlerden seçilmiş eserler. Her satır bir kitabı, okuma durumunu ve değerlendirmemi taşır.</p>
+  </header>
+
+  <main>
+    <div class="table-wrapper">
+      <table>
+        <caption class="sr-only">İslami ilimler kütüphane envanteri: kitap adı, müellif, ilim dalı, okuma durumu ve değerlendirme</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Eser</th>
+            <th scope="col">Müellif</th>
+            <th scope="col">İlim Dalı</th>
+            <th scope="col">Durum</th>
+            <th scope="col">Değerlendirme</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- OKUNDU -->
+          <tr class="read">
+            <td data-label="Eser">Sahîh-i Buhârî</td>
+            <td data-label="Müellif">İmâm el-Buhârî</td>
+            <td data-label="İlim Dalı">Hadis</td>
+            <td data-label="Durum"><span class="status">Okundu</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate three" role="img" aria-label="3 üzerinden 3">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- OKUNACAK -->
+          <tr class="to-read">
+            <td data-label="Eser">Tefsîru İbn Kesîr</td>
+            <td data-label="Müellif">İbn Kesîr</td>
+            <td data-label="İlim Dalı">Tefsir</td>
+            <td data-label="Durum"><span class="status">Okunacak</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate one" role="img" aria-label="3 üzerinden 1">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- DEVAM EDİYOR -->
+          <tr class="in-progress">
+            <td data-label="Eser">Riyâzü's-Sâlihîn</td>
+            <td data-label="Müellif">İmâm Nevevî</td>
+            <td data-label="İlim Dalı">Hadis · Ahlâk</td>
+            <td data-label="Durum"><span class="status">Devam ediyor</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate two" role="img" aria-label="3 üzerinden 2">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- OKUNDU -->
+          <tr class="read">
+            <td data-label="Eser">Sîretü İbn Hişâm</td>
+            <td data-label="Müellif">İbn Hişâm</td>
+            <td data-label="İlim Dalı">Siyer</td>
+            <td data-label="Durum"><span class="status">Okundu</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate three" role="img" aria-label="3 üzerinden 3">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- DEVAM EDİYOR -->
+          <tr class="in-progress">
+            <td data-label="Eser">İhyâu Ulûmi'd-Dîn</td>
+            <td data-label="Müellif">İmâm Gazâlî</td>
+            <td data-label="İlim Dalı">Ahlâk · Tasavvuf</td>
+            <td data-label="Durum"><span class="status">Devam ediyor</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate two" role="img" aria-label="3 üzerinden 2">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- OKUNACAK -->
+          <tr class="to-read">
+            <td data-label="Eser">el-Muvatta</td>
+            <td data-label="Müellif">İmâm Mâlik</td>
+            <td data-label="İlim Dalı">Fıkıh · Hadis</td>
+            <td data-label="Durum"><span class="status">Okunacak</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate one" role="img" aria-label="3 üzerinden 1">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- OKUNACAK -->
+          <tr class="to-read">
+            <td data-label="Eser">Elfiyyetü İbn Mâlik</td>
+            <td data-label="Müellif">İbn Mâlik</td>
+            <td data-label="İlim Dalı">Arapça · Nahiv</td>
+            <td data-label="Durum"><span class="status">Okunacak</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate one" role="img" aria-label="3 üzerinden 1">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+          <!-- OKUNDU -->
+          <tr class="read">
+            <td data-label="Eser">Fıkhu's-Sünne</td>
+            <td data-label="Müellif">Seyyid Sâbık</td>
+            <td data-label="İlim Dalı">Fıkıh</td>
+            <td data-label="Durum"><span class="status">Okundu</span></td>
+            <td data-label="Değerlendirme">
+              <span class="rate three" role="img" aria-label="3 üzerinden 3">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AÇIKLAMA -->
+    <div class="legend">
+      <div class="legend-group">
+        <span class="legend-title">Durum</span>
+        <span class="legend-item"><span class="dot read"></span> Okundu</span>
+        <span class="legend-item"><span class="dot in-progress"></span> Devam ediyor</span>
+        <span class="legend-item"><span class="dot to-read"></span> Okunacak</span>
+      </div>
+
+      <div class="legend-group">
+        <span class="legend-title">Değerlendirme</span>
+        <span class="legend-item"><span class="rate three"><span></span><span></span><span></span></span> 3 — Çok faydalı</span>
+        <span class="legend-item"><span class="rate two"><span></span><span></span><span></span></span> 2 — Faydalı</span>
+        <span class="legend-item"><span class="rate one"><span></span><span></span><span></span></span> 1 — Henüz okunmadı</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="copyright-year"></span> Eslem Nur Çetin. Tüm hakları saklıdır.</p>
+    <p class="footer-note">
+      Bu envanter kişisel okuma takibidir. Dini konularda ehil âlimlere danışınız.
+    </p>
+  </footer>
+
+  <script src="../scripts/book-inventory.js"></script>
+</body>
+</html>

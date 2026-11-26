@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlim ve İbadet Takibi | Eslem Nur Çetin</title>
+
+     <!-- SEO & Meta Etiketleri -->
+    <meta name="description" content="Eslem Nur Çetin - İlahiyat öğrencisi ve web geliştiricisinin İlim ve İbadet Takibi. Kur'an notları ve dijital ilim projeleri.">
+    <meta name="keywords" content="İslami İlimler, Web Geliştirme, Tefsir, Arapça, Proton, Eslem Nur Çetin, İmam Hatip, Dijital Notlar, ibadet">
+    <meta name="author" content="Eslem Nur Çetin">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph (Sosyal Medya Paylaşımı İçin) -->
+    <meta property="og:title" content="Eslem Nur Çetin | İlim ve İbadet Takibi">
+    <meta property="og:description" content="İlim talebesi ve yazılımcı portfolyosu. Ücretsiz ilmi notlar ve dijital uygulamalar.">
+    <meta property="og:image" content="https://i.pinimg.com/736x/2f/ff/0f/2fff0fed341fd0c33b891233f1fd9c30.jpg">
+    <meta property="og:url" content="https://eslem-nur.github.io/official/tr/">
+    <meta property="og:type" content="Web App">
+    <meta property="og:locale" content="tr_TR">
+
+    <script>(function(){try{var u=localStorage.getItem('portalActiveUser');if(!u)return;var P='u__'+u+'__',S=Storage.prototype,st=S.setItem,g=S.getItem,r=S.removeItem;S.setItem=function(k,v){st.call(this,P+k,v)};S.getItem=function(k){var v=g.call(this,P+k);if(v===null){v=g.call(this,k);if(v!==null)st.call(this,P+k,v)}return v};S.removeItem=function(k){r.call(this,P+k);r.call(this,k)}}catch(e){}})();</script>
+    <script>if(!localStorage.getItem('portalActiveUser')){location.replace('../portal.html?don=DOSYA-ADI');}</script>
+
+    <!-- PWA Manifest Ekleme -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/official/PWA/png/apple-touch-icon4.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/official/PWA/png/favicon4-96x96.png" />
+    <link rel="manifest" href="/official/PWA/manifest/site4.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/official/PWA/svg/favicon4.svg" />
+    <link rel="shortcut icon" href="/official/PWA/icon/favicon4.ico" />
+
+    <!-- PWA Service Worker Kaydı -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          // Başındaki nokyayı (.sw.js) kaldır, sadece sw.js yap
+          navigator.serviceWorker.register('/official/PWA/js-files/sw4.js', { scope: '/official/' })
+            .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
+            .catch(err => console.log('Service Worker kaydı başarısız:', err));
+        });
+      }
+    </script>
+    
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- ibadah tracker CSS -->
+    <link rel="stylesheet" href="/official/style-sheets/ibadah-tracker-styles.css">
+    
+</head>
+<body>
+
+<div class="container">
+    <a href="../portal.html" class="back-link">← Portal</a>
+    <!-- Ayarlar Butonu -->
+    <button class="settings-btn" onclick="toggleSettingsMenu()" title="Tema Ayarları">
+        ⚙️
+    </button>
+
+    <!-- Ayarlar Menüsü -->
+    <div class="settings-menu" id="settingsMenu">
+        <div class="theme-toggle" onclick="toggleTheme()">
+            <span id="themeText">Koyu Mod</span>
+            <span id="themeIcon">🌙</span>
+        </div>
+    </div>
+
+    <div class="header-section">
+        <div class="basmala">بسم الله الرحمن الرحيم</div>
+        <h1>İlim ve İbadet Takibi</h1>
+        <p class="subtitle">Allah rızası için yaptıklarını takip et, manevi mertebeleri yükselt.</p>
+    </div>
+
+    <div class="stats-panel">
+        <div class="stat-box">
+            <div class="stat-val" id="totalPoints">0</div>
+            <div class="stat-label">Toplam Sevap</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-val" id="completedCount">0</div>
+            <div class="stat-label">İşlenen Amel</div>
+        </div>
+    </div>
+
+    <div class="level-container">
+                <div class="level-number" id="levelNumber">1</div>
+        <div class="level-title" id="levelTitle">Mümin Adayı</div>
+        <div class="level-progress" id="nextLevelInfo">Sonraki mertebeye geçiş için 50 amel lazım</div>
+    </div>
+
+    <div class="input-group">
+        <select id="taskType">
+            <option value="5 Vakit Namaz">5 Vakit Namaz</option>
+            <option value="Kur'an Okuma">Kur'an Okuma</option>
+            <option value="Ders Çalışma">Ders Çalışma (İlim)</option>
+            <option value="Sadaka">Sadaka</option>
+            <option value="Kütüphane">Kütüphane</option>
+            <option value="Aileye Yardım">Aileye Yardım</option>
+            <option value="Sabır">Sabır ve Şükür</option>
+        </select>
+        <button class="add-btn" onclick="addTask()">Ameli Kaydet</button>
+    </div>
+
+    <ul class="task-list" id="taskList">
+        <!-- Görevler buraya gelecek (Yeni eklenenler üstte) -->
+    </ul>
+  <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-arabic">رَبِّ زِدْنَا عِلْمًا</div>
+            <p style="margin-bottom: 10px;">Rabbim, ilmimizi arttır.</p>
+            <p class="copyright">© <span id="year"></span> Eslem Nur Çetin | İlim ve İbadet Takibi. Tüm hakları saklıdır.</p>
+            
+        </div>
+    </footer>
+</div>
+
+  
+<script>
+    // --- TEMA YÖNETİMİ (Dark/Light Mode) ---
+    const settingsMenu = document.getElementById('settingsMenu');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlElement = document.documentElement;
+
+    // Kayıtlı temayı kontrol et (Varsayılan 'light')
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    htmlElement.setAttribute('data-theme', savedTheme);
+    updateThemeUI(savedTheme);
+
+    // Ayarlar menüsünü aç/kapa
+    function toggleSettingsMenu() {
+        settingsMenu.classList.toggle('active');
+    }
+
+    // Temayı değiştir
+    function toggleTheme() {
+        const currentTheme = htmlElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        htmlElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeUI(newTheme);
+    }
+
+    // Menüdeki yazı ve ikonu güncelle
+    function updateThemeUI(theme) {
+        if (theme === 'dark') {
+            themeText.textContent = 'Aydınlık Mod';
+            themeIcon.textContent = '☀️';
+        } else {
+            themeText.textContent = 'Koyu Mod';
+            themeIcon.textContent = '🌙';
+        }
+    }
+
+    // Menü dışına tıklandığında menüyü kapat
+    document.addEventListener('click', function(event) {
+        const isClickInside = settingsMenu.contains(event.target) || event.target.classList.contains('settings-btn');
+        if (!isClickInside && settingsMenu.classList.contains('active')) {
+            settingsMenu.classList.remove('active');
+        }
+    });
+
+    // ---  GÖREV MANTIĞI ---
+    
+    // Verileri Tarayıcıda Sakla
+    let tasks = JSON.parse(localStorage.getItem('studentTasks')) || [];
+
+    // Verileri Kaydetme ve Arayüzü Güncelleme Fonksiyonu
+    function saveData() {
+        try {
+            localStorage.setItem('studentTasks', JSON.stringify(tasks));
+            renderTasks();
+            updateStats();
+        } catch (e) {
+            console.error("Veri kaydedilemedi:", e);
+            alert("Tarayıcı hafızası dolu olabilir veya izin vermiyor. Lütfen tarayıcı geçmişi temizlemeyi deneyin.");
+        }
+    }
+
+    function addTask() {
+        const select = document.getElementById('taskType');
+        const type = select.value;
+        
+        // Seçili option'ın metnini al
+        const selectedOption = select.options[select.selectedIndex];
+        const name = selectedOption.text; 
+
+        const points = getPoints(type);
+        
+        const newTask = {
+            id: Date.now(),
+            name: name,
+            points: points,
+            completed: false,
+            date: new Date().toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' })
+        };
+
+        tasks.push(newTask);
+        saveData();
+    }
+
+    function getPoints(type) {
+        if(type.includes("Namaz")) return 10;
+        if(type.includes("Kur'an")) return 5;
+        if(type.includes("Ders")) return 3;
+        if(type.includes("Sadaka")) return 5;
+        return 2;
+    }
+
+    function toggleTask(id) {
+        const index = tasks.findIndex(t => t.id === id);
+        if (index !== -1) {
+            tasks[index].completed = !tasks[index].completed;
+            saveData();
+        }
+    }
+
+    function deleteTask(id) {
+        if(confirm("Bu ameli silmek istediğinize emin misiniz? (Bu işlem geri alınamaz)")) {
+            const initialLength = tasks.length;
+            tasks = tasks.filter(t => t.id !== id);
+            
+            if (tasks.length < initialLength) {
+                saveData();
+            } else {
+                alert("İşlem bulunamadı veya zaten silinmiş.");
+            }
+        }
+    }
+
+    // İslami Seviye Mantığı
+    function updateStats() {
+        const total = tasks.filter(t => t.completed).reduce((sum, t) => sum + t.points, 0);
+        const completed = tasks.filter(t => t.completed).length;
+        
+        document.getElementById('totalPoints').innerText = total;
+        document.getElementById('completedCount').innerText = completed;
+
+        const pointsPerLevel = 50;
+        let currentLevel = 1 + Math.floor(total / pointsPerLevel);
+        
+        const pointsNeeded = (currentLevel * pointsPerLevel) - total;
+        
+        const titles = [
+            "Mümin Adayı", "Talebe", "Salih", "Mücahid", "Muhsin", 
+            "Tevafuklu", "Sıddık", "Mü'min-i Kâmil", "Hâzık", "Rabbanî", 
+            "Mücahid-i Ekber", "İlim Sahibi", "Hakikat Ehli", "Allâh'ın Kulu", 
+            "Mücahid-i Rabbânî", "Hizmetkâr", "Mürşid-i Ahsen", "İlham Sahibi", 
+            "Sırat-ı Mustakîm", "Cennetlik"
+        ];
+
+        let titleIndex = currentLevel - 1;
+        let levelTitle = "Mümin"; 
+
+        if (titleIndex < titles.length) {
+            levelTitle = titles[titleIndex];
+        } else {
+            levelTitle = `Mümin-i Kâmil (Sv. ${currentLevel})`;
+        }
+
+        document.getElementById('levelNumber').innerText = currentLevel;
+        document.getElementById('levelTitle').innerText = levelTitle;
+        
+        let progressText = "";
+        if (pointsNeeded <= 0 && total % pointsPerLevel === 0) {
+             progressText = "Mertebe yükseldi! Allah kabul etsin. 🤲";
+        } else {
+             let nextTitle = titles[Math.min(titleIndex + 1, titles.length - 1)];
+             progressText = `${pointsNeeded} amel daha: ${nextTitle} mertebesine`;
+        }
+        document.getElementById('nextLevelInfo').innerText = progressText;
+    }
+
+    function renderTasks() {
+        const list = document.getElementById('taskList');
+        list.innerHTML = '';
+        
+        const reversedTasks = [...tasks].reverse();
+
+        if (reversedTasks.length === 0) {
+            list.innerHTML = `<li style="text-align:center; padding: 20px; color: var(--text-light); font-style: italic;">Henüz hiç amel kaydedilmedi. İlk adımını şimdiden at!</li>`;
+            return;
+        }
+
+        reversedTasks.forEach(task => {
+            const li = document.createElement('li');
+            li.className = `task-item ${task.completed ? 'completed' : ''}`;
+            
+            li.innerHTML = `
+                <div class="task-info">
+                    <div class="task-name">${task.name}</div>
+                    <div class="task-meta">
+                        <span>${task.date}</span>
+                        <span class="task-points">+${task.points} Sevap</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn-check" onclick="toggleTask(${task.id})" title="${task.completed ? 'İşareti kaldır' : 'Tamamla'}">
+                        ${task.completed ? '✓' : '○'}
+                    </button>
+                    <button class="btn-delete" onclick="deleteTask(${task.id})" title="Sil">
+                        ✕
+                    </button>
+                </div>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    
+    renderTasks();
+    updateStats();
+</script>
+
+</body>
+</html>
