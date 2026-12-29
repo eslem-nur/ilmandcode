@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilm &amp; Code — İlim ve Kod Buluşuyor</title>
+<meta name="description" content="Ilm &amp; Code: Kur'an, hadis, fıkıh, Arapça ve günlük ibadet takibi için tek yerde toplanmış sade dijital araçlar. Tüm ilerlemeniz kendi cihazınızda kalır.">
+<meta name="theme-color" content="#A06872">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --primary:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;
+  --bg:#FFF9F9;--bg2:#FFF0F5;--card:#FFFFFF;--card2:#FDF5F5;
+  --text:#4E342E;--text2:#8D6E63;--muted:#A89080;
+  --border:#F0E6E6;--note:#FFF0F5;
+  --shadow:0 4px 15px rgba(183,110,121,.15);
+  --shadow-lg:0 12px 38px rgba(183,110,121,.22);
+  --r:18px;--t:.3s ease;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Lato','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --primary:#CC8E98;--primary-dark:#A06872;--primary-light:#E0A4AC;
+  --bg:#0D0D0D;--bg2:#141414;--card:#1A1A1A;--card2:#222222;
+  --text:#F5F5F0;--text2:#B0B0B0;--muted:#808080;
+  --border:#2A2A2A;--note:#252525;
+  --shadow:0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 42px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--text);font-weight:700}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+/* ── Butonlar ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 26px;border-radius:30px;font-weight:700;font-size:.92rem;cursor:pointer;border:2px solid var(--primary);background:transparent;color:var(--primary);transition:all var(--t);min-height:46px;white-space:nowrap;font-family:var(--sans)}
+.btn i{font-size:.95em}
+.btn:hover{background:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-solid{background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+.btn-solid:hover{filter:brightness(.93);color:#fff}
+.btn-sm{padding:8px 18px;min-height:40px;font-size:.85rem}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all var(--t);flex-shrink:0}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ── Header ── */
+header.site{position:sticky;top:0;z-index:300;background:var(--card);border-bottom:1px solid var(--border);transition:box-shadow var(--t)}
+header.site.scrolled{box-shadow:var(--shadow)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.18rem;font-weight:700;color:var(--text);flex-shrink:0}
+.site-logo{height:clamp(52px,5.5vw,68px);width:auto;flex-shrink:0;display:block;object-fit:contain;transition:transform var(--t)}
+.brand:hover .site-logo{transform:scale(1.06)}
+[data-theme="dark"] .site-logo{filter:brightness(1.15) contrast(1.05)}
+.brand b{color:var(--primary);font-weight:700}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:.9rem;font-weight:700;color:var(--text2);position:relative;padding:4px 0;transition:color var(--t)}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none}
+@media(max-width:980px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(18px,4vw,40px) 16px;box-shadow:var(--shadow);display:none}
+  .nav-links.open{display:flex;animation:fade .22s ease}
+  .nav-links a{padding:13px 4px;border-bottom:1px dashed var(--border)}
+  .nav-links a::after{display:none}
+  .menu-btn{display:flex}
+}
+@media(max-width:560px){
+  .brand{font-size:1rem}
+  .site-logo{height:46px}
+  .nav-actions{gap:7px}
+  .nav-actions .btn-sm{padding:8px 13px;font-size:.8rem}
+  .nav-actions .icon-btn{width:40px;height:40px;font-size:.98rem}
+}
+
+/* ── Dil menüsü ── */
+.lang-dropdown{position:relative}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;min-width:170px;display:none;z-index:400}
+.lang-menu.open{display:block;animation:fade .2s ease}
+.lang-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:none;background:transparent;border-radius:9px;color:var(--text);font-family:var(--sans);font-size:.92rem;font-weight:600;cursor:pointer;transition:background var(--t);text-align:start}
+.lang-menu button:hover{background:var(--note);color:var(--primary)}
+.lang-menu button.on{color:var(--primary);font-weight:700}
+.lang-menu button.on::after{content:'\2713';margin-inline-start:auto;font-weight:700}
+
+/* ── Hero ── */
+.hero{position:relative;padding:clamp(38px,6vw,78px) 0 clamp(30px,5vw,62px);background:
+  radial-gradient(60% 55% at 12% 8%,var(--bg2),transparent 70%),
+  radial-gradient(50% 50% at 95% 0%,var(--note),transparent 65%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--note);border:1px solid var(--border);border-radius:20px;padding:6px 16px;margin-bottom:18px}
+.hero h1{font-size:clamp(1.95rem,4.5vw,3.25rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;background:linear-gradient(90deg,var(--primary),var(--primary-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{margin-top:18px;color:var(--text2);font-size:clamp(.95rem,1.4vw,1.05rem);max-width:52ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-facts{display:flex;gap:clamp(16px,3vw,34px);list-style:none;margin-top:32px;flex-wrap:wrap}
+.hero-facts li{display:flex;flex-direction:column}
+.hero-facts b{font-family:var(--serif);font-size:1.7rem;color:var(--primary);line-height:1.1}
+.hero-facts span{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
+
+.hero-art{position:relative;display:flex;justify-content:center}
+.code-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:20px 22px;transform:rotate(-1.4deg);width:min(420px,100%);transition:transform var(--t);direction:ltr}
+.code-card:hover{transform:rotate(0deg) translateY(-4px)}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--primary-light);opacity:.75}
+.dots span:nth-child(2){background:var(--primary);opacity:.6}
+.dots span:nth-child(3){background:var(--muted);opacity:.5}
+.code-card pre{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.82rem;line-height:1.85;color:var(--text2);white-space:pre-wrap;overflow-x:auto;text-align:left}
+.code-card .k{color:var(--primary);font-weight:700}
+.code-card .s{color:var(--primary-dark)}
+.quote-badge{position:absolute;bottom:-18px;inset-inline-end:8px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:10px 18px;font-family:var(--serif);font-size:1.15rem;color:var(--primary);transform:rotate(2deg)}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{order:-1;margin-bottom:8px}
+  .code-card{transform:rotate(-1deg)}
+  .quote-badge{inset-inline-end:0}
+}
+
+/* ── Bölümler ── */
+section{padding:clamp(44px,7vw,86px) 0}
+.sec-head{max-width:660px;margin-bottom:clamp(26px,4vw,44px)}
+.sec-head .tag{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);display:block;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}
+.sec-head p{color:var(--text2);margin-top:12px;font-size:.97rem}
+
+/* ── Hakkında ── */
+.about{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.feature{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 24px;transition:all var(--t)}
+.feature:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary-light)}
+.feature .ico{width:52px;height:52px;border-radius:14px;background:var(--note);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
+.feature h3{font-size:1.15rem;margin-bottom:8px;color:var(--primary)}
+.feature p{font-size:.9rem;color:var(--text2)}
+
+/* ── Uygulamalar ── */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:11px 24px;border-radius:30px;border:2px solid var(--border);background:transparent;color:var(--text2);font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--sans);transition:all var(--t);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.tab:hover:not(.active){border-color:var(--primary);color:var(--primary)}
+.tab.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:var(--shadow)}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:20px}
+.app-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.175,.885,.32,1.27),box-shadow .3s,border-color .3s}
+.app-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary-light)}
+.app-icon{width:52px;height:52px;border-radius:14px;background:var(--note);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
+.app-card h3{font-size:1.06rem;color:var(--primary);margin-bottom:7px;font-family:var(--serif)}
+.app-card p{font-size:.87rem;color:var(--text2);flex-grow:1;margin-bottom:16px}
+.app-foot{display:flex;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--border);padding-top:14px}
+.app-foot a{font-size:.82rem;font-weight:800;color:var(--primary);border:2px solid var(--primary);border-radius:22px;padding:7px 16px;transition:all var(--t);min-height:36px;display:inline-flex;align-items:center;gap:6px;font-family:var(--sans)}
+.app-foot a:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.apps-note{margin-top:24px;font-size:.86rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start;background:var(--note);border:1px dashed var(--primary);border-radius:var(--r);padding:14px 18px}
+.apps-note i{color:var(--primary);margin-top:4px}
+
+/* ── Nasıl çalışır ── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 24px 24px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;inset-inline-start:22px;width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--serif);font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.step h3{font-size:1.05rem;margin:6px 0 8px;color:var(--primary)}
+.step p{font-size:.89rem;color:var(--text2)}
+
+/* ── Hesap & Veriler ── */
+.account{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.acc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 22px}
+.acc-card .ico{width:46px;height:46px;border-radius:12px;background:var(--note);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:13px}
+.acc-card h3{font-size:1.02rem;color:var(--primary);margin-bottom:7px}
+.acc-card p{font-size:.87rem;color:var(--text2)}
+.acc-warn{margin-top:24px;display:flex;gap:12px;align-items:flex-start;background:var(--note);border:1px dashed var(--primary);border-radius:var(--r);padding:16px 20px;font-size:.88rem;color:var(--text2)}
+.acc-warn i{color:var(--primary);font-size:1.05rem;margin-top:3px}
+
+/* ── Gizlilik + CTA ── */
+.privacy{background:linear-gradient(135deg,var(--bg2),var(--note));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,48px);align-items:center}
+.privacy h2{font-size:clamp(1.5rem,3vw,2.05rem)}
+.privacy p{color:var(--text2);margin-top:14px;font-size:.96rem}
+.privacy ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.privacy li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--text2)}
+.privacy li i{color:var(--primary);margin-top:5px;font-size:.85rem}
+.cta-card{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(24px,4vw,38px);text-align:center}
+.cta-card .emblem{width:64px;height:64px;margin:0 auto 12px;border-radius:18px;background:var(--note);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.cta-card h3{font-size:1.4rem;color:var(--text)}
+.cta-card p{font-size:.9rem;color:var(--text2);margin:10px 0 22px}
+@media(max-width:800px){.privacy-grid{grid-template-columns:1fr}}
+
+/* ── Footer ── */
+footer.site{background:var(--card);border-top:1px solid var(--border);padding:38px 0 26px}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start;padding-bottom:24px;border-bottom:1px dashed var(--border)}
+.foot-brand{display:flex;gap:12px;align-items:center}
+.foot-brand img{height:44px;width:auto}
+[data-theme="dark"] .foot-brand img{filter:brightness(1.15) contrast(1.05)}
+.foot-brand b{font-family:var(--serif);font-size:1.05rem;display:block;color:var(--primary)}
+.foot-brand span{font-size:.8rem;color:var(--muted)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{font-size:.86rem;font-weight:700;color:var(--text2);transition:color var(--t)}
+.foot-links a:hover{color:var(--primary)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:20px;font-size:.8rem;color:var(--muted)}
+.foot-quote{font-family:var(--serif);color:var(--primary);font-size:.95rem}
+
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+[dir="rtl"] .nav-links a::after{transform-origin:right}
+[dir="rtl"] .step::before{font-family:var(--serif)}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site" id="siteHeader">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Ilm &amp; Code">
+      <img src="png/logo/logo.png" alt="Ilm &amp; Code" class="site-logo">
+      <span>Ilm <b>&amp;</b> Code</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Menu">
+      <a href="#hakkinda" data-i18n="nav_about">Hakkında</a>
+      <a href="#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
+      <a href="#nasil" data-i18n="nav_how">Nasıl Çalışır?</a>
+      <a href="#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
+      <a href="#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-dropdown">
+        <button class="icon-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language">
+          <i class="fa-solid fa-globe"></i>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button data-lang="tr" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+          <button data-lang="en" onclick="setLang('en')">🇬🇧 English</button>
+          <button data-lang="de" onclick="setLang('de')">🇩🇪 Deutsch</button>
+          <button data-lang="fr" onclick="setLang('fr')">🇫🇷 Français</button>
+          <button data-lang="ar" onclick="setLang('ar')">🇸🇦 العربية</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema"><i class="fa-solid fa-moon"></i></button>
+      <a class="btn btn-solid btn-sm" data-portal href="index.html"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="fa-solid fa-book-open"></i><span data-i18n="hero_badge">İlim &amp; Kod</span></span>
+      <h1 data-i18n-html="hero_title">İlmi <em>kodla</em>,<br>kodu <em>ilimle</em> öğren.</h1>
+      <p class="lead" data-i18n="hero_lead">Kur'an, hadis, fıkıh, Arapça ve günlük ibadet takibi için geliştirdiğim sade dijital araçlar. Hepsi tek bir panelde birleşir; ilerlemeniz yalnızca sizin cihazınızda saklanır.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" data-portal href="index.html"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="cta1">Panele Gir</span></a>
+        <a class="btn" href="#uygulamalar"><i class="fa-solid fa-layer-group"></i><span data-i18n="cta2">Uygulamaları Gör</span></a>
+      </div>
+      <ul class="hero-facts">
+        <li><b id="statApps">15</b><span data-i18n="fact_apps">uygulama</span></li>
+        <li><b>3</b><span data-i18n="fact_cats">kategori</span></li>
+        <li><b>5</b><span data-i18n="fact_langs">dil desteği</span></li>
+        <li><b>%100</b><span data-i18n="fact_private">cihazda saklı</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="code-card">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <pre><code><span class="k">const</span> ilim = {
+  kaynak: <span class="s">"Kur'an &amp; Sünnet"</span>,
+  araç:   <span class="s">"kod"</span>,
+  mekân:  <span class="s">"senin cihazın"</span>
+};
+
+<span class="k">→</span> tek panel · sıfır sunucu</code></pre>
+      </div>
+      <div class="quote-badge">رَبِّ زِدْنَا عِلْمًا</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HAKKINDA ══════════ -->
+<section class="about" id="hakkinda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="about_tag">Hakkında</span>
+      <h2 data-i18n="about_title">İlim önce gelir, kod onun hizmetkârıdır</h2>
+      <p data-i18n="about_lead">Ilm &amp; Code, klasik ilim geleneğini modern arayüzlerle buluşturan kişisel bir çalışma alanıdır. Her araç tek bir soruyla başlar: bu, öğrenmeyi kolaylaştırıyor mu?</p>
+    </div>
+    <div class="about-grid">
+      <div class="feature reveal">
+        <div class="ico"><i class="fa-solid fa-book-open"></i></div>
+        <h3 data-i18n="f1_title">İlim önce gelir</h3>
+        <p data-i18n="f1_desc">Hafızlık takibinden hadis rehberlerine kadar her uygulama, köklü ilim geleneğine saygılı ve sade bir dille tasarlandı.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="ico"><i class="fa-solid fa-code"></i></div>
+        <h3 data-i18n="f2_title">Kod araç olur</h3>
+        <p data-i18n="f2_desc">Hızlı, çevrimdışı çalışan, kurulum gerektirmeyen web uygulamaları. Tarayıcınızda açılır, dikkatinizi dağıtmaz.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="ico"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 data-i18n="f3_title">Cihazında kalır</h3>
+        <p data-i18n="f3_desc">Hesap yok, sunucu yok, izleme yok. Notlarınız ve ilerlemeniz yalnızca kendi tarayıcınızın deposunda tutulur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UYGULAMALAR ══════════ -->
+<section id="uygulamalar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="apps_tag">Uygulamalar</span>
+      <h2 data-i18n="apps_title">Panelde seni bekleyen araçlar</h2>
+      <p data-i18n="apps_lead">Üç ana başlık altında toplanan uygulamaların tamamı tek bir panelden açılır. Aşağıdan bir başlık seçip göz atabilirsin.</p>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab active" data-g="ilm" role="tab" aria-selected="true"><i class="fa-solid fa-book-open"></i><span data-i18n="tab_ilm">İlim</span></button>
+      <button class="tab" data-g="guides" role="tab" aria-selected="false"><i class="fa-solid fa-compass"></i><span data-i18n="tab_guides">Rehberler</span></button>
+      <button class="tab" data-g="tools" role="tab" aria-selected="false"><i class="fa-solid fa-screwdriver-wrench"></i><span data-i18n="tab_tools">Araçlar</span></button>
+    </div>
+
+    <div class="apps-grid" id="appsGrid"></div>
+
+    <p class="apps-note"><i class="fa-solid fa-link"></i><span data-i18n="apps_note">Uygulamalar ilim paneline bağlıdır. Giriş ve ilerleme takibi panel üzerinden yapılır; buradaki bağlantılar doğrudan ilgili uygulamayı açar.</span></p>
+  </div>
+</section>
+
+<!-- ══════════ NASIL ÇALIŞIR ══════════ -->
+<section id="nasil">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="how_tag">Nasıl Çalışır?</span>
+      <h2 data-i18n="how_title">Üç adımda başla</h2>
+      <p data-i18n="how_lead">Kurulum yok, üyelik zorunluluğu yok. Panelde kendine bir profil oluştur, uygulamaları aç, ilerlemeni takip et.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3 data-i18n="s1_t">Panele gir</h3>
+        <p data-i18n="s1_d">Bir kullanıcı adı ve PIN belirle. Profilin yalnızca bu cihazda oluşturulur.</p>
+      </div>
+      <div class="step reveal">
+        <h3 data-i18n="s2_t">Uygulamayı seç</h3>
+        <p data-i18n="s2_d">İlim, rehberler veya araçlar sekmesinden bir uygulama aç. Açtığın uygulamalar profilinde listelenir.</p>
+      </div>
+      <div class="step reveal">
+        <h3 data-i18n="s3_t">İlerlemen sende kalsın</h3>
+        <p data-i18n="s3_d">Kaydettiğin her şey tarayıcında tutulur; istersen tek tıkla yedek alıp geri yükleyebilirsin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HESAP & VERİLER ══════════ -->
+<section class="account" id="hesap">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="acc_tag">Hesap &amp; Veriler</span>
+      <h2 data-i18n="acc_title">Hesabın cihazına bağlıdır</h2>
+      <p data-i18n="acc_lead">Ilm &amp; Code'ta hesap bir sunucuda değil, tarayıcının kendi deposunda (localStorage) tutulur. Bu yüzden aşağıdaki durumları bilmek önemlidir:</p>
+    </div>
+    <div class="acc-grid">
+      <div class="acc-card reveal">
+        <div class="ico"><i class="fa-solid fa-trash-can"></i></div>
+        <h3 data-i18n="acc_1t">Tarayıcı geçmişini / verilerini silersen</h3>
+        <p data-i18n="acc_1d">Tarayıcı ayarlarından "geçmişi ve site verilerini temizle" dediğinde bu siteye ait kayıtlar da silinir. Profilin ve ilerlemen kaybolur; bu işlem geri alınamaz.</p>
+      </div>
+      <div class="acc-card reveal">
+        <div class="ico"><i class="fa-solid fa-arrows-rotate"></i></div>
+        <h3 data-i18n="acc_2t">Tarayıcı veya cihaz değiştirirsen</h3>
+        <p data-i18n="acc_2d">Başka bir tarayıcıda (Chrome, Safari, Firefox…) ya da başka bir cihazda açtığında profilini göremezsin; her tarayıcı kendi deposunu kullanır. Gizli/özel pencerede oluşturulan hesaplar pencere kapanınca silinir.</p>
+      </div>
+      <div class="acc-card reveal">
+        <div class="ico"><i class="fa-solid fa-download"></i></div>
+        <h3 data-i18n="acc_3t">Yedeğini al, güvende tut</h3>
+        <p data-i18n="acc_3d">Paneldeki "Yedeği indir" düğmesiyle tüm kayıtlarını bir JSON dosyasına aktarabilir, yeni tarayıcıda "Yedeği geri yükle" ile geri alabilirsin. Yedeği düzenli olarak almanı öneririm.</p>
+      </div>
+      <div class="acc-card reveal">
+        <div class="ico"><i class="fa-solid fa-key"></i></div>
+        <h3 data-i18n="acc_4t">Şifreni not al</h3>
+        <p data-i18n="acc_4d">PIN'in cihazda şifrelenmiş olarak tutulur; unutursan kurtarma yolu yoktur ve verilerine erişilemez.</p>
+      </div>
+    </div>
+    <div class="acc-warn reveal">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span data-i18n="acc_warn">Not: Tarayıcının "site verilerini temizle" veya "çerezleri sil" seçenekleri de bu depoyu silebilir. Silme işleminden önce yedek almak her zaman güvenlidir.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GİZLİLİK + CTA ══════════ -->
+<section class="privacy" id="gizlilik">
+  <div class="wrap privacy-grid">
+    <div class="reveal">
+      <span class="tag" style="font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);display:block;margin-bottom:10px" data-i18n="priv_tag">Gizlilik</span>
+      <h2 data-i18n="priv_title">Verileriniz sizin, başka kimsenin değil</h2>
+      <p data-i18n="priv_lead">Ilm &amp; Code bir bulut hizmeti değildir. Hiçbir hesap bilgisi, not ya da ilerleme dışarı gönderilmez.</p>
+      <ul>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="p1">Hesap, e-posta veya telefon gerekmez.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="p2">Tüm kayıtlar yalnızca tarayıcı deposunda (localStorage) tutulur.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="p3">Aynı cihazda birden fazla profil oluşturabilirsin.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i><span data-i18n="p4">Yedek alma ve geri yükleme tamamen senin kontrolünde.</span></li>
+      </ul>
+    </div>
+    <div class="cta-card reveal">
+      <div class="emblem"><i class="fa-solid fa-book-open"></i></div>
+      <h3 data-i18n="cta_title">Çalışmaya başlamaya hazır mısın?</h3>
+      <p data-i18n="cta_text">Panelde kendine bir profil oluştur, tüm uygulamalara tek yerden eriş.</p>
+      <a class="btn btn-solid" data-portal href="index.html" style="width:100%"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="cta_btn">Ilm &amp; Code Paneli</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="png/logo/logo.png" alt="Ilm &amp; Code">
+        <div>
+          <b>Ilm &amp; Code</b>
+          <span data-i18n="foot_tagline">İlim ve kodun buluştuğu yer</span>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#hakkinda" data-i18n="nav_about">Hakkında</a>
+        <a href="#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
+        <a href="#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
+        <a href="#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
+        <a data-portal href="index.html" data-i18n="foot_portal">Panel</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Ilm &amp; Code</span>
+      <span class="foot-quote" data-i18n="foot_quote">رَبِّ زِدْنَا عِلْمًا · Rabbim, ilmimizi arttır</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════ AYAR ═══════
+   Panelin bulunduğu klasör. Site panel ile aynı klasördeyse boş bırak.
+   Farklıysa örn. '/official/' veya 'https://ornek.com/official/' yaz. */
+var PORTAL_BASE = '';
+var PORTAL_ENTRY = PORTAL_BASE + 'index.html';
+
+/* ═══════ DİL ═══════ */
+var LANGS = ['tr','en','de','fr','ar'];
+var cur = 'tr';
+
+var I18N = {
+tr:{
+  pageTitle:"Ilm & Code — İlim ve Kod Buluşuyor",
+  nav_about:"Hakkında", nav_apps:"Uygulamalar", nav_how:"Nasıl Çalışır?", nav_privacy:"Gizlilik", nav_account:"Hesap & Veriler", nav_portal:"Panele Gir",
+  hero_badge:"İlim & Kod",
+  hero_title:"İlmi <em>kodla</em>,<br>kodu <em>ilimle</em> öğren.",
+  hero_lead:"Kur'an, hadis, fıkıh, Arapça ve günlük ibadet takibi için geliştirdiğim sade dijital araçlar. Hepsi tek bir panelde birleşir; ilerlemeniz yalnızca sizin cihazınızda saklanır.",
+  cta1:"Panele Gir", cta2:"Uygulamaları Gör",
+  fact_apps:"uygulama", fact_cats:"kategori", fact_langs:"dil desteği", fact_private:"cihazda saklı",
+  about_tag:"Hakkında", about_title:"İlim önce gelir, kod onun hizmetkârıdır",
+  about_lead:"Ilm & Code, klasik ilim geleneğini modern arayüzlerle buluşturan kişisel bir çalışma alanıdır. Her araç tek bir soruyla başlar: bu, öğrenmeyi kolaylaştırıyor mu?",
+  f1_title:"İlim önce gelir", f1_desc:"Hafızlık takibinden hadis rehberlerine kadar her uygulama, köklü ilim geleneğine saygılı ve sade bir dille tasarlandı.",
+  f2_title:"Kod araç olur", f2_desc:"Hızlı, çevrimdışı çalışan, kurulum gerektirmeyen web uygulamaları. Tarayıcınızda açılır, dikkatinizi dağıtmaz.",
+  f3_title:"Cihazında kalır", f3_desc:"Hesap yok, sunucu yok, izleme yok. Notlarınız ve ilerlemeniz yalnızca kendi tarayıcınızın deposunda tutulur.",
+  apps_tag:"Uygulamalar", apps_title:"Panelde seni bekleyen araçlar",
+  apps_lead:"Üç ana başlık altında toplanan uygulamaların tamamı tek bir panelden açılır. Aşağıdan bir başlık seçip göz atabilirsin.",
+  tab_ilm:"İlim", tab_guides:"Rehberler", tab_tools:"Araçlar",
+  apps_note:"Uygulamalar ilim paneline bağlıdır. Giriş ve ilerleme takibi panel üzerinden yapılır; buradaki bağlantılar doğrudan ilgili uygulamayı açar.",
+  open:"Aç",
+  how_tag:"Nasıl Çalışır?", how_title:"Üç adımda başla",
+  how_lead:"Kurulum yok, üyelik zorunluluğu yok. Panelde kendine bir profil oluştur, uygulamaları aç, ilerlemeni takip et.",
+  s1_t:"Panele gir", s1_d:"Bir kullanıcı adı ve PIN belirle. Profilin yalnızca bu cihazda oluşturulur.",
+  s2_t:"Uygulamayı seç", s2_d:"İlim, rehberler veya araçlar sekmesinden bir uygulama aç. Açtığın uygulamalar profilinde listelenir.",
+  s3_t:"İlerlemen sende kalsın", s3_d:"Kaydettiğin her şey tarayıcında tutulur; istersen tek tıkla yedek alıp geri yükleyebilirsin.",
+  acc_tag:"Hesap & Veriler", acc_title:"Hesabın cihazına bağlıdır",
+  acc_lead:"Ilm & Code'ta hesap bir sunucuda değil, tarayıcının kendi deposunda (localStorage) tutulur. Bu yüzden aşağıdaki durumları bilmek önemlidir:",
+  acc_1t:"Tarayıcı geçmişini / verilerini silersen", acc_1d:"Tarayıcı ayarlarından \"geçmişi ve site verilerini temizle\" dediğinde bu siteye ait kayıtlar da silinir. Profilin ve ilerlemen kaybolur; bu işlem geri alınamaz.",
+  acc_2t:"Tarayıcı veya cihaz değiştirirsen", acc_2d:"Başka bir tarayıcıda (Chrome, Safari, Firefox…) ya da başka bir cihazda açtığında profilini göremezsin; her tarayıcı kendi deposunu kullanır. Gizli/özel pencerede oluşturulan hesaplar pencere kapanınca silinir.",
+  acc_3t:"Yedeğini al, güvende tut", acc_3d:"Paneldeki \"Yedeği indir\" düğmesiyle tüm kayıtlarını bir JSON dosyasına aktarabilir, yeni tarayıcıda \"Yedeği geri yükle\" ile geri alabilirsin. Yedeği düzenli olarak almanı öneririm.",
+  acc_4t:"Şifreni not al", acc_4d:"PIN'in cihazda şifrelenmiş olarak tutulur; unutursan kurtarma yolu yoktur ve verilerine erişilemez.",
+  acc_warn:"Not: Tarayıcının \"site verilerini temizle\" veya \"çerezleri sil\" seçenekleri de bu depoyu silebilir. Silme işleminden önce yedek almak her zaman güvenlidir.",
+  priv_tag:"Gizlilik", priv_title:"Verileriniz sizin, başka kimsenin değil",
+  priv_lead:"Ilm & Code bir bulut hizmeti değildir. Hiçbir hesap bilgisi, not ya da ilerleme dışarı gönderilmez.",
+  p1:"Hesap, e-posta veya telefon gerekmez.", p2:"Tüm kayıtlar yalnızca tarayıcı deposunda (localStorage) tutulur.",
+  p3:"Aynı cihazda birden fazla profil oluşturabilirsin.", p4:"Yedek alma ve geri yükleme tamamen senin kontrolünde.",
+  cta_title:"Çalışmaya başlamaya hazır mısın?", cta_text:"Panelde kendine bir profil oluştur, tüm uygulamalara tek yerden eriş.", cta_btn:"Ilm & Code Paneli",
+  foot_tagline:"İlim ve kodun buluştuğu yer", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا · Rabbim, ilmimizi arttır"
+},
+en:{
+  pageTitle:"Ilm & Code — Where Ilm and Code Meet",
+  nav_about:"About", nav_apps:"Apps", nav_how:"How It Works", nav_privacy:"Privacy", nav_account:"Account & Data", nav_portal:"Go to Panel",
+  hero_badge:"Ilm & Code",
+  hero_title:"Learn <em>ilm</em> with code,<br>learn code with <em>ilm</em>.",
+  hero_lead:"Simple digital tools for Qur'an, hadith, fiqh, Arabic and daily worship tracking. They all come together in one panel; your progress stays only on your device.",
+  cta1:"Go to Panel", cta2:"See Apps",
+  fact_apps:"apps", fact_cats:"categories", fact_langs:"language support", fact_private:"stored on device",
+  about_tag:"About", about_title:"Knowledge comes first, code is its servant",
+  about_lead:"Ilm & Code is a personal workspace that brings the classical tradition of knowledge together with modern interfaces. Every tool starts with one question: does this make learning easier?",
+  f1_title:"Knowledge comes first", f1_desc:"From hifz tracking to hadith guides, every app is designed with respect for the classical tradition and in simple language.",
+  f2_title:"Code becomes a tool", f2_desc:"Fast web apps that work offline and need no installation. They open in your browser and never distract you.",
+  f3_title:"Stays on your device", f3_desc:"No account, no server, no tracking. Your notes and progress are kept only in your own browser storage.",
+  apps_tag:"Apps", apps_title:"Tools waiting for you in the panel",
+  apps_lead:"All apps under three main headings open from one panel. Pick a heading below and browse.",
+  tab_ilm:"Ilm", tab_guides:"Guides", tab_tools:"Tools",
+  apps_note:"The apps are linked to the ilm panel. Login and progress tracking happen through the panel; the links here open the relevant app directly.",
+  open:"Open",
+  how_tag:"How It Works", how_title:"Get started in three steps",
+  how_lead:"No installation, no mandatory sign-up. Create a profile in the panel, open the apps and track your progress.",
+  s1_t:"Enter the panel", s1_d:"Choose a username and a PIN. Your profile is created only on this device.",
+  s2_t:"Pick an app", s2_d:"Open an app from the Ilm, Guides or Tools tab. The apps you open are listed in your profile.",
+  s3_t:"Keep your progress", s3_d:"Everything you save stays in your browser; you can back it up and restore it in one click.",
+  acc_tag:"Account & Data", acc_title:"Your account is tied to your device",
+  acc_lead:"In Ilm & Code an account is not stored on a server but in the browser's own storage (localStorage). That is why these situations matter:",
+  acc_1t:"If you clear browser history / data", acc_1d:"When you choose \"clear history and site data\" in your browser settings, this site's records are deleted too. Your profile and progress are gone; this cannot be undone.",
+  acc_2t:"If you change browser or device", acc_2d:"If you open the site in another browser (Chrome, Safari, Firefox…) or on another device, you will not see your profile; each browser uses its own storage. Accounts created in private/incognito windows are deleted when the window closes.",
+  acc_3t:"Back up and keep it safe", acc_3d:"With the \"Download backup\" button in the panel you can export all your records to a JSON file and restore them in a new browser with \"Restore backup\". Backing up regularly is recommended.",
+  acc_4t:"Write down your PIN", acc_4d:"Your PIN is stored hashed on the device; if you forget it there is no recovery and your data cannot be accessed.",
+  acc_warn:"Note: your browser's \"clear site data\" or \"delete cookies\" options can also wipe this storage. Backing up before deleting is always safe.",
+  priv_tag:"Privacy", priv_title:"Your data is yours, nobody else's",
+  priv_lead:"Ilm & Code is not a cloud service. No account information, notes or progress is sent anywhere.",
+  p1:"No account, email or phone number needed.", p2:"All records are kept only in browser storage (localStorage).",
+  p3:"You can create multiple profiles on the same device.", p4:"Backup and restore are completely under your control.",
+  cta_title:"Ready to start studying?", cta_text:"Create a profile in the panel and access all apps from one place.", cta_btn:"Ilm & Code Panel",
+  foot_tagline:"Where ilm and code meet", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا · O Allah, increase us in knowledge"
+},
+de:{
+  pageTitle:"Ilm & Code — Wo Ilm und Code sich treffen",
+  nav_about:"Über", nav_apps:"Apps", nav_how:"So funktioniert's", nav_privacy:"Datenschutz", nav_account:"Konto & Daten", nav_portal:"Zum Panel",
+  hero_badge:"Ilm & Code",
+  hero_title:"Lerne <em>Ilm</em> mit Code,<br>lerne Code mit <em>Ilm</em>.",
+  hero_lead:"Einfache digitale Werkzeuge für Koran, Hadith, Fiqh, Arabisch und tägliche Anbetung. Alle vereinen sich in einem Panel; dein Fortschritt bleibt nur auf deinem Gerät.",
+  cta1:"Zum Panel", cta2:"Apps ansehen",
+  fact_apps:"Apps", fact_cats:"Kategorien", fact_langs:"Sprachunterstützung", fact_private:"auf dem Gerät gespeichert",
+  about_tag:"Über", about_title:"Wissen zuerst, Code als sein Diener",
+  about_lead:"Ilm & Code ist ein persönlicher Arbeitsbereich, der die klassische Wissenstradition mit modernen Oberflächen verbindet. Jedes Werkzeug beginnt mit einer Frage: Macht das das Lernen leichter?",
+  f1_title:"Wissen kommt zuerst", f1_desc:"Von der Hifz-Verfolgung bis zu Hadith-Leitfäden – jede App ist mit Respekt vor der klassischen Tradition und in einfacher Sprache gestaltet.",
+  f2_title:"Code wird zum Werkzeug", f2_desc:"Schnelle Web-Apps, die offline funktionieren, ohne Installation. Sie öffnen sich im Browser und lenken nicht ab.",
+  f3_title:"Bleibt auf deinem Gerät", f3_desc:"Kein Konto, kein Server, kein Tracking. Notizen und Fortschritt liegen nur im Speicher deines Browsers.",
+  apps_tag:"Apps", apps_title:"Werkzeuge, die im Panel auf dich warten",
+  apps_lead:"Alle Apps unter drei Hauptüberschriften öffnen sich aus einem Panel. Wähle unten eine Überschrift und stöbere.",
+  tab_ilm:"Ilm", tab_guides:"Leitfäden", tab_tools:"Werkzeuge",
+  apps_note:"Die Apps sind mit dem Ilm-Panel verbunden. Anmeldung und Fortschritt laufen über das Panel; die Links hier öffnen die jeweilige App direkt.",
+  open:"Öffnen",
+  how_tag:"So funktioniert's", how_title:"In drei Schritten starten",
+  how_lead:"Keine Installation, kein Pflichtkonto. Lege ein Profil im Panel an, öffne die Apps und verfolge deinen Fortschritt.",
+  s1_t:"Panel öffnen", s1_d:"Wähle einen Benutzernamen und eine PIN. Dein Profil entsteht nur auf diesem Gerät.",
+  s2_t:"App wählen", s2_d:"Öffne eine App aus dem Tab Ilm, Leitfäden oder Werkzeuge. Geöffnete Apps erscheinen in deinem Profil.",
+  s3_t:"Fortschritt behalten", s3_d:"Alles Gespeicherte bleibt im Browser; du kannst es mit einem Klick sichern und wiederherstellen.",
+  acc_tag:"Konto & Daten", acc_title:"Dein Konto ist an dein Gerät gebunden",
+  acc_lead:"Bei Ilm & Code liegt ein Konto nicht auf einem Server, sondern im Speicher des Browsers (localStorage). Deshalb sind diese Fälle wichtig:",
+  acc_1t:"Wenn du Browserverlauf / Daten löschst", acc_1d:"Wenn du in den Browsereinstellungen „Verlauf und Websitedaten löschen“ wählst, werden auch die Einträge dieser Website gelöscht. Profil und Fortschritt gehen verloren; das lässt sich nicht rückgängig machen.",
+  acc_2t:"Wenn du Browser oder Gerät wechselst", acc_2d:"In einem anderen Browser (Chrome, Safari, Firefox…) oder auf einem anderen Gerät siehst du dein Profil nicht; jeder Browser nutzt seinen eigenen Speicher. Konten im privaten Fenster werden beim Schließen gelöscht.",
+  acc_3t:"Backup machen und sicher aufbewahren", acc_3d:"Mit „Backup herunterladen“ im Panel exportierst du alle Einträge in eine JSON-Datei und stellst sie in einem neuen Browser mit „Backup wiederherstellen“ wieder her. Regelmäßige Backups sind empfehlenswert.",
+  acc_4t:"PIN notieren", acc_4d:"Deine PIN wird gehasht auf dem Gerät gespeichert; wenn du sie vergisst, gibt es keine Wiederherstellung und keinen Zugriff auf deine Daten.",
+  acc_warn:"Hinweis: Auch „Websitedaten löschen“ oder „Cookies löschen“ im Browser kann diesen Speicher leeren. Ein Backup vor dem Löschen ist immer sicher.",
+  priv_tag:"Datenschutz", priv_title:"Deine Daten gehören dir, niemandem sonst",
+  priv_lead:"Ilm & Code ist kein Cloud-Dienst. Keine Kontodaten, Notizen oder Fortschritte werden irgendwohin gesendet.",
+  p1:"Kein Konto, keine E-Mail, keine Telefonnummer nötig.", p2:"Alle Einträge liegen nur im Browserspeicher (localStorage).",
+  p3:"Du kannst mehrere Profile auf demselben Gerät anlegen.", p4:"Backup und Wiederherstellung liegen vollständig in deiner Hand.",
+  cta_title:"Bereit zum Lernen?", cta_text:"Lege ein Profil im Panel an und erreiche alle Apps von einem Ort.", cta_btn:"Ilm & Code Panel",
+  foot_tagline:"Wo Ilm und Code sich treffen", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا · Oh Allah, mehre unser Wissen"
+},
+fr:{
+  pageTitle:"Ilm & Code — Là où l'ilm et le code se rencontrent",
+  nav_about:"À propos", nav_apps:"Applications", nav_how:"Comment ça marche", nav_privacy:"Confidentialité", nav_account:"Compte & données", nav_portal:"Ouvrir le panneau",
+  hero_badge:"Ilm & Code",
+  hero_title:"Apprends <em>l'ilm</em> par le code,<br>le code par <em>l'ilm</em>.",
+  hero_lead:"Des outils numériques simples pour le Coran, le hadith, le fiqh, l'arabe et le suivi quotidien de l'adoration. Tous réunis dans un seul panneau ; votre progression reste sur votre appareil.",
+  cta1:"Ouvrir le panneau", cta2:"Voir les applications",
+  fact_apps:"applications", fact_cats:"catégories", fact_langs:"langues prises en charge", fact_private:"stocké sur l'appareil",
+  about_tag:"À propos", about_title:"Le savoir d'abord, le code à son service",
+  about_lead:"Ilm & Code est un espace personnel qui réunit la tradition classique du savoir et des interfaces modernes. Chaque outil commence par une question : est-ce que cela facilite l'apprentissage ?",
+  f1_title:"Le savoir d'abord", f1_desc:"Du suivi de mémorisation aux guides du hadith, chaque application respecte la tradition classique dans un langage simple.",
+  f2_title:"Le code devient outil", f2_desc:"Des applications web rapides, qui fonctionnent hors ligne, sans installation. Elles s'ouvrent dans votre navigateur sans vous distraire.",
+  f3_title:"Reste sur votre appareil", f3_desc:"Pas de compte, pas de serveur, pas de suivi. Vos notes et votre progression restent dans le stockage de votre navigateur.",
+  apps_tag:"Applications", apps_title:"Des outils qui vous attendent dans le panneau",
+  apps_lead:"Toutes les applications, réparties en trois rubriques, s'ouvrent depuis un seul panneau. Choisissez une rubrique ci-dessous.",
+  tab_ilm:"Ilm", tab_guides:"Guides", tab_tools:"Outils",
+  apps_note:"Les applications sont reliées au panneau ilm. La connexion et le suivi passent par le panneau ; les liens ici ouvrent directement l'application concernée.",
+  open:"Ouvrir",
+  how_tag:"Comment ça marche", how_title:"Commencez en trois étapes",
+  how_lead:"Aucune installation, aucune inscription obligatoire. Créez un profil dans le panneau, ouvrez les applications, suivez votre progression.",
+  s1_t:"Ouvrez le panneau", s1_d:"Choisissez un nom d'utilisateur et un PIN. Votre profil est créé uniquement sur cet appareil.",
+  s2_t:"Choisissez une application", s2_d:"Ouvrez une application depuis l'onglet Ilm, Guides ou Outils. Les applications ouvertes s'affichent dans votre profil.",
+  s3_t:"Gardez votre progression", s3_d:"Tout ce que vous enregistrez reste dans votre navigateur ; vous pouvez le sauvegarder et le restaurer en un clic.",
+  acc_tag:"Compte & données", acc_title:"Votre compte est lié à votre appareil",
+  acc_lead:"Dans Ilm & Code, un compte n'est pas stocké sur un serveur mais dans le stockage du navigateur (localStorage). C'est pourquoi ces situations sont importantes :",
+  acc_1t:"Si vous effacez l'historique / les données du navigateur", acc_1d:"Lorsque vous choisissez « effacer l'historique et les données des sites » dans les réglages, les données de ce site sont effacées aussi. Votre profil et votre progression disparaissent ; c'est irréversible.",
+  acc_2t:"Si vous changez de navigateur ou d'appareil", acc_2d:"Dans un autre navigateur (Chrome, Safari, Firefox…) ou sur un autre appareil, votre profil n'apparaît pas ; chaque navigateur utilise son propre stockage. Les comptes créés en fenêtre privée sont supprimés à la fermeture.",
+  acc_3t:"Sauvegardez et gardez en sécurité", acc_3d:"Avec « Télécharger la sauvegarde » dans le panneau, exportez tous vos enregistrements dans un fichier JSON et restaurez-les dans un nouveau navigateur avec « Restaurer la sauvegarde ». Sauvegardez régulièrement.",
+  acc_4t:"Notez votre PIN", acc_4d:"Votre PIN est stocké sous forme de hachage sur l'appareil ; si vous l'oubliez, aucune récupération n'est possible et vos données restent inaccessibles.",
+  acc_warn:"Remarque : « effacer les données du site » ou « supprimer les cookies » dans le navigateur peut aussi vider ce stockage. Faire une sauvegarde avant est toujours plus sûr.",
+  priv_tag:"Confidentialité", priv_title:"Vos données sont à vous, à personne d'autre",
+  priv_lead:"Ilm & Code n'est pas un service cloud. Aucune information de compte, note ou progression n'est envoyée où que ce soit.",
+  p1:"Aucun compte, e-mail ou numéro de téléphone requis.", p2:"Tous les enregistrements restent dans le stockage du navigateur (localStorage).",
+  p3:"Vous pouvez créer plusieurs profils sur le même appareil.", p4:"La sauvegarde et la restauration sont entièrement sous votre contrôle.",
+  cta_title:"Prêt à commencer ?", cta_text:"Créez un profil dans le panneau et accédez à toutes les applications au même endroit.", cta_btn:"Panneau Ilm & Code",
+  foot_tagline:"Là où l'ilm et le code se rencontrent", foot_portal:"Panneau", foot_quote:"رَبِّ زِدْنَا عِلْمًا · Ô mon Seigneur, augmente mes connaissances"
+},
+ar:{
+  pageTitle:"Ilm & Code — حيث يلتقي العلم بالكود",
+  nav_about:"عن", nav_apps:"التطبيقات", nav_how:"كيف يعمل", nav_privacy:"الخصوصية", nav_account:"الحساب والبيانات", nav_portal:"افتح اللوحة",
+  hero_badge:"علم & كود",
+  hero_title:"تعلَّم <em>العلم</em> بالكود،<br>وتعلَّم الكود <em>بالعلم</em>.",
+  hero_lead:"أدوات رقمية بسيطة للقرآن والحديث والفقه والعربية ومتابعة العبادة اليومية. تجتمع كلها في لوحة واحدة، ويبقى تقدّمك على جهازك فقط.",
+  cta1:"افتح اللوحة", cta2:"شاهد التطبيقات",
+  fact_apps:"تطبيق", fact_cats:"فئة", fact_langs:"لغة مدعومة", fact_private:"محفوظ على الجهاز",
+  about_tag:"عن", about_title:"العلم أولًا والكود في خدمته",
+  about_lead:"Ilm & Code مساحة شخصية تجمع بين تقليد العلم العريق وواجهات عصرية. تبدأ كل أداة بسؤال واحد: هل تجعل التعلّم أسهل؟",
+  f1_title:"العلم أولًا", f1_desc:"من متابعة الحفظ إلى أدلة الحديث، صُمِّم كل تطبيق بلغة بسيطة تحترم تقليد العلم.",
+  f2_title:"الكود أداة", f2_desc:"تطبيقات ويب سريعة تعمل دون اتصال ولا تحتاج تثبيتًا، تُفتح في متصفحك ولا تشتّتك.",
+  f3_title:"يبقى على جهازك", f3_desc:"لا حساب ولا خادم ولا تتبّع. ملاحظاتك وتقدّمك في تخزين متصفحك فقط.",
+  apps_tag:"التطبيقات", apps_title:"أدوات تنتظرك في اللوحة",
+  apps_lead:"تجمع التطبيقات تحت ثلاثة عناوين وتُفتح كلها من لوحة واحدة. اختر عنوانًا أدناه وتصفّح.",
+  tab_ilm:"العلم", tab_guides:"الأدلة", tab_tools:"الأدوات",
+  apps_note:"التطبيقات مرتبطة بلوحة العلم، وتسجيل الدخول ومتابعة التقدّم يتمّان عبر اللوحة؛ الروابط هنا تفتح التطبيق مباشرة.",
+  open:"افتح",
+  how_tag:"كيف يعمل", how_title:"ابدأ في ثلاث خطوات",
+  how_lead:"لا تثبيت ولا اشتراك إلزامي. أنشئ ملفًا في اللوحة وافتح التطبيقات وتابع تقدّمك.",
+  s1_t:"ادخل اللوحة", s1_d:"اختر اسم مستخدم ورمز PIN. يُنشأ ملفك على هذا الجهاز فقط.",
+  s2_t:"اختر تطبيقًا", s2_d:"افتح تطبيقًا من تبويب العلم أو الأدلة أو الأدوات، وتظهر التطبيقات المفتوحة في ملفك.",
+  s3_t:"احفظ تقدّمك", s3_d:"كل ما تحفظه يبقى في متصفحك، ويمكنك أخذ نسخة احتياطية واستعادتها بنقرة.",
+  acc_tag:"الحساب والبيانات", acc_title:"حسابك مرتبط بجهازك",
+  acc_lead:"في Ilm & Code لا يُحفظ الحساب على خادم بل في تخزين المتصفح (localStorage)، لذلك هذه الحالات مهمة:",
+  acc_1t:"إذا مسحت سجل المتصفح / بياناته", acc_1d:"عند اختيار «مسح السجل وبيانات المواقع» في إعدادات المتصفح تُمسح بيانات هذا الموقع أيضًا، فيضيع ملفك وتقدّمك ولا يمكن التراجع.",
+  acc_2t:"إذا غيّرت المتصفح أو الجهاز", acc_2d:"في متصفح آخر (Chrome أو Safari أو Firefox…) أو على جهاز آخر لن يظهر ملفك؛ فلكل متصفح تخزينه الخاص. أما الحسابات التي أُنشئت في نافذة خاصة فتُحذف عند إغلاقها.",
+  acc_3t:"خذ نسخة احتياطية واحفظها", acc_3d:"زر «تنزيل النسخة الاحتياطية» في اللوحة يصدّر جميع سجلاتك إلى ملف JSON، ويمكنك استعادتها في متصفح جديد بزر «استعادة النسخة الاحتياطية». يُفضَّل أخذ نسخة بانتظام.",
+  acc_4t:"دوّن رمز PIN", acc_4d:"يُحفظ رمز PIN مشفّرًا على الجهاز، وإذا نسيته فلا سبيل لاستعادته ولا للوصول إلى بياناتك.",
+  acc_warn:"ملاحظة: خيار «مسح بيانات الموقع» أو «حذف ملفات تعريف الارتباط» في المتصفح قد يمحو هذا التخزين أيضًا. أخذ نسخة احتياطية قبل المسح أكثر أمانًا.",
+  priv_tag:"الخصوصية", priv_title:"بياناتك لك وحدك",
+  priv_lead:"Ilm & Code ليس خدمة سحابية؛ لا تُرسَل أي بيانات حساب أو ملاحظات أو تقدّم إلى أي مكان.",
+  p1:"لا حاجة إلى حساب أو بريد أو رقم هاتف.", p2:"كل السجلات محفوظة في تخزين المتصفح (localStorage) فقط.",
+  p3:"يمكنك إنشاء أكثر من ملف على الجهاز نفسه.", p4:"النسخ الاحتياطي والاستعادة تحت سيطرتك الكاملة.",
+  cta_title:"مستعد للبدء؟", cta_text:"أنشئ ملفًا في اللوحة وادخل إلى جميع التطبيقات من مكان واحد.", cta_btn:"لوحة Ilm & Code",
+  foot_tagline:"حيث يلتقي العلم بالكود", foot_portal:"اللوحة", foot_quote:"رَبِّ زِدْنَا عِلْمًا · ربِّ زدني علمًا"
+}
+};
+
+function t(k){ return (I18N[cur] && I18N[cur][k]) || I18N.tr[k] || k; }
+
+/* ═══════ Uygulama kataloğu (panel ile aynı) ═══════ */
+var APPS = {
+  ilm: [
+    {icon:'<i class="fa-solid fa-mosque"></i>',
+     name:{tr:"Hifz — Hafızlık Takibi",en:"Hifz — Memorization Tracker",de:"Hifz — Auswendiglernen",fr:"Hifz — Suivi de mémorisation",ar:"حفظ — متابعة الحفظ"},
+     desc:{tr:"Sabak, sabki ve manzil ile klasik hafızlık takibi: 604 sayfalık mushaf haritası, tekrar asistanı, zorlanma defteri ve istatistikler.",en:"Classic hifz tracking with sabak, sabqi and manzil: 604-page mushaf map, revision assistant, struggle log and statistics.",de:"Klassisches Hifz-Tracking mit Sabak, Sabqi und Manzil: 604-Seiten-Muschaf-Karte, Wiederholungsassistent und Statistiken.",fr:"Suivi classique du hifz avec sabak, sabqi et manzil : carte du mushaf de 604 pages, assistant de révision et statistiques.",ar:"متابعة كلاسيكية للحفظ بالسبق والمنزل: خريطة المصحف بـ604 صفحات، مساعد للمراجعة وسجل للصعوبات."},
+     urls:[{label:null,url:'tr/hifz.html'}]},
+    {icon:'<i class="fa-solid fa-book"></i>',
+     name:{tr:"İlim Defteri",en:"Knowledge Journal",de:"Wissensjournal",fr:"Carnet de savoir",ar:"دفتر العلم"},
+     desc:{tr:"114 sure için kişisel çalışma defteri; not alın, işaretleyin, PDF yazdırın.",en:"Personal study journal for all 114 surahs: notes, tracking, PDF print.",de:"Persönliches Lernheft für alle 114 Suren: Notizen, Fortschritt, PDF-Druck.",fr:"Carnet d'étude personnel pour les 114 sourates : notes, suivi, impression PDF.",ar:"دفتر دراسة شخصي لجميع السور الـ114: ملاحظات، تتبّع، وطباعة PDF."},
+     urls:[{label:null,url:'tr/ilim-defteri.html'}]},
+    {icon:'<i class="fa-solid fa-chart-line"></i>',
+     name:{tr:"İlim ve İbadet Takibi",en:"Study & Worship Tracker",de:"Lern- & Gebets-Tracker",fr:"Suivi d'étude & d'adoration",ar:"متابعة العلم والعبادة"},
+     desc:{tr:"Günlük ibadet ve ilim takibi, seviye sistemiyle.",en:"Daily worship & study tracker with a level system.",de:"Täglicher Anbetungs- und Lern-Tracker mit Stufensystem.",fr:"Suivi quotidien d'adoration et d'étude avec système de niveaux.",ar:"متابعة يومية للعبادة والعلم مع نظام مستويات."},
+     urls:[{label:null,url:'tr/gelisim.html'}]},
+    {icon:'<i class="fa-solid fa-crosshairs"></i>',
+     name:{tr:"Dini Literatür Kelime Avı",en:"Religious Word Hunt",de:"Islamisches Wortsuchspiel",fr:"Chasse aux mots religieuse",ar:"صيد الكلمات الدينية"},
+     desc:{tr:"İslami terimleri oyunlaştırarak öğrenin.",en:"Learn Islamic terms through a word-search game.",de:"Islamische Begriffe spielerisch im Wortsuchspiel lernen.",fr:"Apprenez les termes islamiques par le jeu de mots mêlés.",ar:"تعلّم المصطلحات الإسلامية عبر لعبة البحث عن الكلمات."},
+     urls:[{label:null,url:'tr/kelime-oyunu.html'}]},
+    {icon:'<i class="fa-solid fa-calendar-days"></i>',
+     name:{tr:"İlim & İbadet Planlayıcısı",en:"Study & Worship Planner",de:"Lern- & Gebets-Planer",fr:"Planificateur d'étude & d'adoration",ar:"مخطّط العلم والعبادة"},
+     desc:{tr:"Hedef ve günlük görev planlayıcı, yedekleme özellikli.",en:"Goal & daily task planner with backup support.",de:"Ziel- und Tagesaufgaben-Planer mit Backup-Funktion.",fr:"Planificateur d'objectifs et de tâches quotidiennes avec sauvegarde.",ar:"مخطّط للأهداف والمهام اليومية مع خاصية النسخ الاحتياطي."},
+     urls:[{label:null,url:'tr/planner.html'}]},
+    {icon:'<i class="fa-solid fa-language"></i>',
+     name:{tr:"Ayet-i Kelim",en:"Arabic Words",de:"Arabische Wörter",fr:"Mots arabes",ar:"كلمات عربية"},
+     desc:{tr:"Kur'an kıssalarında bağlamsal kelime öğrenimi.",en:"Contextual vocabulary learning from Qur'anic stories.",de:"Kontextuelles Vokabellernen aus Korangeschichten.",fr:"Apprentissage contextuel du vocabulaire à partir des récits coraniques.",ar:"تعلّم المفردات في سياقها من قصص القرآن."},
+     urls:[{label:null,url:'tr/arapca.html'}]},
+    {icon:'<i class="fa-solid fa-seedling"></i>',
+     name:{tr:"Barakah Planlayıcı",en:"Barakah Planner",de:"Barakah-Planer",fr:"Planificateur Barakah",ar:"مخطّط البركة"},
+     desc:{tr:"Muslimah için özel dijital planlayıcı: namaz, hafız, hicap, döngü ve hedef takibi.",en:"A private Muslimah digital planner: salah, hifdh, hijab, cycle & goals tracking.",de:"Privater muslimischer Planer: Salah, Hifdh, Hijab, Zyklus & Ziele.",fr:"Planificateur numérique privé pour musulmane : salah, hifdh, hijab, cycle et objectifs.",ar:"مخطّط رقمي خاص للمسلمة: الصلاة، الحفظ، الحجاب، الدورة والأهداف."},
+     urls:[{label:null,url:'tr/my-barakah.html'}]},
+    {icon:'<i class="fa-solid fa-clone"></i>',
+     name:{tr:"Nur Kartları",en:"Nur Cards",de:"Nur-Karten",fr:"Cartes Nur",ar:"بطاقات النور"},
+     desc:{tr:"Hicri ayları tanıtan etkileşimli bilgi kartları.",en:"Interactive cards introducing the Hijri months.",de:"Interaktive Karten zu den Hidschri-Monaten.",fr:"Cartes interactives présentant les mois hégiriens.",ar:"بطاقات تفاعلية تعرّف بالأشهر الهجرية."},
+     urls:[{label:null,url:'tr/nur-kartlari.html'}]}
+  ],
+  guides: [
+    {icon:'<i class="fa-solid fa-graduation-cap"></i>',
+     name:{tr:"İlim Rehberi",en:"Knowledge Guide",de:"Wissensführer",fr:"Guide du savoir",ar:"دليل العلم"},
+     desc:{tr:"Kur'an, tefsir, hadis, fıkıh ve Arapça dokümantasyon platformu.",en:"Documentation platform for Qur'an, tafsir, hadith, fiqh & Arabic.",de:"Dokumentationsplattform für Koran, Tafsir, Hadith, Fiqh & Arabisch.",fr:"Plateforme documentaire : Coran, tafsir, hadith, fiqh et arabe.",ar:"منصة توثيق للقرآن والتفسير والحديث والفقه والعربية."},
+     urls:[{label:null,url:'tr/ilim-rehberi.html'}]},
+    {icon:'<i class="fa-solid fa-kaaba"></i>',
+     name:{tr:"Adım Adım Hac ve Umre",en:"Hajj & Umrah Step by Step",de:"Haddsch & Umra Schritt für Schritt",fr:"Hajj & Omra pas à pas",ar:"الحج والعمرة خطوة بخطوة"},
+     desc:{tr:"Kutsal yolculuğu dualarla adım adım takip rehberi.",en:"Step-by-step guide to Hajj & Umrah with supplications.",de:"Haddsch- und Umra-Leitfaden Schritt für Schritt, mit Duas.",fr:"Guide pas à pas du Hajj et de l'Omra avec invocations.",ar:"دليل متدرّج للحج والعمرة مع الأدعية."},
+     urls:[{label:null,url:'tr/umre-hac.html'}]}
+  ],
+  tools: [
+    {icon:'<i class="fa-solid fa-book-quran"></i>',
+     name:{tr:"Nur Kuran-ı Kerim",en:"Nur Qur'an",de:"Nur Koran",fr:"Nour Coran",ar:"نور القرآن الكريم"},
+     desc:{tr:"Diyanet API ile Arapça ve Türkçe meal gösteren modern Kur'an uygulaması.",en:"Modern Qur'an app with Arabic text and Turkish translation (Diyanet API).",de:"Moderne Koran-App mit arabischem Text und türkischer Übersetzung (Diyanet API).",fr:"Application coranique moderne avec texte arabe et traduction turque (API Diyanet).",ar:"تطبيق قرآني حديث يعرض النص العربي والترجمة التركية."},
+     urls:[{label:null,url:'tr/kuran.html'}]},
+    {icon:'<i class="fa-solid fa-headphones"></i>',
+     name:{tr:"iKuran",en:"iQuran",de:"iKoran",fr:"iCoran",ar:"آي قرآن"},
+     desc:{tr:"iPod hissiyle Kur'an dinleme arayüzü — pembe ve siyah tema.",en:"Qur'an audio interface with an iPod feel — pink & black themes.",de:"Koran-Audiooberfläche im iPod-Stil — rosa & schwarzes Design.",fr:"Interface audio du Coran façon iPod — thèmes rose et noir.",ar:"واجهة استماع للقرآن بطابع الآيبود — وردية وسوداء."},
+     urls:[{label:{tr:'Pembe',en:'Pink',de:'Rosa',fr:'Rose',ar:'وردي'},url:'tr/ikuran-pink.html'},
+           {label:{tr:'Siyah',en:'Black',de:'Schwarz',fr:'Noir',ar:'أسود'},url:'tr/ikuran-black.html'}]},
+    {icon:'<i class="fa-solid fa-code"></i>',
+     name:{tr:"İslami Not Dönüştürücü",en:"Notes Converter",de:"Noten-Konverter",fr:"Convertisseur de notes",ar:"محوّل الملاحظات"},
+     desc:{tr:"Markdown notlarınızı anında HTML'e çevirin.",en:"Convert your Markdown notes to HTML instantly.",de:"Markdown-Noten sofort in HTML umwandeln.",fr:"Convertissez instantanément vos notes Markdown en HTML.",ar:"حوّل ملاحظاتك بصيغة ماركداون إلى HTML فورًا."},
+     urls:[{label:null,url:'tr/markdown-html.html'}]},
+    {icon:'<i class="fa-solid fa-hands-praying"></i>',
+     name:{tr:"Dijital Zikir Sayacı",en:"Digital Dhikr Counter",de:"Digitaler Dhikr-Zähler",fr:"Compteur de dhikr",ar:"عدّاد الذكر الرقمي"},
+     desc:{tr:"Zarif, minimalist dijital tesbih.",en:"An elegant, minimalist digital tasbih.",de:"Ein eleganter, minimalistischer Digital-Tasbih.",fr:"Un tasbih numérique élégant et minimaliste.",ar:"مسبحة رقمية أنيقة وبسيطة."},
+     urls:[{label:null,url:'tr/zikir.html'}]},
+    {icon:'<i class="fa-solid fa-calculator"></i>',
+     name:{tr:"İslami Zekat Hesaplama",en:"Zakat Calculator",de:"Zakat-Rechner",fr:"Calculateur de zakat",ar:"حاسبة الزكاة"},
+     desc:{tr:"Nisap kontrolü ve %2.5 oranla zekat hesaplayıcı.",en:"Zakat calculator with nisab check at 2.5%.",de:"Zakat-Rechner mit Nisab-Prüfung (2,5 %).",fr:"Calculateur de zakat avec vérification du nisab à 2,5 %.",ar:"حاسبة زكاة بفحص النصاب ونسبة 2.5٪."},
+     urls:[{label:null,url:'tr/zekat-hesaplama.html'}]}
+  ]
+};
+
+/* ═══════ Yardımcılar ═══════ */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+
+/* ═══════ Portal bağlantıları ═══════ */
+function linkPortal(){
+  document.querySelectorAll('[data-portal]').forEach(function(a){ a.href = PORTAL_ENTRY; });
+}
+linkPortal();
+
+/* ═══════ Uygulama sayısı ═══════ */
+var total = APPS.ilm.length + APPS.guides.length + APPS.tools.length;
+$('statApps').textContent = total;
+
+/* ═══════ Uygulama kartları ═══════ */
+var grid = $('appsGrid');
+var activeGroup = 'ilm';
+
+function renderApps(group){
+  activeGroup = group || activeGroup;
+  var list = APPS[activeGroup] || [];
+  grid.innerHTML = list.map(function(a){
+    var nm = a.name[cur] || a.name.tr;
+    var ds = a.desc[cur] || a.desc.tr;
+    var links = a.urls.map(function(u){
+      var label = u.label ? (u.label[cur] || u.label.tr) : t('open');
+      var href = PORTAL_BASE + u.url;
+      return '<a href="' + esc(href) + '" target="_blank" rel="noopener">'
+           + '<i class="fa-solid fa-arrow-right"></i>' + esc(label) + '</a>';
+    }).join('');
+    return '<article class="app-card">'
+      + '<div class="app-icon" aria-hidden="true">' + a.icon + '</div>'
+      + '<h3>' + esc(nm) + '</h3>'
+      + '<p>' + esc(ds) + '</p>'
+      + '<div class="app-foot">' + links + '</div>'
+      + '</article>';
+  }).join('');
+}
+renderApps('ilm');
+
+/* ═══════ Sekmeler ═══════ */
+$('tabs').addEventListener('click', function(e){
+  var btn = e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.classList.remove('active');
+    b.setAttribute('aria-selected','false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+  renderApps(btn.getAttribute('data-g'));
+});
+
+/* ═══════ Dil ═══════ */
+function applyLang(l){
+  if(LANGS.indexOf(l) < 0) l = 'tr';
+  cur = l;
+  try{ localStorage.setItem('portalLang', l); }catch(e){}
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.title = t('pageTitle');
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-lang') === l);
+  });
+
+  renderApps(activeGroup);
+}
+function setLang(l){ applyLang(l); closeLangMenu(); }
+
+function closeLangMenu(){
+  $('langMenu').classList.remove('open');
+  $('langBtn').setAttribute('aria-expanded','false');
+}
+$('langBtn').addEventListener('click', function(e){
+  e.stopPropagation();
+  var open = $('langMenu').classList.toggle('open');
+  $('langBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.lang-dropdown')) closeLangMenu();
+});
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('portalLang'); }catch(e){}
+  if(saved && LANGS.indexOf(saved) > -1){ cur = saved; }
+  else{
+    var nav = (navigator.language || 'tr').toLowerCase();
+    var pref = LANGS.find(function(x){ return nav.indexOf(x) === 0; });
+    cur = pref || 'tr';
+  }
+})();
+
+/* ═══════ Tema ═══════ */
+function applyTheme(){
+  var th = 'light';
+  try{ th = localStorage.getItem('theme') || 'light'; }catch(e){}
+  document.documentElement.setAttribute('data-theme', th);
+  $('themeBtn').innerHTML = th === 'light'
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+}
+function toggleTheme(){
+  var th = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  try{ localStorage.setItem('theme', th); }catch(e){}
+  document.documentElement.setAttribute('data-theme', th);
+  $('themeBtn').innerHTML = th === 'light'
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+}
+$('themeBtn').addEventListener('click', toggleTheme);
+applyTheme();
+
+/* ═══════ Mobil menü ═══════ */
+var navLinks = $('navLinks'), menuBtn = $('menuBtn');
+menuBtn.addEventListener('click', function(){
+  var open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+});
+navLinks.addEventListener('click', function(e){
+  if(e.target.tagName === 'A'){
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }
+});
+
+/* ═══════ Header gölgesi ═══════ */
+var header = $('siteHeader');
+window.addEventListener('scroll', function(){
+  header.classList.toggle('scrolled', window.scrollY > 8);
+}, {passive:true});
+
+/* ═══════ Görünüme girince belir ═══════ */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ═══════ Başlat ═══════ */
+applyLang(cur);
+$('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
