@@ -1,10 +1,9 @@
 const CACHE_NAME = 'eslem-nur-v3';
 const urlsToCache = [
   
-  '/official/PWA/icon/favicon3.ico',
-  '/official/PWA/png/favicon3-96x96.png',
-  '/official/PWA/manifest/site3.webmanifest',
-  // İstersen diğer CSS/JS dosyalarını da buraya ekleyebilirsin
+  '/ilmandcode/PWA/icon/favicon3.ico',
+  '/ilmandcode/PWA/png/favicon3-96x96.png',
+  '/ilmandcode/PWA/manifest/site3.webmanifest',
 ];
 
 // Service Worker'ı kaydet

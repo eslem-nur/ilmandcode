@@ -13,6 +13,26 @@
 
   <script>(function(){try{var u=localStorage.getItem('portalActiveUser');if(!u)return;var P='u__'+u+'__',S=Storage.prototype,st=S.setItem,g=S.getItem,r=S.removeItem;S.setItem=function(k,v){st.call(this,P+k,v)};S.getItem=function(k){var v=g.call(this,P+k);if(v===null){v=g.call(this,k);if(v!==null)st.call(this,P+k,v)}return v};S.removeItem=function(k){r.call(this,P+k);r.call(this,k)}}catch(e){}})();</script>
   <script>if(!localStorage.getItem('portalActiveUser')){location.replace('../portal.html?don=DOSYA-ADI');}</script>
+
+  <!-- PWA Manifest Ekleme -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/ilmandcode/PWA/png/apple-touch-icon4.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/ilmandcode/PWA/png/favicon4-96x96.png" />
+    <link rel="manifest" href="/ilmandcode/PWA/manifest/site4.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/ilmandcode/PWA/svg/favicon4.svg" />
+    <link rel="shortcut icon" href="/ilmandcode/PWA/icon/favicon4.ico" />
+
+    <!-- PWA Service Worker Kaydı -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          // Başındaki nokyayı (.sw.js) kaldır, sadece sw.js yap
+          navigator.serviceWorker.register('/ilmandcode/PWA/js-files/sw4.js', { scope: '/ilmandcode/' })
+            .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
+            .catch(err => console.log('Service Worker kaydı başarısız:', err));
+        });
+      }
+    </script>
 </head>
 <body>
 

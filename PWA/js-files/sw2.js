@@ -1,13 +1,12 @@
 const CACHE_NAME = 'eslem-nur-v3';
 const urlsToCache = [
   
-  '/official/tr/ikuran-black.html',
-  '/official/de/ikuran-black.html',
-  '/official/en/ikuran-black.html',
-  '/official/PWA/icon/favicon2.ico',
-  '/official/PWA/png/favicon2-96x96.png',
-  '/official/PWA/manifest/site2.webmanifest',
-  // İstersen diğer CSS/JS dosyalarını da buraya ekleyebilirsin
+  '/ilmandcode/tr/ikuran-black.html',
+  '/ilmandcode/de/ikuran-black.html',
+  '/ilmandcode/en/ikuran-black.html',
+  '/ilmandcode/PWA/icon/favicon2.ico',
+  '/ilmandcode/PWA/png/favicon2-96x96.png',
+  '/ilmandcode/PWA/manifest/site2.webmanifest',
 ];
 
 // Service Worker'ı kaydet

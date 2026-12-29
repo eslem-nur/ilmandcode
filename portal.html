@@ -9,19 +9,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- PWA Manifest  -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/official/PWA/png/apple-touch-icon2.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/official/PWA/png/favicon2-96x96.png" />
-    <link rel="manifest" href="/official/PWA/manifest/site2.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/ilmandcode/PWA/png/apple-touch-icon2.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/ilmandcode/PWA/png/favicon2-96x96.png" />
+    <link rel="manifest" href="/ilmandcode/PWA/manifest/site2.webmanifest" />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" type="image/svg+xml" href="/official/PWA/svg/favicon2.svg" />
-    <link rel="shortcut icon" href="/official/PWA/icon/favicon2.ico" />
+    <link rel="icon" type="image/svg+xml" href="/ilmandcode/PWA/svg/favicon2.svg" />
+    <link rel="shortcut icon" href="/ilmandcode/PWA/icon/favicon2.ico" />
 
     <!-- PWA Service Worker Kaydı -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           
-          navigator.serviceWorker.register('/official/PWA/js-files/sw2.js', { scope: '/official/' })
+          navigator.serviceWorker.register('/ilmandcode/PWA/js-files/sw2.js', { scope: '/ilmandcode/' })
             .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
             .catch(err => console.log('Service Worker kaydı başarısız:', err));
         });

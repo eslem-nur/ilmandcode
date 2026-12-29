@@ -7,6 +7,25 @@
 <meta name="description" content="Ilm &amp; Code: Kur'an, hadis, fıkıh, Arapça ve günlük ibadet takibi için tek yerde toplanmış sade dijital araçlar. Tüm ilerlemeniz kendi cihazınızda kalır.">
 <meta name="theme-color" content="#A06872">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- PWA Manifest Ekleme -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/ilmandcode/PWA/png/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/ilmandcode/PWA/png/favicon-96x96.png" />
+  <link rel="manifest" href="/ilmandcode/PWA/manifest/site.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="/ilmandcode/PWA/svg/favicon.svg" />
+  <link rel="shortcut icon" href="/ilmandcode/PWA/icon/favicon.ico" />
+
+  <!-- PWA Service Worker Kaydı -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/ilmandcode/PWA/js-files/sw.js', { scope: '/ilmandcode/' })
+          .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
+          .catch(err => console.log('Service Worker kaydı başarısız:', err));
+      });
+    }
+  </script>
 <style>
 :root{
   --primary:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;
