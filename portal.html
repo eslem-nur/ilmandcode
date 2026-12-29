@@ -20,7 +20,6 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          
           navigator.serviceWorker.register('/ilmandcode/PWA/js-files/sw2.js', { scope: '/ilmandcode/' })
             .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
             .catch(err => console.log('Service Worker kaydı başarısız:', err));
@@ -79,7 +78,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
 .lang-menu button.on::after{content:'✓';margin-left:auto}
 .auth-wrap{max-width:420px;margin:clamp(40px,8vw,80px) auto;padding:0 20px}
 .auth-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:clamp(24px,5vw,40px);text-align:center}
-.auth-card .emblem{font-size:3rem;margin-bottom:8px}
+.auth-card .emblem{color:var(--primary);font-size:2.2rem;margin-bottom:10px;line-height:1}
 .auth-card h1{font-size:1.6rem;margin-bottom:4px}
 .auth-card>p{color:var(--text2);font-size:.92rem;margin-bottom:24px}
 .tabs2{display:flex;gap:6px;background:var(--card2);border-radius:25px;padding:5px;margin-bottom:24px}
@@ -93,6 +92,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
 .auth-msg.err{color:#D32F2F}
 .auth-msg.ok{color:#388E3C}
 .auth-note{font-size:.78rem;color:var(--muted);margin-top:16px;line-height:1.6}
+.auth-note i{color:var(--primary);margin-right:4px}
 .hero-strip{text-align:center;padding:clamp(30px,6vw,55px) 0 clamp(15px,3vw,25px)}
 .hero-strip h1{font-size:clamp(1.6rem,4vw,2.4rem);background:linear-gradient(90deg,var(--primary),var(--primary-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-strip p{color:var(--text2);max-width:600px;margin:8px auto 0;font-size:.95rem}
@@ -104,7 +104,8 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
 .search-box{width:min(360px,100%);padding:11px 18px;border:2px solid var(--border);border-radius:25px;background:var(--card);color:var(--text);font-size:.95rem}
 .search-box:focus{outline:none;border-color:var(--primary)}
 .tab-controls{display:flex;justify-content:center;gap:10px;margin:24px 0;flex-wrap:wrap}
-.tab-btn{padding:11px 24px;border:2px solid var(--border);background:transparent;color:var(--text2);border-radius:25px;cursor:pointer;font-weight:600;font-size:.92rem;transition:all var(--t);min-height:44px}
+.tab-btn{padding:11px 24px;border:2px solid var(--border);background:transparent;color:var(--text2);border-radius:25px;cursor:pointer;font-weight:600;font-size:.92rem;transition:all var(--t);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.tab-btn i{font-size:.9em}
 .tab-btn:hover:not(.active){border-color:var(--primary);color:var(--primary)}
 .tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
 .group{display:none;animation:fade .3s ease}
@@ -113,16 +114,19 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
 .app-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;transition:all .3s cubic-bezier(.175,.885,.32,1.27)}
 .app-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .app-icon{width:52px;height:52px;border-radius:14px;background:var(--note);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:14px}
+.app-icon i{font-size:1.45rem}
 .app-card h3{font-size:1.15rem;color:var(--primary);margin-bottom:6px}
 .app-card p{font-size:.88rem;color:var(--text2);flex-grow:1;margin-bottom:14px}
 .lang-badge{display:inline-block;font-size:.72rem;font-weight:700;background:var(--bg2);border:1px solid var(--border);color:var(--text2);border-radius:14px;padding:3px 10px;margin-bottom:10px}
 .app-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:12px}
+.app-meta i{color:var(--primary);margin-right:3px}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .empty-note{text-align:center;color:var(--muted);padding:30px 10px;font-size:.9rem}
 .don-strip{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:var(--note);border:1px dashed var(--primary);border-radius:var(--r);padding:12px 18px;margin:14px 0 0;color:var(--text2);font-size:.9rem;font-weight:600}
 .don-strip a{text-decoration:none}
 .settings-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(20px,4vw,32px);max-width:640px;margin:0 auto 50px;text-align:left}
-.settings-box h3{color:var(--primary);margin-bottom:8px}
+.settings-box h3{color:var(--primary);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.settings-box h3 i{font-size:.95em}
 .settings-box p{font-size:.88rem;color:var(--text2);margin-bottom:16px}
 .settings-box .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .hidden{display:none!important}
@@ -162,7 +166,7 @@ footer{text-align:center;padding:30px 0;font-size:.82rem;color:var(--muted)}
 
   <div class="auth-wrap">
     <div class="auth-card">
-      <div class="emblem">📖</div>
+      <div class="emblem"><i class="fa-solid fa-book-open"></i></div>
       <h1 data-i18n="panelTitle">Ilm &amp; Code Paneli</h1>
       <p data-i18n="authSub">Tüm uygulamalarım tek yerde, ilerlemeniz cihazınızda.</p>
 
@@ -205,7 +209,7 @@ footer{text-align:center;padding:30px 0;font-size:.82rem;color:var(--muted)}
         <button type="submit" class="btn btn-solid" style="width:100%" data-i18n="btnReg">Hesap Oluştur ✿</button>
       </form>
 
-      <p class="auth-note" data-i18n="note">🔒 Her şey yalnızca bu cihazda saklanır — hiçbir veri internete gönderilmez. Aynı cihazda birden fazla profil oluşturabilirsiniz. Şifrenizi unutursanız verilerinize erişilemez; not alın.</p>
+      <p class="auth-note"><i class="fa-solid fa-lock"></i><span data-i18n="note">Her şey yalnızca bu cihazda saklanır — hiçbir veri internete gönderilmez. Aynı cihazda birden fazla profil oluşturabilirsiniz. Şifrenizi unutursanız verilerinize erişilemez; not alın.</span></p>
     </div>
   </div>
 </div>
@@ -257,11 +261,11 @@ footer{text-align:center;padding:30px 0;font-size:.82rem;color:var(--muted)}
         <a id="donLink" class="btn btn-sm btn-solid" href="#" data-i18n="donOpen">Uygulamayı aç →</a>
       </div>
       <div class="controls">
-        <input class="search-box" id="searchBox" type="search" data-i18n-ph="searchPh" placeholder="🔍 Uygulama ara..." oninput="renderApps()">
+        <input class="search-box" id="searchBox" type="search" data-i18n-ph="searchPh" placeholder="Uygulama ara..." oninput="renderApps()">
       </div>
       <div class="controls">
-        <a class="btn btn-sm" onclick="exportData()" data-i18n="bkDl">⬇ Yedeği indir</a>
-        <a class="btn btn-sm" onclick="document.getElementById('importFile').click()" data-i18n="bkUl">⬆ Yedeği geri yükle</a>
+        <a class="btn btn-sm" onclick="exportData()"><i class="fa-solid fa-download"></i><span data-i18n="bkDl">Yedeği indir</span></a>
+        <a class="btn btn-sm" onclick="document.getElementById('importFile').click()"><i class="fa-solid fa-upload"></i><span data-i18n="bkUl">Yedeği geri yükle</span></a>
         <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(this)">
       </div>
     </div>
@@ -270,10 +274,10 @@ footer{text-align:center;padding:30px 0;font-size:.82rem;color:var(--muted)}
     <div id="groupsWrap"></div>
 
     <div class="settings-box">
-      <h3 data-i18n="setTitle">⚙ Profil Ayarları</h3>
+      <h3><i class="fa-solid fa-gear"></i><span data-i18n="setTitle">Profil Ayarları</span></h3>
       <p><span data-i18n="setDesc">Bu profilin tüm verileri cihazınızın tarayıcı deposunda durur. Aşağıdaki işlemler yalnızca bu profili etkiler.</span> <code>u__<span id="pfName">…</span>__</code></p>
       <div class="row">
-        <button class="btn btn-sm btn-danger" onclick="deleteAccount()" data-i18n="setDelete">🗑 Profili ve tüm verilerini sil</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteAccount()"><i class="fa-solid fa-trash-can"></i><span data-i18n="setDelete">Profili ve tüm verilerini sil</span></button>
       </div>
     </div>
   </div>
@@ -307,15 +311,15 @@ tr:{
   tabLogin:'Giriş Yap',tabRegister:'Kayıt Ol',
   fUser:'Kullanıcı adı',fPass:'PIN / Şifre',fPass2:'PIN tekrar',fPassHint:'PIN / Şifre (en az 4 karakter)',
   remember:'Beni hatırla',btnLogin:'Giriş Yap →',btnReg:'Hesap Oluştur ✿',btnLogout:'Çıkış',
-  note:'🔒 Her şey yalnızca bu cihazda saklanır — hiçbir veri internete gönderilmez. Aynı cihazda birden fazla profil oluşturabilirsiniz. Şifrenizi unutursanız verilerinize erişilemez; not alın.',
+  note:'Her şey yalnızca bu cihazda saklanır — hiçbir veri internete gönderilmez. Aynı cihazda birden fazla profil oluşturabilirsiniz. Şifrenizi unutursanız verilerinize erişilemez; not alın.',
   dashSub:'Bütün web uygulamalarıma buradan erişin. Açtığınız her uygulama, yalnızca sizin profilinize kaydedilir.',
   stApps:'Uygulama',stOpened:'Açtığınız',stMembers:'Cihazdaki profil',
   donLabel:'Geldiğin uygulamaya dön:',donOpen:'Uygulamayı aç →',
-  searchPh:'🔍 Uygulama ara...',bkDl:'⬇ Yedeği indir',bkUl:'⬆ Yedeği geri yükle',
-  tabIlm:'İlim', tabGuides:'Rehberler', tabTools:'Araçlar',  
-  setTitle:'⚙ Profil Ayarları',setDesc:'Bu profilin tüm verileri cihazınızın tarayıcı deposunda durur. Aşağıdaki işlemler yalnızca bu profili etkiler.',
-  setDelete:'🗑 Profili ve tüm verilerini sil',
-  open:'Aç →',isNew:'✨ Yeni',openedTimes:function(n){return '📁 '+n+' kez açtınız'},
+  searchPh:'Uygulama ara...',bkDl:'Yedeği indir',bkUl:'Yedeği geri yükle',
+  tabIlm:'İlim', tabGuides:'Rehberler', tabTools:'Araçlar',
+  setTitle:'Profil Ayarları',setDesc:'Bu profilin tüm verileri cihazınızın tarayıcı deposunda durur. Aşağıdaki işlemler yalnızca bu profili etkiler.',
+  setDelete:'Profili ve tüm verilerini sil',
+  open:'Aç',isNew:'Yeni',openedTimes:function(n){return n+' kez açtınız'},
   onlyTr:'🇹🇷 Bu uygulama yalnızca Türkçe',
   hello:function(n){return 'Merhaba, '+n+'! ✿'},
   memberSince:function(d){return 'Üye: '+d},
@@ -335,15 +339,15 @@ en:{
   tabLogin:'Log in',tabRegister:'Sign up',
   fUser:'Username',fPass:'PIN / Password',fPass2:'Repeat PIN',fPassHint:'PIN / Password (min. 4 characters)',
   remember:'Remember me',btnLogin:'Log in →',btnReg:'Create account ✿',btnLogout:'Log out',
-  note:'🔒 Everything is stored on this device only — no data leaves your browser. You can create multiple profiles on the same device. If you forget your password your data cannot be recovered; write it down.',
+  note:'Everything is stored on this device only — no data leaves your browser. You can create multiple profiles on the same device. If you forget your password your data cannot be recovered; write it down.',
   dashSub:'Access all my web apps here. Every app you open saves only to your profile.',
   stApps:'Apps',stOpened:'Opened',stMembers:'Profiles on device',
   donLabel:'Back to the app you came from:',donOpen:'Open app →',
-  searchPh:'🔍 Search apps...',bkDl:'⬇ Download backup',bkUl:'⬆ Restore backup',
-  tabIlm:'Ilm', tabGuides:'Guides', tabTools:'Tools',  
-  setTitle:'⚙ Profile Settings',setDesc:'All data of this profile lives in your browser storage. The actions below affect only this profile.',
-  setDelete:'🗑 Delete profile and all its data',
-  open:'Open →',isNew:'✨ New',openedTimes:function(n){return '📁 opened '+n+'×'},
+  searchPh:'Search apps...',bkDl:'Download backup',bkUl:'Restore backup',
+  tabIlm:'Ilm', tabGuides:'Guides', tabTools:'Tools',
+  setTitle:'Profile Settings',setDesc:'All data of this profile lives in your browser storage. The actions below affect only this profile.',
+  setDelete:'Delete profile and all its data',
+  open:'Open',isNew:'New',openedTimes:function(n){return 'opened '+n+'×'},
   onlyTr:'🇹🇷 This app is Turkish only',
   hello:function(n){return 'Hello, '+n+'! ✿'},
   memberSince:function(d){return 'Member since: '+d},
@@ -363,15 +367,15 @@ de:{
   tabLogin:'Anmelden',tabRegister:'Registrieren',
   fUser:'Benutzername',fPass:'PIN / Passwort',fPass2:'PIN wiederholen',fPassHint:'PIN / Passwort (mind. 4 Zeichen)',
   remember:'Angemeldet bleiben',btnLogin:'Anmelden →',btnReg:'Konto erstellen ✿',btnLogout:'Abmelden',
-  note:'🔒 Alles wird nur auf diesem Gerät gespeichert — keine Daten verlassen deinen Browser. Du kannst mehrere Profile anlegen. Bei vergessener PIN sind die Daten nicht wiederherstellbar; notiere sie dir.',
+  note:'Alles wird nur auf diesem Gerät gespeichert — keine Daten verlassen deinen Browser. Du kannst mehrere Profile anlegen. Bei vergessener PIN sind die Daten nicht wiederherstellbar; notiere sie dir.',
   dashSub:'Hier findest du alle meine Web-Apps. Jede geöffnete App speichert nur in dein Profil.',
   stApps:'Apps',stOpened:'Geöffnet',stMembers:'Profile auf dem Gerät',
   donLabel:'Zurück zur App, aus der du kommst:',donOpen:'App öffnen →',
-  searchPh:'🔍 Apps suchen...',bkDl:'⬇ Backup herunterladen',bkUl:'⬆ Backup wiederherstellen',
-  tabIlm:'Ilm', tabGuides:'Leitfäden', tabTools:'Werkzeuge',  
-  setTitle:'⚙ Profileinstellungen',setDesc:'Alle Daten dieses Profils liegen im Browserspeicher deines Geräts. Die folgenden Aktionen betreffen nur dieses Profil.',
-  setDelete:'🗑 Profil und alle Daten löschen',
-  open:'Öffnen →',isNew:'✨ Neu',openedTimes:function(n){return '📁 '+n+'× geöffnet'},
+  searchPh:'Apps suchen...',bkDl:'Backup herunterladen',bkUl:'Backup wiederherstellen',
+  tabIlm:'Ilm', tabGuides:'Leitfäden', tabTools:'Werkzeuge',
+  setTitle:'Profileinstellungen',setDesc:'Alle Daten dieses Profils liegen im Browserspeicher deines Geräts. Die folgenden Aktionen betreffen nur dieses Profil.',
+  setDelete:'Profil und alle Daten löschen',
+  open:'Öffnen',isNew:'Neu',openedTimes:function(n){return n+'× geöffnet'},
   onlyTr:'🇹🇷 Diese App ist nur auf Türkisch',
   hello:function(n){return 'Hallo, '+n+'! ✿'},
   memberSince:function(d){return 'Mitglied seit: '+d},
@@ -391,15 +395,15 @@ fr:{
   tabLogin:'Connexion',tabRegister:'Inscription',
   fUser:"Nom d'utilisateur",fPass:'PIN / Mot de passe',fPass2:'Confirmer le PIN',fPassHint:'PIN / Mot de passe (min. 4 caractères)',
   remember:'Se souvenir de moi',btnLogin:'Se connecter →',btnReg:'Créer un compte ✿',btnLogout:'Déconnexion',
-  note:'🔒 Tout est stocké uniquement sur cet appareil — aucune donnée ne quitte votre navigateur. Vous pouvez créer plusieurs profils sur le même appareil. Si vous oubliez votre mot de passe, vos données sont irrécupérables ; notez-le.',
+  note:'Tout est stocké uniquement sur cet appareil — aucune donnée ne quitte votre navigateur. Vous pouvez créer plusieurs profils sur le même appareil. Si vous oubliez votre mot de passe, vos données sont irrécupérables ; notez-le.',
   dashSub:'Accédez ici à toutes mes applications web. Chaque application ouverte enregistre uniquement dans votre profil.',
   stApps:'Applications',stOpened:'Ouvertes',stMembers:'Profils sur l\'appareil',
   donLabel:"Retour à l'application d'origine :",donOpen:'Ouvrir l\'app →',
-  searchPh:'🔍 Rechercher des apps...',bkDl:'⬇ Télécharger la sauvegarde',bkUl:'⬆ Restaurer la sauvegarde',
+  searchPh:'Rechercher des apps...',bkDl:'Télécharger la sauvegarde',bkUl:'Restaurer la sauvegarde',
   tabIlm:'Ilm', tabGuides:'Guides', tabTools:'Outils',
-  setTitle:'⚙ Paramètres du profil',setDesc:'Toutes les données de ce profil restent dans le stockage du navigateur. Les actions ci-dessous n\'affectent que ce profil.',
-  setDelete:'🗑 Supprimer le profil et toutes ses données',
-  open:'Ouvrir →',isNew:'✨ Nouveau',openedTimes:function(n){return '📁 ouvert '+n+'×'},
+  setTitle:'Paramètres du profil',setDesc:'Toutes les données de ce profil restent dans le stockage du navigateur. Les actions ci-dessous n\'affectent que ce profil.',
+  setDelete:'Supprimer le profil et toutes ses données',
+  open:'Ouvrir',isNew:'Nouveau',openedTimes:function(n){return 'ouvert '+n+'×'},
   onlyTr:'🇹🇷 Cette application est en turc uniquement',
   hello:function(n){return 'Bonjour, '+n+' ! ✿'},
   memberSince:function(d){return 'Membre depuis : '+d},
@@ -419,15 +423,15 @@ ar:{
   tabLogin:'تسجيل الدخول',tabRegister:'إنشاء حساب',
   fUser:'اسم المستخدم',fPass:'رمز PIN / كلمة المرور',fPass2:'أعد إدخال الرمز',fPassHint:'رمز PIN / كلمة المرور (4 أحرف على الأقل)',
   remember:'تذكرني',btnLogin:'دخول →',btnReg:'إنشاء الحساب ✿',btnLogout:'خروج',
-  note:'🔒 يُخزَّن كل شيء على هذا الجهاز فقط — لا تخرج أي بيانات من متصفحك. يمكنك إنشاء أكثر من ملف شخصي على نفس الجهاز. إذا نسيت كلمة المرور فلا يمكن استعادة بياناتك؛ سجِّلها.',
+  note:'يُخزَّن كل شيء على هذا الجهاز فقط — لا تخرج أي بيانات من متصفحك. يمكنك إنشاء أكثر من ملف شخصي على نفس الجهاز. إذا نسيت كلمة المرور فلا يمكن استعادة بياناتك؛ سجِّلها.',
   dashSub:'ادخل إلى جميع تطبيقاتي من هنا. كل تطبيق تفتحه يُسجَّل في ملفك الشخصي فقط.',
   stApps:'تطبيق',stOpened:'فُتحت',stMembers:'ملفات على الجهاز',
   donLabel:'العودة إلى التطبيق الذي أتيت منه:',donOpen:'افتح التطبيق →',
-  searchPh:'🔍 ابحث عن تطبيق...',bkDl:'⬇ تنزيل النسخة الاحتياطية',bkUl:'⬆ استعادة النسخة الاحتياطية',
+  searchPh:'ابحث عن تطبيق...',bkDl:'تنزيل النسخة الاحتياطية',bkUl:'استعادة النسخة الاحتياطية',
   tabIlm:'العلم', tabGuides:'الأدلة', tabTools:'الأدوات',
-  setTitle:'⚙ إعدادات الملف الشخصي',setDesc:'توجد جميع بيانات هذا الملف في مخزن المتصفح. العمليات التالية تمس هذا الملف فقط.',
-  setDelete:'🗑 حذف الملف وجميع بياناته',
-  open:'افتح →',isNew:'✨ جديد',openedTimes:function(n){return '📁 فُتح '+n+' مرة'},
+  setTitle:'إعدادات الملف الشخصي',setDesc:'توجد جميع بيانات هذا الملف في مخزن المتصفح. العمليات التالية تمس هذا الملف فقط.',
+  setDelete:'حذف الملف وجميع بياناته',
+  open:'افتح',isNew:'جديد',openedTimes:function(n){return 'فُتح '+n+' مرة'},
   onlyTr:'🇹🇷 هذا التطبيق بالتركية فقط',
   hello:function(n){return 'مرحبًا، '+n+'! ✿'},
   memberSince:function(d){return 'عضو منذ: '+d},
@@ -534,68 +538,62 @@ function logout(){
   location.reload();
 }
 
-/* ═══════ 5. Uygulama kataloğu — GERÇEK dosya adlarıyla ═══════
-   url:{tr,en,de} — dilde sürüm yoksa null → TR'ye düşer ve "yalnızca Türkçe" rozeti çıkar. */
-/* ═══════ Uygulama kataloğu — isimler dile göre ═══════ */
+/* ═══════ 5. Uygulama kataloğu — isimler dile göre ═══════ */
 var APPS={
   ilm:[
-    {icon:'🕌',name:{tr:'Hifz — Hafızlık Takibi',en:'Hifz — Memorization Tracker',de:'Hifz — Koran-Auswendiglernen',fr:'Hifz — Suivi de mémorisation',ar:'حفظ — متابعة الحفظ'},
+    {icon:'<i class="fa-solid fa-mosque"></i>',name:{tr:'Hifz — Hafızlık Takibi',en:'Hifz — Memorization Tracker',de:'Hifz — Koran-Auswendiglernen',fr:'Hifz — Suivi de mémorisation',ar:'حفظ — متابعة الحفظ'},
      url:{tr:'tr/hifz.html',en:null,de:null,fr:null,ar:null},
      desc:{tr:'Sabak, sabki ve manzil ile klasik hafızlık takibi: 604 sayfalık mushaf haritası, tekrar asistanı, zorlanma defteri ve istatistikler.',en:'Classic hifz tracking with sabak, sabqi and manzil: 604-page mushaf map, revision assistant, struggle log and statistics.',de:'Klassisches Hifz-Tracking mit Sabak, Sabqi und Manzil: 604-Seiten-Muschaf-Karte, Wiederholungsassistent, Statistiken.',fr:'Suivi classique du hifz avec sabak, sabqi et manzil : carte du mushaf de 604 pages, assistant de révision et statistiques.',ar:'متابعة كلاسيكية للحفظ بالسبق والمنزل: خريطة المصحف بـ604 صفحات، مساعد للمراجعة وسجل للصعوبات.'}},
-    {icon:'📓',name:{tr:"İlim Defteri",en:"Knowledge Journal",de:"Wissensjournal",fr:"Carnet de savoir",ar:"دفتر العلم"},
+    {icon:'<i class="fa-solid fa-book"></i>',name:{tr:"İlim Defteri",en:"Knowledge Journal",de:"Wissensjournal",fr:"Carnet de savoir",ar:"دفتر العلم"},
      url:{tr:'tr/ilim-defteri.html',en:null,de:null,fr:null,ar:null},
      desc:{tr:'114 sure için kişisel çalışma defteri; not alın, işaretleyin, PDF yazdırın.',en:'Personal study journal for all 114 surahs: notes, tracking, PDF print.',de:'Persönliches Lernheft für alle 114 Suren: Notizen, Fortschritt, PDF-Druck.',fr:'Carnet d’étude personnel pour les 114 sourates : notes, suivi, impression PDF.',ar:'دفتر دراسة شخصي لجميع السور الـ114: ملاحظات، تتبّع، وطباعة PDF.'}},
-    {icon:'📈',name:{tr:"İlim ve İbadet Takibi",en:"Study & Worship Tracker",de:"Lern- & Gebets-Tracker",fr:"Suivi d’étude & d’adoration",ar:"متابعة العلم والعبادة"},
+    {icon:'<i class="fa-solid fa-chart-line"></i>',name:{tr:"İlim ve İbadet Takibi",en:"Study & Worship Tracker",de:"Lern- & Gebets-Tracker",fr:"Suivi d’étude & d’adoration",ar:"متابعة العلم والعبادة"},
      url:{tr:'tr/gelisim.html',en:'en/tracker-en.html',de:'de/ilm-ibadah.html',fr:null,ar:null},
      desc:{tr:'Günlük ibadet ve ilim takibi, seviye sistemiyle.',en:'Daily worship & study tracker with a level system.',de:'Täglicher Anbetungs- und Lern-Tracker mit Stufensystem.',fr:'Suivi quotidien d’adoration et d’étude avec système de niveaux.',ar:'متابعة يومية للعبادة والعلم مع نظام مستويات.'}},
-    {icon:'🎯',name:{tr:"Dini Literatür Kelime Avı",en:"Religious Word Hunt",de:"Islamisches Wortsuchspiel",fr:"Chasse aux mots religieuse",ar:"صيد الكلمات الدينية"},
+    {icon:'<i class="fa-solid fa-crosshairs"></i>',name:{tr:"Dini Literatür Kelime Avı",en:"Religious Word Hunt",de:"Islamisches Wortsuchspiel",fr:"Chasse aux mots religieuse",ar:"صيد الكلمات الدينية"},
      url:{tr:'tr/kelime-oyunu.html',en:'en/word-hunt.html',de:'de/wortspiel.html',fr:null,ar:null},
      desc:{tr:'İslami terimleri oyunlaştırarak öğrenin.',en:'Learn Islamic terms through a word-search game.',de:'Islamische Begriffe spielerisch im Wortsuchspiel lernen.',fr:'Apprenez les termes islamiques par le jeu de mots mêlés.',ar:'تعلّم المصطلحات الإسلامية عبر لعبة البحث عن الكلمات.'}},
-    {icon:'🗓️',name:{tr:"İlim & İbadet Planlayıcısı",en:"Study & Worship Planner",de:"Lern- & Gebets-Planer",fr:"Planificateur d’étude & d’adoration",ar:"مخطّط العلم والعبادة"},
+    {icon:'<i class="fa-solid fa-calendar-days"></i>',name:{tr:"İlim & İbadet Planlayıcısı",en:"Study & Worship Planner",de:"Lern- & Gebets-Planer",fr:"Planificateur d’étude & d’adoration",ar:"مخطّط العلم والعبادة"},
      url:{tr:'tr/planner.html',en:'en/planner.html',de:'de/ilm-ibadah-Planer.html',fr:null,ar:null},
      desc:{tr:'Hedef ve günlük görev planlayıcı, yedekleme özellikli.',en:'Goal & daily task planner with backup support.',de:'Ziel- und Tagesaufgaben-Planer mit Backup-Funktion.',fr:'Planificateur d’objectifs et de tâches quotidiennes avec sauvegarde.',ar:'مخطّط للأهداف والمهام اليومية مع خاصية النسخ الاحتياطي.'}},
-    {icon:'🔤',name:{tr:"Ayet-i Kelim",en:"Arabic Words",de:"Arabische Wörter",fr:"Mots arabes",ar:"كلمات عربية"},
+    {icon:'<i class="fa-solid fa-language"></i>',name:{tr:"Ayet-i Kelim",en:"Arabic Words",de:"Arabische Wörter",fr:"Mots arabes",ar:"كلمات عربية"},
      url:{tr:'tr/arapca.html',en:'en/arabic-words.html',de:'de/arabisch-wort.html',fr:null,ar:null},
      desc:{tr:"Kur'an kıssalarında bağlamsal kelime öğrenimi.",en:"Contextual vocabulary learning from Qur'anic stories.",de:'Kontextuelles Vokabellernen aus Korangeschichten.',fr:'Apprentissage contextuel du vocabulaire à partir des récits coraniques.',ar:'تعلّم المفردات في سياقها من قصص القرآن.'}},
-    {icon:'🌷',name:{tr:"Barakah Planlayıcı",en:"Barakah Planner",de:"Barakah-Planer",fr:"Planificateur Barakah",ar:"مخطّط البركة"},
+    {icon:'<i class="fa-solid fa-seedling"></i>',name:{tr:"Barakah Planlayıcı",en:"Barakah Planner",de:"Barakah-Planer",fr:"Planificateur Barakah",ar:"مخطّط البركة"},
      url:{tr:'tr/my-barakah.html',en:'en/my-barakah.html',de:null,fr:null,ar:null},
      desc:{tr:'Muslimah için özel dijital planlayıcı: namaz, hafız, hicap, döngü ve hedef takibi.',en:'A private Muslimah digital planner: salah, hifdh, hijab, cycle & goals tracking.',de:'Privater muslimischer Planer: Salah, Hifdh, Hijab, Zyklus & Ziele.',fr:'Planificateur numérique privé pour musulmane : salah, hifdh, hijab, cycle et objectifs.',ar:'مخطّط رقمي خاص للمسلمة: الصلاة، الحفظ، الحجاب، الدورة والأهداف.'}},
-    {icon:'🕌',name:{tr:"Tecvid Dersliği & Atölyesi",en:"Tajweed Lessons & Workshop",de:"Tadschwid-Kurs & Werkstatt",fr:"Leçons de Tajwid & Atelier",ar:"دروس التجويد وورشته"},
-     url:{tr:'tr/tecvid.html',en:null,de:null,fr:null,ar:null},
-     desc:{tr:'18 ders, kural tanıma testi, mahraj haritası, medd sayacı ve sesli pratikle interaktif tecvid eğitimi.',en:'Interactive tajweed course: 18 lessons, rule quiz, makhraj map, madd counter and voice practice.',de:'Interaktiver Tadschwid-Kurs: 18 Lektionen, Regel-Quiz, Machradsch-Karte, Madd-Zähler und Sprechübung.',fr:'Cours de tajwid interactif : 18 leçons, quiz de règles, carte des makharij, compteur de madd et pratique vocale.',ar:'دورة تجويد تفاعلية: 18 درسًا، اختبار القواعد، خريطة مخارج، عدّاد المدّ وتدريب صوتي.'}},
-    {icon:'🃏',name:{tr:"Nur Kartları",en:"Nur Cards",de:"Nur-Karten",fr:"Cartes Nur",ar:"بطاقات النور"},
+    {icon:'<i class="fa-solid fa-clone"></i>',name:{tr:"Nur Kartları",en:"Nur Cards",de:"Nur-Karten",fr:"Cartes Nur",ar:"بطاقات النور"},
      url:{tr:'tr/nur-kartlari.html',en:null,de:null,fr:null,ar:null},
      desc:{tr:'Hicri ayları tanıtan etkileşimli bilgi kartları.',en:'Interactive cards introducing the Hijri months.',de:'Interaktive Karten zu den Hidschri-Monaten.',fr:'Cartes interactives présentant les mois hégiriens.',ar:'بطاقات تفاعلية تعرّف بالأشهر الهجرية.'}},
-    {icon:'🎼',name:{tr:"Tecvid Dersliği & Atölyesi",en:"Tajwid Classroom & Workshop",de:"Tadschwid-Klasse & Werkstatt",fr:"Classe & atelier de tajwid",ar:"مختبر التجويد"},
+    {icon:'<i class="fa-solid fa-book-quran"></i>',name:{tr:"Tecvid Dersliği & Atölyesi",en:"Tajwid Classroom & Workshop",de:"Tadschwid-Klasse & Werkstatt",fr:"Classe & atelier de tajwid",ar:"مختبر التجويد"},
      url:{tr:'tr/tecvid.html',en:null,de:null,fr:null,ar:null},
-     desc:{tr:"18 derogasyonluk interaktif tecvid eğitimi: ders etkinlikleri, kural tanıma testi, mahraj haritası, medd sayacı ve sesli pratik.",en:"Interactive tajwid training: lesson activities, rule quiz, makhraj map, madd metronome and voice practice.",de:"Interaktives Tadschwid-Training: Übungen, Regel-Quiz, Makhraj-Karte, Madd-Metronom und Sprechübung.",fr:"Formation interactive au tajwid : activités, quiz de règles, carte des makhraj, métronome madd et pratique vocale.",ar:"تدريب تفاعلي على التجويد: أنشطة الدروس، اختبار القواعد، خريطة المخارج، عدّاد المدّ وتدريب صوتي."}}
+     desc:{tr:'18 derslik interaktif tecvid eğitimi: ders etkinlikleri, kural tanıma testi, mahraj haritası, medd sayacı ve sesli pratik.',en:'Interactive tajwid training with 18 lessons: lesson activities, rule quiz, makhraj map, madd metronome and voice practice.',de:'Interaktives Tadschwid-Training mit 18 Lektionen: Übungen, Regel-Quiz, Makhraj-Karte, Madd-Metronom und Sprechübung.',fr:'Formation interactive en 18 leçons : activités, quiz de règles, carte des makhraj, métronome madd et pratique vocale.',ar:'تدريب تفاعلي في 18 درسًا: أنشطة الدروس، اختبار القواعد، خريطة المخارج، عدّاد المدّ وتدريب صوتي.'}}
   ],
   guides:[
-    {icon:'📚',name:{tr:"İlim Rehberi",en:"Knowledge Guide",de:"Wissensführer",fr:"Guide du savoir",ar:"دليل العلم"},
+    {icon:'<i class="fa-solid fa-graduation-cap"></i>',name:{tr:"İlim Rehberi",en:"Knowledge Guide",de:"Wissensführer",fr:"Guide du savoir",ar:"دليل العلم"},
      url:{tr:'tr/ilim-rehberi.html',en:null,de:null,fr:null,ar:null},
      desc:{tr:"Kur'an, tefsir, hadis, fıkıh ve Arapça dokümantasyon platformu.",en:"Documentation platform for Qur'an, tafsir, hadith, fiqh & Arabic.",de:'Dokumentationsplattform für Koran, Tafsir, Hadith, Fiqh & Arabisch.',fr:'Plateforme documentaire : Coran, tafsir, hadith, fiqh et arabe.',ar:'منصة توثيق للقرآن والتفسير والحديث والفقه والعربية.'}},
-    {icon:'🕋',name:{tr:"Adım Adım Hac ve Umre",en:"Hajj & Umrah Step by Step",de:"Haddsch & Umra Schritt für Schritt",fr:"Hajj & Omra pas à pas",ar:"الحج والعمرة خطوة بخطوة"},
+    {icon:'<i class="fa-solid fa-kaaba"></i>',name:{tr:"Adım Adım Hac ve Umre",en:"Hajj & Umrah Step by Step",de:"Haddsch & Umra Schritt für Schritt",fr:"Hajj & Omra pas à pas",ar:"الحج والعمرة خطوة بخطوة"},
      url:{tr:'tr/umre-hac.html',en:'en/hajj-umrah-en.html',de:'de/hajj-umrah.html',fr:null,ar:null},
      desc:{tr:'Kutsal yolculuğu dualarla adım adım takip rehberi.',en:'Step-by-step guide to Hajj & Umrah with supplications.',de:'Haddsch- und Umra-Leitfaden Schritt für Schritt, mit Duas.',fr:'Guide pas à pas du Hajj et de l’Omra avec invocations.',ar:'دليل متدرّج للحج والعمرة مع الأدعية.'}}
-    ],
-
-    tools:[
-      {icon:'📖',name:{tr:"Nur Kuran-ı Kerim",en:"Nur Qur'an",de:"Nur Koran",fr:"Nour Coran",ar:"نور القرآن الكريم"},
+  ],
+  tools:[
+    {icon:'<i class="fa-solid fa-book-quran"></i>',name:{tr:"Nur Kuran-ı Kerim",en:"Nur Qur'an",de:"Nur Koran",fr:"Nour Coran",ar:"نور القرآن الكريم"},
      url:{tr:'tr/kuran.html',en:'en/nur-kuran.html',de:'de/nur-kuran-de.html',fr:'fr/nur-kuran-fr.html',ar:'en/nur-kuran.html'},
      desc:{tr:"Diyanet API ile Arapça ve Türkçe meal gösteren modern Kur'an uygulaması.",en:"Modern Qur'an app with Arabic text and Turkish translation (Diyanet API).",de:"Moderne Koran-App mit arabischem Text und türkischer Übersetzung.",fr:"Application coranique moderne avec texte arabe et traduction turque (API Diyanet).",ar:"تطبيق قرآني حديث يعرض النص العربي والترجمة التركية."}},
-       {icon:'🎧',name:{tr:"iKuran",en:"iQuran",de:"iKoran",fr:"iCoran",ar:"آي قرآن"},
+    {icon:'<i class="fa-solid fa-headphones"></i>',name:{tr:"iKuran",en:"iQuran",de:"iKoran",fr:"iCoran",ar:"آي قرآن"},
      variants:[
        {label:{tr:'Pembe',en:'Pink',de:'Rosa',fr:'Rose',ar:'وردي'}, url:{tr:'tr/ikuran-pink.html',en:'en/ikuran-pink.html',de:'de/ikuran-pink.html',fr:null,ar:null}},
        {label:{tr:'Siyah',en:'Black',de:'Schwarz',fr:'Noir',ar:'أسود'}, url:{tr:'tr/ikuran-black.html',en:'en/ikuran-black.html',de:'de/ikuran-black.html',fr:null,ar:null}}
      ],
      desc:{tr:"iPod hissiyle Kur'an dinleme arayüzü — pembe ve siyah tema.",en:"Qur'an audio interface with an iPod feel — pink & black themes.",de:'Koran-Audiooberfläche im iPod-Stil — rosa & schwarzes Design.',fr:'Interface audio du Coran façon iPod — thèmes rose et noir.',ar:'واجهة استماع للقرآن بطابع الآيبود — وردية وسوداء.'}},
-     {icon:'🔄',name:{tr:"İslami Not Dönüştürücü",en:"Notes Converter",de:"Noten-Konverter",fr:"Convertisseur de notes",ar:"محوّل الملاحظات"},
+    {icon:'<i class="fa-solid fa-right-left"></i>',name:{tr:"İslami Not Dönüştürücü",en:"Notes Converter",de:"Noten-Konverter",fr:"Convertisseur de notes",ar:"محوّل الملاحظات"},
      url:{tr:'tr/markdown-html.html',en:null,de:null,fr:null,ar:null},
      desc:{tr:"Markdown notlarınızı anında HTML'e çevirin.",en:'Convert your Markdown notes to HTML instantly.',de:'Markdown-Noten sofort in HTML umwandeln.',fr:'Convertissez instantanément vos notes Markdown en HTML.',ar:'حوّل ملاحظاتك بصيغة ماركداون إلى HTML فورًا.'}},
-     {icon:'📿',name:{tr:"Dijital Zikir Sayacı",en:"Digital Dhikr Counter",de:"Digitaler Dhikr-Zähler",fr:"Compteur de dhikr",ar:"عدّاد الذكر الرقمي"},
+    {icon:'<i class="fa-solid fa-hands-praying"></i>',name:{tr:"Dijital Zikir Sayacı",en:"Digital Dhikr Counter",de:"Digitaler Dhikr-Zähler",fr:"Compteur de dhikr",ar:"عدّاد الذكر الرقمي"},
      url:{tr:'tr/zikir.html',en:'en/dhikr.html',de:'de/Zikirz.html',fr:null,ar:null},
      desc:{tr:'Zarif, minimalist dijital tesbih.',en:'An elegant, minimalist digital tasbih.',de:'Ein eleganter, minimalistischer digitaler Tasbih.',fr:'Un tasbih numérique élégant et minimaliste.',ar:'مسبحة رقمية أنيقة وبسيطة.'}},
-     {icon:'🧮',name:{tr:"İslami Zekat Hesaplama",en:"Zakat Calculator",de:"Zakat-Rechner",fr:"Calculateur de zakat",ar:"حاسبة الزكاة"},
+    {icon:'<i class="fa-solid fa-calculator"></i>',name:{tr:"İslami Zekat Hesaplama",en:"Zakat Calculator",de:"Zakat-Rechner",fr:"Calculateur de zakat",ar:"حاسبة الزكاة"},
      url:{tr:'tr/zekat-hesaplama.html',en:null,de:null,fr:null,ar:null},
      desc:{tr:'Nisap kontrolü ve %2.5 oranla zekat hesaplayıcı.',en:'Zakat calculator with nisab check at 2.5%.',de:'Zakat-Rechner mit Nisab-Prüfung (2,5 %).',fr:'Calculateur de zakat avec vérification du nisab à 2,5 %.',ar:'حاسبة زكاة بفحص النصاب ونسبة 2.5٪.'}}
   ]
@@ -649,12 +647,12 @@ function enterPanel(key){
 }
 function renderTabs(){
   var c=document.getElementById('tabControls');
-  var defs=[['ilm','tabIlm'],['guides','tabGuides'],['tools','tabTools']];
+  var defs=[['ilm','tabIlm','fa-book-open'],['guides','tabGuides','fa-compass'],['tools','tabTools','fa-screwdriver-wrench']];
   var saved=lsGet(TAB_KEY);
   var valid=defs.some(function(d){return d[0]===saved});
   if(!valid)saved=defs[0][0];
   c.innerHTML=defs.map(function(d){
-    return '<button class="tab-btn'+(d[0]===saved?' active':'')+'" data-g="'+d[0]+'" onclick="switchGroup(\''+d[0]+'\',this)">'+t(d[1])+'</button>';
+    return '<button class="tab-btn'+(d[0]===saved?' active':'')+'" data-g="'+d[0]+'" onclick="switchGroup(\''+d[0]+'\',this)"><i class="fa-solid '+d[2]+'"></i><span>'+t(d[1])+'</span></button>';
   }).join('');
 }
 function switchGroup(g,btn){
@@ -684,17 +682,21 @@ function renderApps(){
       var d=a.desc[cur]||a.desc.tr, nm=a.name[cur]||a.name.tr;
       var card=document.createElement('div');card.className='app-card';
       card.innerHTML='<div class="app-icon">'+a.icon+'</div><h3>'+esc(nm)+'</h3><p>'+esc(d)+'</p>'+badge
-        +'<div class="app-meta"><span>'+(times?esc(t('openedTimes')(times)):esc(t('isNew')))+'</span>'
+        +'<div class="app-meta"><span>'
+        +(times?'<i class="fa-solid fa-folder-open"></i>'+esc(t('openedTimes')(times))
+               :'<i class="fa-solid fa-wand-magic-sparkles"></i>'+esc(t('isNew')))
+        +'</span>'
         +'<span class="variant-btns"></span></div>';
       var vwrap=card.querySelector('.variant-btns');
       var vars=a.variants||[{label:{tr:t('open')},url:a.url}];
       vars.forEach(function(v){
         var vu=(typeof v.url==='string')?v.url:(v.url[cur]||v.url.tr);
+        var lblText=(typeof v.label==='string')?v.label:(v.label[cur]||v.label.tr);
         var b=document.createElement('a');
         b.className='btn btn-sm btn-solid';
         b.style.marginLeft='6px';
         b.href=vu; b.target='_blank'; b.rel='noopener';
-        b.textContent=(typeof v.label==='string')?v.label:(v.label[cur]||v.label.tr);
+        b.innerHTML=esc(lblText)+' <i class="fa-solid fa-arrow-right"></i>';
         b.addEventListener('click',function(){launch(vu)});
         vwrap.appendChild(b);
       });
