@@ -158,6 +158,10 @@ header.site.scrolled{box-shadow:var(--shadow)}
 .shop-content .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
 .repo-link{display:flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .repo-link i{color:var(--primary);font-size:.8rem}
+/* ── Yalnızca Türkçe rozeti ── */
+.tr-only{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--primary);background:var(--note);border:1px solid var(--border);border-radius:20px;padding:3px 11px;line-height:1.5}
+.tr-only i{font-size:.7rem;color:inherit}
+html[lang="tr"] .tr-only{display:none}
 
 .slider-nav{position:absolute;top:50%;transform:translateY(-55%);width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:var(--shadow);transition:all var(--t);z-index:3}
 .slider-nav:hover:not(:disabled){border-color:var(--primary);color:var(--primary);transform:translateY(-55%) scale(1.06)}
@@ -344,18 +348,20 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
           <article class="shop-card">
             <div class="shop-img"><img src="https://i.pinimg.com/736x/90/a7/a1/90a7a1ed70e10606b9b14d48ef4f3399.jpg" alt="Esma-ul Husna" loading="lazy"></div>
             <div class="shop-content">
-              <div class="shop-title" data-i18n="p7">Esma-ul Husna</div>
+              <div class="shop-title">Esma-ul Husna</div>
               <a href="https://ko-fi.com/s/596c3f86fe" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
               <div class="repo-link"><i class="fa-solid fa-book"></i><span>GoodNotes</span></div>
+              <span class="tr-only"><i class="fa-solid fa-language"></i><span data-i18n="tr_only">Yalnızca Türkçe</span></span>
             </div>
           </article>
 
           <article class="shop-card">
             <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/0bcb6212-8d75-4404-86a4-4ffc66548559_darkminimalisttypographicmotivationalinstagrampost.png" alt="Tefsir Defteri" loading="lazy"></div>
             <div class="shop-content">
-              <div class="shop-title" data-i18n="p8">Tefsir Defteri</div>
+              <div class="shop-title">Tefsir Defteri</div>
               <a href="https://ko-fi.com/s/6a7a642854" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
               <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_template">PDF • Şablon</span></div>
+              <span class="tr-only"><i class="fa-solid fa-language"></i><span data-i18n="tr_only">Yalnızca Türkçe</span></span>
             </div>
           </article>
 
@@ -563,6 +569,7 @@ tr:{
   page_sub:"Hazırladığım dijital ürünler ve el yapımı hat çalışmalarımı burada bulabilirsiniz. Her ürün, ilim yolculuğunuzu desteklemek için özenle hazırlandı.",
   tab_pdf:"Defterler & PDF", tab_hat:"Çizimlerim / Hat",
   buy:"Satın Al", order:"Sipariş Ver",
+  tr_only:"Yalnızca Türkçe",
   badge_link:"PDF • Hiperlink", badge_pdf:"PDF", badge_template:"PDF • Şablon",
   badge_journal:"PDF • Günlük", badge_ramadan:"PDF • Ramazan", badge_notebook:"PDF • Defter",
   hat_note:"Sadece Almanya içinde siparişe açıktır.",
@@ -585,6 +592,7 @@ en:{
   page_sub:"Here you will find the digital products I have prepared and my handmade calligraphy works. Every item is crafted to support your journey of knowledge.",
   tab_pdf:"Notebooks & PDF", tab_hat:"My Drawings / Calligraphy",
   buy:"Buy Now", order:"Order",
+  tr_only:"Turkish only",
   badge_link:"PDF • Hyperlinked", badge_pdf:"PDF", badge_template:"PDF • Template",
   badge_journal:"PDF • Journal", badge_ramadan:"PDF • Ramadan", badge_notebook:"PDF • Notebook",
   hat_note:"Orders are accepted only within Germany.",
@@ -607,6 +615,7 @@ de:{
   page_sub:"Hier findest du meine digitalen Produkte und handgemachten Kalligrafie-Arbeiten. Jedes Produkt ist sorgfältig gestaltet, um deinen Weg des Wissens zu begleiten.",
   tab_pdf:"Notizbücher & PDF", tab_hat:"Zeichnungen / Kalligrafie",
   buy:"Jetzt kaufen", order:"Bestellen",
+  tr_only:"Nur auf Türkisch",
   badge_link:"PDF • Verlinkt", badge_pdf:"PDF", badge_template:"PDF • Vorlage",
   badge_journal:"PDF • Tagebuch", badge_ramadan:"PDF • Ramadan", badge_notebook:"PDF • Notizbuch",
   hat_note:"Bestellungen sind nur innerhalb Deutschlands möglich.",
@@ -629,6 +638,7 @@ fr:{
   page_sub:"Vous trouverez ici mes produits numériques et mes calligraphies faites main. Chaque création est conçue avec soin pour accompagner votre chemin du savoir.",
   tab_pdf:"Carnets & PDF", tab_hat:"Mes dessins / Calligraphie",
   buy:"Acheter", order:"Commander",
+  tr_only:"Uniquement en turc",
   badge_link:"PDF • Liens internes", badge_pdf:"PDF", badge_template:"PDF • Modèle",
   badge_journal:"PDF • Journal", badge_ramadan:"PDF • Ramadan", badge_notebook:"PDF • Carnet",
   hat_note:"Les commandes ne sont ouvertes qu'en Allemagne.",
@@ -651,6 +661,7 @@ ar:{
   page_sub:"ستجد هنا منتجاتي الرقمية وأعمال الخط اليدوية. كل منتج مُعدّ بعناية لدعم رحلتك في طلب العلم.",
   tab_pdf:"دفاتر وملفات PDF", tab_hat:"رسوماتي / الخط العربي",
   buy:"اشترِ الآن", order:"اطلب",
+  tr_only:"بالتركية فقط",
   badge_link:"PDF • بروابط داخلية", badge_pdf:"PDF", badge_template:"PDF • قالب",
   badge_journal:"PDF • يوميات", badge_ramadan:"PDF • رمضان", badge_notebook:"PDF • دفتر",
   hat_note:"الطلبات متاحة داخل ألمانيا فقط.",
