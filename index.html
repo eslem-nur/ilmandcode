@@ -223,6 +223,18 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+  /* ── Yukarı çık butonu ── */
+.to-top{position:fixed;inset-inline-end:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:1rem;cursor:pointer;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease,visibility .3s ease,background .3s ease;z-index:250}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+[data-theme="dark"] .to-top:hover{background:var(--primary-light)}
+@media(max-width:560px){.to-top{width:44px;height:44px;inset-inline-end:14px;bottom:14px;font-size:.92rem}}
+
+/* ── Portfolyo bağlantısı (header'da mobilde sadece ikon) ── */
+@media(max-width:700px){
+  .nav-actions .portfolio-link .lbl{display:none}
+  .nav-actions .portfolio-link{padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -257,6 +269,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
         </div>
       </div>
       <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema"><i class="fa-solid fa-moon"></i></button>
+      <a class="btn btn-sm portfolio-link" data-portfolio href="#" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><i class="fa-solid fa-briefcase"></i><span class="lbl" data-i18n="nav_portfolio">Portfolyo</span></a>
       <a class="btn btn-solid btn-sm" data-portal href="index.html"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span></a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -448,6 +461,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
         <a href="#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
         <a href="#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
         <a href="#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
+        <a data-portfolio href="#" target="_blank" rel="noopener noreferrer" data-i18n="nav_portfolio">Portfolyo</a>
         <a data-portal href="portal.html" data-i18n="foot_portal">Panel</a>
       </nav>
     </div>
@@ -457,6 +471,8 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
     </div>
   </div>
 </footer>
+    <!-- ══════════ YUKARI ÇIK ══════════ -->
+<button class="to-top" id="toTop" type="button" aria-label="Yukarı çık" title="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
 /* ═══════ AYAR ═══════
@@ -464,6 +480,8 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
    Farklıysa örn. '/official/' veya 'https://ornek.com/official/' yaz. */
 var PORTAL_BASE = '';
 var PORTAL_ENTRY = PORTAL_BASE + 'portal.html';
+
+var PORTFOLIO_URL = '../index.html';
 
 /* ═══════ DİL ═══════ */
 var LANGS = ['tr','en','de','fr','ar'];
@@ -506,6 +524,7 @@ tr:{
   p1:"Hesap, e-posta veya telefon gerekmez.", p2:"Tüm kayıtlar yalnızca tarayıcı deposunda (localStorage) tutulur.",
   p3:"Aynı cihazda birden fazla profil oluşturabilirsin.", p4:"Yedek alma ve geri yükleme tamamen senin kontrolünde.",
   cta_title:"Çalışmaya başlamaya hazır mısın?", cta_text:"Panelde kendine bir profil oluştur, tüm uygulamalara tek yerden eriş.", cta_btn:"Ilm & Code Paneli",
+  nav_portfolio:"Portfolyo", to_top:"Yukarı çık",
   foot_tagline:"İlim ve kodun buluştuğu yer", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا · Rabbim, ilmimizi arttır"
 },
 en:{
@@ -544,6 +563,7 @@ en:{
   p1:"No account, email or phone number needed.", p2:"All records are kept only in browser storage (localStorage).",
   p3:"You can create multiple profiles on the same device.", p4:"Backup and restore are completely under your control.",
   cta_title:"Ready to start studying?", cta_text:"Create a profile in the panel and access all apps from one place.", cta_btn:"Ilm & Code Panel",
+  nav_portfolio:"Portfolio", to_top:"Back to top",
   foot_tagline:"Where ilm and code meet", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا · O Allah, increase us in knowledge"
 },
 de:{
@@ -582,6 +602,7 @@ de:{
   p1:"Kein Konto, keine E-Mail, keine Telefonnummer nötig.", p2:"Alle Einträge liegen nur im Browserspeicher (localStorage).",
   p3:"Du kannst mehrere Profile auf demselben Gerät anlegen.", p4:"Backup und Wiederherstellung liegen vollständig in deiner Hand.",
   cta_title:"Bereit zum Lernen?", cta_text:"Lege ein Profil im Panel an und erreiche alle Apps von einem Ort.", cta_btn:"Ilm & Code Panel",
+  nav_portfolio:"Portfolio", to_top:"Nach oben",
   foot_tagline:"Wo Ilm und Code sich treffen", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا · Oh Allah, mehre unser Wissen"
 },
 fr:{
@@ -620,6 +641,7 @@ fr:{
   p1:"Aucun compte, e-mail ou numéro de téléphone requis.", p2:"Tous les enregistrements restent dans le stockage du navigateur (localStorage).",
   p3:"Vous pouvez créer plusieurs profils sur le même appareil.", p4:"La sauvegarde et la restauration sont entièrement sous votre contrôle.",
   cta_title:"Prêt à commencer ?", cta_text:"Créez un profil dans le panneau et accédez à toutes les applications au même endroit.", cta_btn:"Panneau Ilm & Code",
+  nav_portfolio:"Portfolio", to_top:"Haut de page",
   foot_tagline:"Là où l'ilm et le code se rencontrent", foot_portal:"Panneau", foot_quote:"رَبِّ زِدْنَا عِلْمًا · Ô mon Seigneur, augmente mes connaissances"
 },
 ar:{
@@ -658,6 +680,7 @@ ar:{
   p1:"لا حاجة إلى حساب أو بريد أو رقم هاتف.", p2:"كل السجلات محفوظة في تخزين المتصفح (localStorage) فقط.",
   p3:"يمكنك إنشاء أكثر من ملف على الجهاز نفسه.", p4:"النسخ الاحتياطي والاستعادة تحت سيطرتك الكاملة.",
   cta_title:"مستعد للبدء؟", cta_text:"أنشئ ملفًا في اللوحة وادخل إلى جميع التطبيقات من مكان واحد.", cta_btn:"لوحة Ilm & Code",
+  nav_portfolio:"أعمالي",     to_top:"إلى الأعلى",
   foot_tagline:"حيث يلتقي العلم بالكود", foot_portal:"اللوحة", foot_quote:"رَبِّ زِدْنَا عِلْمًا"
 }
 };
@@ -749,6 +772,12 @@ function linkPortal(){
 }
 linkPortal();
 
+function linkPortfolio(){
+  document.querySelectorAll('[data-portfolio]').forEach(function(a){ a.href = PORTFOLIO_URL; });
+}
+linkPortal();
+linkPortfolio();
+
 /* ═══════ Uygulama sayısı ═══════ */
 var total = APPS.ilm.length + APPS.guides.length + APPS.tools.length;
 $('statApps').textContent = total;
@@ -800,6 +829,9 @@ function applyLang(l){
   document.documentElement.lang = l;
   document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
   document.title = t('pageTitle');
+
+    $('toTop').setAttribute('aria-label', t('to_top'));
+  $('toTop').title = t('to_top');
 
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     el.textContent = t(el.getAttribute('data-i18n'));
@@ -874,10 +906,16 @@ navLinks.addEventListener('click', function(e){
 });
 
 /* ═══════ Header gölgesi ═══════ */
-var header = $('siteHeader');
-window.addEventListener('scroll', function(){
+var header = $('siteHeader'), toTop = $('toTop');
+function onScroll(){
   header.classList.toggle('scrolled', window.scrollY > 8);
-}, {passive:true});
+  toTop.classList.toggle('show', window.scrollY > 420);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+toTop.addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
 
 /* ═══════ Görünüme girince belir ═══════ */
 if('IntersectionObserver' in window){
