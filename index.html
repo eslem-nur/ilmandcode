@@ -269,7 +269,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
         </div>
       </div>
       <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema"><i class="fa-solid fa-moon"></i></button>
-      <a class="btn btn-sm portfolio-link" data-portfolio href="#" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><i class="fa-solid fa-briefcase"></i><span class="lbl" data-i18n="nav_portfolio">Portfolyo</span></a>
+      <a class="btn btn-sm portfolio-link" data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><i class="fa-solid fa-briefcase"></i><span class="lbl" data-i18n="nav_portfolio">Portfolyo</span></a>
       <a class="btn btn-solid btn-sm" data-portal href="index.html"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span></a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -461,7 +461,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
         <a href="#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
         <a href="#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
         <a href="#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
-        <a data-portfolio href="#" target="_blank" rel="noopener noreferrer" data-i18n="nav_portfolio">Portfolyo</a>
+        <a data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nav_portfolio">Portfolyo</a>
         <a data-portal href="portal.html" data-i18n="foot_portal">Panel</a>
       </nav>
     </div>
@@ -481,7 +481,24 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 var PORTAL_BASE = '';
 var PORTAL_ENTRY = PORTAL_BASE + 'portal.html';
 
-var PORTFOLIO_URL = '../index.html';
+/* ═══════ Portfolyo bağlantıları (dile göre) ═══════ */
+var PORTFOLIO_BASE  = 'https://eslem-nur.github.io/official/';
+var PORTFOLIO_FILES = {
+  tr: 'index.html',
+  en: 'en.html',
+  de: 'de.html',
+  fr: 'fr.html',
+  ar: 'ar.html'
+};
+
+function portfolioUrl(){
+  return PORTFOLIO_BASE + (PORTFOLIO_FILES[cur] || 'index.html');
+}
+
+function linkPortfolio(){
+  var u = portfolioUrl();
+  document.querySelectorAll('[data-portfolio]').forEach(function(a){ a.href = u; });
+}
 
 /* ═══════ DİL ═══════ */
 var LANGS = ['tr','en','de','fr','ar'];
@@ -843,7 +860,7 @@ function applyLang(l){
     b.classList.toggle('on', b.getAttribute('data-lang') === l);
   });
 
-  renderApps(activeGroup);
+  renderApps(activeGroup); linkPortfolio();
 }
 function setLang(l){ applyLang(l); closeLangMenu(); }
 
