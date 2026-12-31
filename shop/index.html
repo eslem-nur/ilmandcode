@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop • Ilm &amp; Code — İlim ve Kod Buluşuyor</title>
+<meta name="description" content="Ilm &amp; Code Shop: dijital defterler, PDF şablonlar ve el yapımı hat çalışmaları. GoodNotes ve dijital not alma için özenle hazırlanmış ürünler.">
+<meta name="theme-color" content="#A06872">
+<link rel="canonical" href="https://eslem-nur.github.io/ilmandcode/shop/index.html">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- PWA -->
+<link rel="apple-touch-icon" sizes="180x180" href="/ilmandcode/PWA/png/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/ilmandcode/PWA/png/favicon-96x96.png" />
+<link rel="manifest" href="/ilmandcode/PWA/manifest/site.webmanifest" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" type="image/svg+xml" href="/ilmandcode/PWA/svg/favicon.svg" />
+<link rel="shortcut icon" href="/ilmandcode/PWA/icon/favicon.ico" />
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/ilmandcode/PWA/js-files/sw.js', { scope: '/ilmandcode/' })
+        .then(reg => console.log('Service Worker başarıyla kaydedildi!', reg.scope))
+        .catch(err => console.log('Service Worker kaydı başarısız:', err));
+    });
+  }
+</script>
+<script>
+  (function () {
+    try {
+      var th = localStorage.getItem('theme');
+      if (th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th);
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+:root{
+  --primary:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;
+  --bg:#FFF9F9;--bg2:#FFF0F5;--card:#FFFFFF;--card2:#FDF5F5;
+  --text:#4E342E;--text2:#8D6E63;--muted:#A89080;
+  --border:#F0E6E6;--note:#FFF0F5;
+  --shadow:0 4px 15px rgba(183,110,121,.15);
+  --shadow-lg:0 12px 38px rgba(183,110,121,.22);
+  --r:18px;--t:.3s ease;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Lato','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --primary:#CC8E98;--primary-dark:#A06872;--primary-light:#E0A4AC;
+  --bg:#0D0D0D;--bg2:#141414;--card:#1A1A1A;--card2:#222222;
+  --text:#F5F5F0;--text2:#B0B0B0;--muted:#808080;
+  --border:#2A2A2A;--note:#252525;
+  --shadow:0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 42px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--text);font-weight:700}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+/* ── Butonlar ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 26px;border-radius:30px;font-weight:700;font-size:.92rem;cursor:pointer;border:2px solid var(--primary);background:transparent;color:var(--primary);transition:all var(--t);min-height:46px;white-space:nowrap;font-family:var(--sans)}
+.btn i{font-size:.95em}
+.btn:hover{background:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-solid{background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+.btn-solid:hover{filter:brightness(.93);color:#fff}
+.btn-sm{padding:8px 18px;min-height:40px;font-size:.85rem}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all var(--t);flex-shrink:0}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+.hamburger{display:none}
+
+/* ── Header ── */
+header.site{position:sticky;top:0;z-index:300;background:var(--card);border-bottom:1px solid var(--border);transition:box-shadow var(--t)}
+header.site.scrolled{box-shadow:var(--shadow)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.18rem;font-weight:700;color:var(--text);flex-shrink:0}
+.site-logo{height:clamp(52px,5.5vw,68px);width:auto;flex-shrink:0;display:block;object-fit:contain;transition:transform var(--t)}
+.brand:hover .site-logo{transform:scale(1.06)}
+[data-theme="dark"] .site-logo{filter:brightness(1.15) contrast(1.05)}
+.brand b{color:var(--primary);font-weight:700}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:.9rem;font-weight:700;color:var(--text2);position:relative;padding:4px 0;transition:color var(--t)}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a[aria-current="page"]{color:var(--primary)}
+.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
+[dir="rtl"] .nav-links a::after{transform-origin:right}
+.nav-actions{display:flex;align-items:center;gap:10px}
+@media(max-width:980px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(18px,4vw,40px) 16px;box-shadow:var(--shadow);display:none}
+  .nav-links.active{display:flex;animation:fade .22s ease}
+  .nav-links a{padding:13px 4px;border-bottom:1px dashed var(--border)}
+  .nav-links a::after{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:700px){
+  .nav-actions .portfolio-link .lbl{display:none}
+  .nav-actions .portfolio-link{padding:8px 12px}
+}
+@media(max-width:560px){
+  .brand{font-size:1rem}
+  .site-logo{height:46px}
+  .nav-actions{gap:7px}
+  .nav-actions .btn-sm{padding:8px 13px;font-size:.8rem}
+  .nav-actions .icon-btn{width:40px;height:40px;font-size:.98rem}
+}
+
+/* ── Dil menüsü ── */
+.lang-dropdown{position:relative}
+.lang-dropdown-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;min-width:170px;display:none;z-index:400}
+.lang-dropdown.active .lang-dropdown-menu{display:block;animation:fade .2s ease}
+.lang-dropdown-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:none;background:transparent;border-radius:9px;color:var(--text);font-family:var(--sans);font-size:.92rem;font-weight:600;cursor:pointer;text-align:start;transition:background var(--t)}
+.lang-dropdown-menu button:hover{background:var(--note);color:var(--primary)}
+.lang-dropdown-menu button.on{color:var(--primary);font-weight:700}
+.lang-dropdown-menu button.on::after{content:'\2713';margin-inline-start:auto;font-weight:700}
+
+/* ── Sayfa başlığı ── */
+.page-hero{padding:clamp(30px,5vw,56px) 0 clamp(18px,2.5vw,30px);background:
+  radial-gradient(60% 55% at 12% 8%,var(--bg2),transparent 70%),
+  radial-gradient(50% 50% at 95% 0%,var(--note),transparent 65%);
+  border-bottom:1px solid var(--border)}
+.breadcrumb{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--primary)}
+.breadcrumb a:hover{text-decoration:underline}
+.page-title{font-size:clamp(1.9rem,4.2vw,2.9rem);letter-spacing:-.01em}
+.page-subtitle{margin-top:14px;color:var(--text2);font-size:clamp(.95rem,1.4vw,1.02rem);max-width:64ch}
+
+/* ── Bölüm & sekmeler ── */
+.section{padding:clamp(28px,4.5vw,52px) 0 clamp(44px,7vw,80px)}
+.tab-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab-btn{padding:11px 24px;border-radius:30px;border:2px solid var(--border);background:transparent;color:var(--text2);font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--sans);transition:all var(--t);min-height:44px;display:inline-flex;align-items:center;gap:9px}
+.tab-btn:hover:not(.active){border-color:var(--primary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:var(--shadow)}
+
+/* ── Shop slider ── */
+.shop-group.hidden{display:none}
+.shop-slider{position:relative;padding-bottom:6px}
+.slider-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;scrollbar-width:none;-ms-overflow-style:none}
+.slider-track::-webkit-scrollbar{display:none}
+.shop-card{flex:0 0 clamp(215px,29vw,262px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:transform .3s cubic-bezier(.175,.885,.32,1.27),box-shadow .3s,border-color .3s}
+.shop-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary-light)}
+.shop-img{aspect-ratio:1/1;background:var(--card2);overflow:hidden}
+.shop-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.shop-card:hover .shop-img img{transform:scale(1.04)}
+.shop-content{padding:16px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;flex-grow:1;justify-content:center}
+.shop-title{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--primary);line-height:1.3}
+.shop-content .btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 22px;min-height:38px;border-radius:30px;border:2px solid var(--primary);color:var(--primary);font-weight:700;font-size:.84rem;transition:all var(--t);font-family:var(--sans)}
+.shop-content .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.repo-link{display:flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.repo-link i{color:var(--primary);font-size:.8rem}
+
+.slider-nav{position:absolute;top:50%;transform:translateY(-55%);width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:var(--shadow);transition:all var(--t);z-index:3}
+.slider-nav:hover:not(:disabled){border-color:var(--primary);color:var(--primary);transform:translateY(-55%) scale(1.06)}
+.slider-nav:disabled{opacity:.35;cursor:default}
+.slider-nav.prev{inset-inline-start:-8px}
+.slider-nav.next{inset-inline-end:-8px}
+[dir="rtl"] .slider-nav i{transform:scaleX(-1)}
+.slider-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.slider-dot{width:9px;height:9px;padding:0;border:none;border-radius:50%;background:var(--border);cursor:pointer;transition:all var(--t)}
+.slider-dot:hover{background:var(--primary-light)}
+.slider-dot.active{background:var(--primary);width:24px;border-radius:6px}
+@media(max-width:700px){
+  .slider-nav.prev{inset-inline-start:2px}
+  .slider-nav.next{inset-inline-end:2px}
+  .slider-nav{width:38px;height:38px;font-size:.78rem}
+  .shop-card{flex:0 0 min(72vw,255px)}
+}
+
+/* ── Bilgi kutusu ── */
+.shop-info-box{margin-bottom:20px;display:flex;gap:11px;align-items:flex-start;background:var(--note);border:1px dashed var(--primary);border-radius:var(--r);padding:14px 18px;font-size:.88rem;color:var(--text2)}
+.shop-info-box i{color:var(--primary);margin-top:4px}
+
+/* ── Sayfa sonu çağrı ── */
+.page-cta{margin-top:clamp(34px,5vw,58px);background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(26px,4vw,40px);text-align:center}
+.page-cta h3{font-size:clamp(1.25rem,2.6vw,1.65rem)}
+.page-cta p{color:var(--text2);font-size:.94rem;margin:12px auto 22px;max-width:56ch}
+.page-cta .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ── Footer ── */
+footer.site{background:var(--card);border-top:1px solid var(--border);padding:38px 0 26px}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start;padding-bottom:24px;border-bottom:1px dashed var(--border)}
+.foot-brand{display:flex;gap:12px;align-items:center}
+.foot-brand img{height:44px;width:auto}
+[data-theme="dark"] .foot-brand img{filter:brightness(1.15) contrast(1.05)}
+.foot-brand b{font-family:var(--serif);font-size:1.05rem;display:block;color:var(--primary)}
+.foot-brand span{font-size:.8rem;color:var(--muted)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{font-size:.86rem;font-weight:700;color:var(--text2);transition:color var(--t)}
+.foot-links a:hover{color:var(--primary)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:20px;font-size:.8rem;color:var(--muted)}
+.foot-quote{font-family:'Scheherazade New',var(--serif);color:var(--primary);font-size:1.05rem}
+
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ── Yukarı çık ── */
+.to-top{position:fixed;inset-inline-end:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:1rem;cursor:pointer;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease,visibility .3s ease,background .3s ease;z-index:250}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+@media(max-width:560px){.to-top{width:44px;height:44px;inset-inline-end:14px;bottom:14px;font-size:.92rem}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site" id="siteHeader">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="Ilm &amp; Code">
+      <img src="../png/logo/logo.png" alt="Ilm &amp; Code" class="site-logo">
+      <span>Ilm <b>&amp;</b> Code</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Menu">
+      <a href="../index.html#hakkinda" data-i18n="nav_home">Ana Sayfa</a>
+      <a href="../index.html#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
+      <a href="index.html" aria-current="page" data-i18n="nav_shop">Shop</a>
+      <a href="../index.html#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
+      <a href="../index.html#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="icon-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language">
+          <i class="fa-solid fa-globe"></i>
+        </button>
+        <div class="lang-dropdown-menu" id="langMenu">
+          <button data-lang="tr">Türkçe</button>
+          <button data-lang="en">English</button>
+          <button data-lang="de">Deutsch</button>
+          <button data-lang="fr">Français</button>
+          <button data-lang="ar">العربية</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema"><i class="fa-solid fa-moon"></i></button>
+      <a class="btn btn-sm portfolio-link" data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" aria-label="Portfolio">
+        <i class="fa-solid fa-briefcase"></i><span class="lbl" data-i18n="nav_portfolio">Portfolyo</span>
+      </a>
+      <a class="btn btn-solid btn-sm" href="../portal.html">
+        <i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span>
+      </a>
+      <button class="icon-btn hamburger" id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ SAYFA BAŞLIĞI ══════════ -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="../index.html" data-i18n="crumb_home">Ana Sayfa</a>
+      <span>/</span>
+      <span aria-current="page" data-i18n="nav_shop">Shop</span>
+    </nav>
+    <h1 class="page-title" data-i18n="page_title">Shop</h1>
+    <p class="page-subtitle" data-i18n="page_sub">Hazırladığım dijital ürünler ve el yapımı hat çalışmalarımı burada bulabilirsiniz. Her ürün, ilim yolculuğunuzu desteklemek için özenle hazırlandı.</p>
+  </div>
+</section>
+
+<!-- ══════════ SHOP ══════════ -->
+<section id="shop" class="section">
+  <div class="wrap">
+
+    <div class="tab-controls">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="switchShopTab('PDF')">
+        <i class="fa-solid fa-book"></i><span data-i18n="tab_pdf">Defterler &amp; PDF</span>
+      </button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchShopTab('Hat')">
+        <i class="fa-solid fa-brush"></i><span data-i18n="tab_hat">Çizimlerim / Hat</span>
+      </button>
+    </div>
+
+    <!-- GRUP 1: PDF -->
+    <div id="group-PDF" class="shop-group">
+      <div class="shop-slider">
+        <button class="slider-nav prev" type="button" data-prev aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="slider-track" data-track>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/d207de4f-3479-409c-8e0b-13b224120748_img_2426.png" alt="Muslimah Planlayıcı Rose" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p1">Muslimah Planlayıcı Rose</div>
+              <a href="https://ko-fi.com/s/143539c05b" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_link">PDF • Hiperlink</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/48b61953-194e-4f31-81d0-13357dae2359_darkminimalisttypographicmotivationalinstagrampost.png" alt="Öz-Bakım" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p2">Öz-Bakım</div>
+              <a href="https://ko-fi.com/s/862d297a53" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-regular fa-file-pdf"></i><span data-i18n="badge_pdf">PDF</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/b3283786-6602-4368-831c-7d32a79af04f_darkminimalisttypographicmotivationalinstagrampost-10.png" alt="Muslimah Planlayıcı Matcha" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p3">Muslimah Planlayıcı Matcha</div>
+              <a href="https://ko-fi.com/s/ffc1532cb4" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_link">PDF • Hiperlink</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/95f59b64-9b77-484f-ae3a-860854d91861_darkminimalisttypographicmotivationalinstagrampost.png" alt="Muslimah Planlayıcı Brownie" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p4">Muslimah Planlayıcı Brownie</div>
+              <a href="https://ko-fi.com/s/0d4bea531a" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_link">PDF • Hiperlink</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/239fea85-6f1d-4b97-89e3-1f8b9ea512ac_darkminimalisttypographicmotivationalinstagrampost.png" alt="Bütçe Planlayıcı" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p5">Bütçe Planlayıcı</div>
+              <a href="https://ko-fi.com/s/5ca03e7014" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_link">PDF • Hiperlink</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/6f14bfd3-a198-4587-965d-691ec0577d7e_darkminimalisttypographicmotivationalinstagrampost.png" alt="Arapça Öğrenme Planlayıcım" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p6">Arapça Öğrenme Planlayıcım</div>
+              <a href="https://ko-fi.com/s/0c2c7825b2" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_template">PDF • Şablon</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://i.pinimg.com/736x/90/a7/a1/90a7a1ed70e10606b9b14d48ef4f3399.jpg" alt="Esma-ul Husna" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p7">Esma-ul Husna</div>
+              <a href="https://ko-fi.com/s/596c3f86fe" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span>GoodNotes</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/0bcb6212-8d75-4404-86a4-4ffc66548559_darkminimalisttypographicmotivationalinstagrampost.png" alt="Tefsir Defteri" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p8">Tefsir Defteri</div>
+              <a href="https://ko-fi.com/s/6a7a642854" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-solid fa-book"></i><span data-i18n="badge_template">PDF • Şablon</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://i.pinimg.com/736x/ce/ca/5f/ceca5f5566741b9c03e4858887b3acf2.jpg" alt="Kur'an Günlüğüm" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p9">Kur'ân Günlüğüm</div>
+              <a href="https://ko-fi.com/s/08ce0ce0fd" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-regular fa-file-pdf"></i><span data-i18n="badge_journal">PDF • Günlük</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://i.pinimg.com/736x/41/ec/f5/41ecf506d1d094710db88d68de055f6f.jpg" alt="Ramazan Planlayıcı" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p10">Ramazan Planlayıcı</div>
+              <a href="https://ko-fi.com/s/6ae48ff989" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-regular fa-file-pdf"></i><span data-i18n="badge_ramadan">PDF • Ramazan</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/7a3b2514-1d71-4eb1-94f5-bab0da4c8ebc_darkminimalisttypographicmotivationalinstagrampost.jpeg" alt="Esma ül-Hüsna" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p11">Esma ül-Hüsna</div>
+              <a href="https://ko-fi.com/s/b96f120f68" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-regular fa-file-pdf"></i><span data-i18n="badge_template">PDF • Şablon</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://i.pinimg.com/736x/3d/68/ff/3d68ffa01e8780f319b264acad1523c6.jpg" alt="Noktalı Dijital Defterler" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="p12">Noktalı Dijital Defterler</div>
+              <a href="https://tr.ee/NdjjoZ" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="buy">Satın Al</a>
+              <div class="repo-link"><i class="fa-regular fa-file-pdf"></i><span data-i18n="badge_notebook">PDF • Defter</span></div>
+            </div>
+          </article>
+
+        </div>
+        <button class="slider-nav next" type="button" data-next aria-label="Sonraki"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="slider-dots" data-dots></div>
+      </div>
+    </div>
+
+    <!-- GRUP 2: HAT -->
+    <div id="group-Hat" class="shop-group hidden">
+      <div class="shop-info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <span data-i18n="hat_note">Sadece Almanya içinde siparişe açıktır.</span>
+      </div>
+      <div class="shop-slider">
+        <button class="slider-nav prev" type="button" data-prev aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="slider-track" data-track>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/4ddc13a5-e770-439b-8207-2ec3ab5f130e_minileinwand-1.jpeg" alt="Mini Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h1">Mini Tuval</div>
+              <a href="https://ko-fi.com/c/b6cfbca213" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/508f202a-8d12-4734-a1f0-1ac56bcf3ad6_img_0448.jpeg" alt="Elif-Vav Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h2">⌀ 25 cm Elif-Vav Tuval</div>
+              <a href="https://ko-fi.com/c/ad33ee2468" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/aeb6addc-9df2-4da4-9acf-88470f2fbe9d_img_0556.jpeg" alt="Sure/Ayet Yazılı Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h3">Sure/Ayet Yazılı Tuval</div>
+              <a href="https://ko-fi.com/c/433dac6c7c" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/bba4ed1f-311c-493e-a6e0-aae464d1a7c8_img_0536.jpeg" alt="İsimli Mini Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h4">İsimli Mini Tuval</div>
+              <a href="https://ko-fi.com/c/d85d77b072" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/200e2ff2-7544-4346-846d-468bc54bc02a_img_0551.jpeg" alt="حب Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h5">حب (Aşk) Tuval</div>
+              <a href="https://ko-fi.com/c/b381055290" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/5f6ba066-da60-49bc-82a0-82383ff758a6_img_0549.jpeg" alt="ilm Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h6">ilm Tuval</div>
+              <a href="https://ko-fi.com/c/313bc59ade" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/post/607d71f4-111e-4fa6-8827-58d9881c4f6f_img_0555.jpeg" alt="25 x 25 cm Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h7">25 cm x 25 cm Tuval</div>
+              <a href="https://ko-fi.com/c/1d28dce136" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/93e179a9-9e51-41c3-a322-7ecff0bfdf30_img_2728.jpeg" alt="Kabe 2 Parça" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h8">Kabe 2 Parça</div>
+              <a href="https://ko-fi.com/c/b3332aaef9" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <div class="shop-img"><img src="https://storage.ko-fi.com/cdn/useruploads/display/6baabd7d-e72e-4ba9-8c9e-47852f25cdbc_img_2730.jpeg" alt="İsimli Tuval" loading="lazy"></div>
+            <div class="shop-content">
+              <div class="shop-title" data-i18n="h9">İsimli Tuval</div>
+              <a href="https://ko-fi.com/c/baa45d77b9" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="order">Sipariş Ver</a>
+            </div>
+          </article>
+
+        </div>
+        <button class="slider-nav next" type="button" data-next aria-label="Sonraki"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="slider-dots" data-dots></div>
+      </div>
+    </div>
+
+    <!-- SAYFA SONU ÇAĞRI -->
+    <div class="page-cta">
+      <h3 data-i18n="cta_title">Bu ürünleri beğendiyseniz...</h3>
+      <p data-i18n="cta_text">Daha fazlası için Ko-fi sayfama göz atabilir veya görüş bildirebilirsiniz.</p>
+      <div class="hero-actions">
+        <a href="https://ko-fi.com/eslemnur_notes" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+          <i class="fa-solid fa-mug-hot"></i><span data-i18n="cta_kofi">Ko-fi Sayfam</span>
+        </a>
+        <a href="../index.html#gizlilik" class="btn">
+          <i class="fa-solid fa-envelope"></i><span data-i18n="cta_feedback">Geri Bildirim</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../png/logo/logo.png" alt="Ilm &amp; Code">
+        <div>
+          <b>Ilm &amp; Code</b>
+          <span data-i18n="foot_tagline">İlim ve kodun buluştuğu yer</span>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../index.html#hakkinda" data-i18n="nav_home">Ana Sayfa</a>
+        <a href="../index.html#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
+        <a href="index.html" data-i18n="nav_shop">Shop</a>
+        <a data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nav_portfolio">Portfolyo</a>
+        <a href="../portal.html" data-i18n="foot_portal">Panel</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Ilm &amp; Code | Eslem Nur Çetin</span>
+      <span class="foot-quote" data-i18n="foot_quote">رَبِّ زِدْنَا عِلْمًا</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Yukarı çık" title="Yukarı çık">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script>
+/* ═══════ Portfolyo (dile göre) ═══════ */
+var PORTFOLIO_BASE = 'https://eslem-nur.github.io/official/';
+var PORTFOLIO_FILES = { tr:'index.html', en:'en.html', de:'de.html', fr:'fr.html', ar:'ar.html' };
+
+/* ═══════ Dil ═══════ */
+var LANGS = ['tr','en','de','fr','ar'];
+var cur = 'tr';
+
+var I18N = {
+tr:{
+  docTitle:"Shop • Ilm & Code — İlim ve Kod Buluşuyor",
+  nav_home:"Ana Sayfa", nav_apps:"Uygulamalar", nav_shop:"Shop", nav_account:"Hesap & Veriler", nav_privacy:"Gizlilik",
+  nav_portal:"Panele Gir", nav_portfolio:"Portfolyo",
+  crumb_home:"Ana Sayfa", page_title:"Shop",
+  page_sub:"Hazırladığım dijital ürünler ve el yapımı hat çalışmalarımı burada bulabilirsiniz. Her ürün, ilim yolculuğunuzu desteklemek için özenle hazırlandı.",
+  tab_pdf:"Defterler & PDF", tab_hat:"Çizimlerim / Hat",
+  buy:"Satın Al", order:"Sipariş Ver",
+  badge_link:"PDF • Hiperlink", badge_pdf:"PDF", badge_template:"PDF • Şablon",
+  badge_journal:"PDF • Günlük", badge_ramadan:"PDF • Ramazan", badge_notebook:"PDF • Defter",
+  hat_note:"Sadece Almanya içinde siparişe açıktır.",
+  p1:"Muslimah Planlayıcı Rose", p2:"Öz-Bakım", p3:"Muslimah Planlayıcı Matcha", p4:"Muslimah Planlayıcı Brownie",
+  p5:"Bütçe Planlayıcı", p6:"Arapça Öğrenme Planlayıcım", p7:"Esma-ul Husna", p8:"Tefsir Defteri",
+  p9:"Kur'ân Günlüğüm", p10:"Ramazan Planlayıcı", p11:"Esma ül-Hüsna", p12:"Noktalı Dijital Defterler",
+  h1:"Mini Tuval", h2:"⌀ 25 cm Elif-Vav Tuval", h3:"Sure/Ayet Yazılı Tuval", h4:"İsimli Mini Tuval",
+  h5:"حب (Aşk) Tuval", h6:"ilm Tuval", h7:"25 cm x 25 cm Tuval", h8:"Kabe 2 Parça", h9:"İsimli Tuval",
+  cta_title:"Bu ürünleri beğendiyseniz...",
+  cta_text:"Daha fazlası için Ko-fi sayfama göz atabilir veya görüş bildirebilirsiniz.",
+  cta_kofi:"Ko-fi Sayfam", cta_feedback:"Geri Bildirim",
+  foot_tagline:"İlim ve kodun buluştuğu yer", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا",
+  to_top:"Yukarı çık", prev:"Önceki ürünler", next:"Sonraki ürünler", dot:"{n}. ürüne git"
+},
+en:{
+  docTitle:"Shop • Ilm & Code — Where Ilm and Code Meet",
+  nav_home:"Home", nav_apps:"Apps", nav_shop:"Shop", nav_account:"Account & Data", nav_privacy:"Privacy",
+  nav_portal:"Go to Panel", nav_portfolio:"Portfolio",
+  crumb_home:"Home", page_title:"Shop",
+  page_sub:"Here you will find the digital products I have prepared and my handmade calligraphy works. Every item is crafted to support your journey of knowledge.",
+  tab_pdf:"Notebooks & PDF", tab_hat:"My Drawings / Calligraphy",
+  buy:"Buy Now", order:"Order",
+  badge_link:"PDF • Hyperlinked", badge_pdf:"PDF", badge_template:"PDF • Template",
+  badge_journal:"PDF • Journal", badge_ramadan:"PDF • Ramadan", badge_notebook:"PDF • Notebook",
+  hat_note:"Orders are accepted only within Germany.",
+  p1:"Muslimah Planner Rose", p2:"Self-Care", p3:"Muslimah Planner Matcha", p4:"Muslimah Planner Brownie",
+  p5:"Budget Planner", p6:"My Arabic Learning Planner", p7:"Esma-ul Husna", p8:"Tafsir Journal",
+  p9:"My Qur'an Journal", p10:"Ramadan Planner", p11:"Esma ul-Husna", p12:"Dotted Digital Notebooks",
+  h1:"Mini Canvas", h2:"⌀ 25 cm Elif-Vav Canvas", h3:"Canvas with Surah/Verse", h4:"Mini Canvas with Name",
+  h5:"حب (Love) Canvas", h6:"ilm Canvas", h7:"25 cm x 25 cm Canvas", h8:"Kaaba Diptych (2 pcs)", h9:"Canvas with Name",
+  cta_title:"If you liked these products...",
+  cta_text:"Visit my Ko-fi page for more, or send me your feedback.",
+  cta_kofi:"My Ko-fi Page", cta_feedback:"Feedback",
+  foot_tagline:"Where ilm and code meet", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا",
+  to_top:"Back to top", prev:"Previous products", next:"Next products", dot:"Go to product {n}"
+},
+de:{
+  docTitle:"Shop • Ilm & Code — Wo Ilm und Code sich treffen",
+  nav_home:"Startseite", nav_apps:"Apps", nav_shop:"Shop", nav_account:"Konto & Daten", nav_privacy:"Datenschutz",
+  nav_portal:"Zum Panel", nav_portfolio:"Portfolio",
+  crumb_home:"Startseite", page_title:"Shop",
+  page_sub:"Hier findest du meine digitalen Produkte und handgemachten Kalligrafie-Arbeiten. Jedes Produkt ist sorgfältig gestaltet, um deinen Weg des Wissens zu begleiten.",
+  tab_pdf:"Notizbücher & PDF", tab_hat:"Zeichnungen / Kalligrafie",
+  buy:"Jetzt kaufen", order:"Bestellen",
+  badge_link:"PDF • Verlinkt", badge_pdf:"PDF", badge_template:"PDF • Vorlage",
+  badge_journal:"PDF • Tagebuch", badge_ramadan:"PDF • Ramadan", badge_notebook:"PDF • Notizbuch",
+  hat_note:"Bestellungen sind nur innerhalb Deutschlands möglich.",
+  p1:"Muslimah-Planer Rose", p2:"Selbstfürsorge", p3:"Muslimah-Planer Matcha", p4:"Muslimah-Planer Brownie",
+  p5:"Budget-Planer", p6:"Mein Arabisch-Lernplaner", p7:"Esma-ul Husna", p8:"Tafsir-Heft",
+  p9:"Mein Koran-Tagebuch", p10:"Ramadan-Planer", p11:"Esma ul-Husna", p12:"Gepunktete digitale Notizbücher",
+  h1:"Mini-Leinwand", h2:"⌀ 25 cm Elif-Vav-Leinwand", h3:"Leinwand mit Sure/Vers", h4:"Mini-Leinwand mit Namen",
+  h5:"حب (Liebe) Leinwand", h6:"ilm-Leinwand", h7:"25 cm x 25 cm Leinwand", h8:"Kaaba Diptychon (2 Teile)", h9:"Leinwand mit Namen",
+  cta_title:"Wenn dir diese Produkte gefallen...",
+  cta_text:"Besuche meine Ko-fi-Seite für mehr oder sende mir dein Feedback.",
+  cta_kofi:"Meine Ko-fi-Seite", cta_feedback:"Feedback",
+  foot_tagline:"Wo Ilm und Code sich treffen", foot_portal:"Panel", foot_quote:"رَبِّ زِدْنَا عِلْمًا",
+  to_top:"Nach oben", prev:"Vorherige Produkte", next:"Nächste Produkte", dot:"Zu Produkt {n} gehen"
+},
+fr:{
+  docTitle:"Shop • Ilm & Code — Là où l'ilm et le code se rencontrent",
+  nav_home:"Accueil", nav_apps:"Applications", nav_shop:"Shop", nav_account:"Compte & données", nav_privacy:"Confidentialité",
+  nav_portal:"Ouvrir le panneau", nav_portfolio:"Portfolio",
+  crumb_home:"Accueil", page_title:"Shop",
+  page_sub:"Vous trouverez ici mes produits numériques et mes calligraphies faites main. Chaque création est conçue avec soin pour accompagner votre chemin du savoir.",
+  tab_pdf:"Carnets & PDF", tab_hat:"Mes dessins / Calligraphie",
+  buy:"Acheter", order:"Commander",
+  badge_link:"PDF • Liens internes", badge_pdf:"PDF", badge_template:"PDF • Modèle",
+  badge_journal:"PDF • Journal", badge_ramadan:"PDF • Ramadan", badge_notebook:"PDF • Carnet",
+  hat_note:"Les commandes ne sont ouvertes qu'en Allemagne.",
+  p1:"Planificateur Muslimah Rose", p2:"Prendre soin de soi", p3:"Planificateur Muslimah Matcha", p4:"Planificateur Muslimah Brownie",
+  p5:"Planificateur de budget", p6:"Mon planificateur d'apprentissage de l'arabe", p7:"Esma-ul Husna", p8:"Carnet de tafsir",
+  p9:"Mon journal du Coran", p10:"Planificateur de Ramadan", p11:"Esma ul-Husna", p12:"Carnets numériques pointillés",
+  h1:"Mini-toile", h2:"Toile Elif-Vav ⌀ 25 cm", h3:"Toile avec sourate/verset", h4:"Mini-toile avec prénom",
+  h5:"Toile حب (Amour)", h6:"Toile ilm", h7:"Toile 25 cm x 25 cm", h8:"Kaaba diptyque (2 pièces)", h9:"Toile avec prénom",
+  cta_title:"Si ces produits vous ont plu...",
+  cta_text:"Visitez ma page Ko-fi pour en voir plus, ou envoyez-moi votre avis.",
+  cta_kofi:"Ma page Ko-fi", cta_feedback:"Donner un avis",
+  foot_tagline:"Là où l'ilm et le code se rencontrent", foot_portal:"Panneau", foot_quote:"رَبِّ زِدْنَا عِلْمًا",
+  to_top:"Haut de page", prev:"Produits précédents", next:"Produits suivants", dot:"Aller au produit {n}"
+},
+ar:{
+  docTitle:"المتجر • Ilm & Code — حيث يلتقي العلم بالكود",
+  nav_home:"الرئيسية", nav_apps:"التطبيقات", nav_shop:"المتجر", nav_account:"الحساب والبيانات", nav_privacy:"الخصوصية",
+  nav_portal:"افتح اللوحة", nav_portfolio:"أعمالي",
+  crumb_home:"الرئيسية", page_title:"المتجر",
+  page_sub:"ستجد هنا منتجاتي الرقمية وأعمال الخط اليدوية. كل منتج مُعدّ بعناية لدعم رحلتك في طلب العلم.",
+  tab_pdf:"دفاتر وملفات PDF", tab_hat:"رسوماتي / الخط العربي",
+  buy:"اشترِ الآن", order:"اطلب",
+  badge_link:"PDF • بروابط داخلية", badge_pdf:"PDF", badge_template:"PDF • قالب",
+  badge_journal:"PDF • يوميات", badge_ramadan:"PDF • رمضان", badge_notebook:"PDF • دفتر",
+  hat_note:"الطلبات متاحة داخل ألمانيا فقط.",
+  p1:"مخطّط المسلمة — وردي", p2:"العناية بالذات", p3:"مخطّط المسلمة — ماتشا", p4:"مخطّط المسلمة — براوني",
+  p5:"مخطّط الميزانية", p6:"مخطّط تعلّم العربية", p7:"أسماء الله الحسنى", p8:"دفتر التفسير",
+  p9:"يومياتي مع القرآن", p10:"مخطّط رمضان", p11:"أسماء الله الحسنى", p12:"دفاتر رقمية منقّطة",
+  h1:"لوحة صغيرة", h2:"لوحة ألف-واو ⌀ 25 سم", h3:"لوحة بسورة أو آية", h4:"لوحة صغيرة باسمك",
+  h5:"لوحة حب", h6:"لوحة عِلم", h7:"لوحة 25 × 25 سم", h8:"لوحة الكعبة (قطعتان)", h9:"لوحة باسمك",
+  cta_title:"إذا أعجبتك هذه المنتجات...",
+  cta_text:"زُر صفحتي على Ko-fi للمزيد، أو أرسل لي رأيك.",
+  cta_kofi:"صفحتي على Ko-fi", cta_feedback:"رأيك",
+  foot_tagline:"حيث يلتقي العلم بالكود", foot_portal:"اللوحة", foot_quote:"رَبِّ زِدْنَا عِلْمًا",
+  to_top:"إلى الأعلى", prev:"المنتجات السابقة", next:"المنتجات التالية", dot:"الانتقال إلى المنتج {n}"
+}
+};
+
+function t(k){ return (I18N[cur] && I18N[cur][k]) || I18N.tr[k] || k; }
+function $(id){ return document.getElementById(id); }
+
+/* ═══════ Bağlantılar ═══════ */
+function linkPortfolio(){
+  var f = PORTFOLIO_FILES[cur] || 'index.html';
+  document.querySelectorAll('[data-portfolio]').forEach(function(a){
+    a.href = PORTFOLIO_BASE + f;
+  });
+}
+
+/* ═══════ Dil uygulama ═══════ */
+function applyLang(l){
+  if(LANGS.indexOf(l) < 0) l = 'tr';
+  cur = l;
+  try{ localStorage.setItem('portalLang', l); }catch(e){}
+
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.title = t('docTitle');
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('#langMenu button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-lang') === l);
+  });
+
+  /* slider aria etiketleri */
+  document.querySelectorAll('.shop-slider').forEach(function(s){
+    var p = s.querySelector('[data-prev]'), n = s.querySelector('[data-next]');
+    if(p) p.setAttribute('aria-label', t('prev'));
+    if(n) n.setAttribute('aria-label', t('next'));
+  });
+
+  $('toTop').title = t('to_top');
+  $('toTop').setAttribute('aria-label', t('to_top'));
+
+  linkPortfolio();
+  rebuildDots();
+  refreshSliders();
+}
+function setLang(l){ applyLang(l); closeLangMenu(); }
+
+/* ═══════ Dil menüsü ═══════ */
+var langDropdown = $('langDropdown'), langBtn = $('langBtn');
+function closeLangMenu(){
+  langDropdown.classList.remove('active');
+  langBtn.setAttribute('aria-expanded', 'false');
+}
+langBtn.addEventListener('click', function(e){
+  e.stopPropagation();
+  var open = langDropdown.classList.toggle('active');
+  langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.addEventListener('click', function(e){
+  if(!langDropdown.contains(e.target)) closeLangMenu();
+});
+document.querySelectorAll('#langMenu button').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+});
+
+/* ═══════ Tema ═══════ */
+function setThemeIcon(th){
+  $('themeBtn').innerHTML = th === 'light'
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+}
+(function(){
+  var th = 'light';
+  try{ th = localStorage.getItem('theme') || 'light'; }catch(e){}
+  document.documentElement.setAttribute('data-theme', th);
+  setThemeIcon(th);
+})();
+$('themeBtn').addEventListener('click', function(){
+  var th = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  try{ localStorage.setItem('theme', th); }catch(e){}
+  document.documentElement.setAttribute('data-theme', th);
+  setThemeIcon(th);
+});
+
+/* ═══════ Mobil menü ═══════ */
+var navLinks = $('navLinks'), menuBtn = $('menuBtn');
+menuBtn.addEventListener('click', function(){
+  var open = navLinks.classList.toggle('active');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+});
+navLinks.addEventListener('click', function(e){
+  if(e.target.tagName === 'A'){
+    navLinks.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }
+});
+
+/* ═══════ Header gölgesi + yukarı çık ═══════ */
+var header = $('siteHeader'), toTop = $('toTop');
+function onScroll(){
+  header.classList.toggle('scrolled', window.scrollY > 8);
+  toTop.classList.toggle('show', window.scrollY > 420);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+/* ═══════ Sekmeler ═══════ */
+function switchShopTab(name){
+  document.querySelectorAll('#shop .tab-btn').forEach(function(b){
+    var on = (b.getAttribute('onclick') || '').indexOf("'" + name + "'") > -1;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#shop .shop-group').forEach(function(g){
+    g.classList.add('hidden');
+  });
+  var grp = $('group-' + name);
+  if(grp) grp.classList.remove('hidden');
+  try{ localStorage.setItem('shopTab', name); }catch(e){}
+  refreshSliders();
+}
+
+/* ═══════ Slider ═══════ */
+var sliders = [];
+
+function initShopSliders(){
+  document.querySelectorAll('.shop-slider').forEach(function(slider){
+    var track = slider.querySelector('[data-track]');
+    var prev  = slider.querySelector('[data-prev]');
+    var next  = slider.querySelector('[data-next]');
+    var dots  = slider.querySelector('[data-dots]');
+    if(!track) return;
+
+    function cards(){ return track.querySelectorAll('.shop-card'); }
+    function step(){
+      var c = track.querySelector('.shop-card');
+      if(!c) return track.clientWidth || 1;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return c.offsetWidth + gap;
+    }
+    function maxScroll(){ return track.scrollWidth - track.clientWidth; }
+    function index(){
+      var s = step();
+      return s ? Math.round(Math.abs(track.scrollLeft) / s) : 0;
+    }
+    function goTo(i){
+      var total = cards().length;
+      i = Math.max(0, Math.min(i, total - 1));
+      var left = i * step();
+      if(document.documentElement.dir === 'rtl' || track.scrollLeft < 0) left = -left;
+      track.scrollTo({ left: left, behavior: 'smooth' });
+    }
+    function update(){
+      var i = index();
+      if(prev) prev.disabled = Math.abs(track.scrollLeft) <= 2;
+      if(next) next.disabled = Math.abs(track.scrollLeft) >= maxScroll() - 2;
+      if(dots){
+        dots.querySelectorAll('.slider-dot').forEach(function(d, k){
+          d.classList.toggle('active', k === i);
+        });
+      }
+    }
+    function buildDots(){
+      if(!dots) return;
+      dots.innerHTML = '';
+      cards().forEach(function(_, i){
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'slider-dot';
+        d.setAttribute('aria-label', t('dot').replace('{n}', i + 1));
+        d.addEventListener('click', function(){ goTo(i); });
+        dots.appendChild(d);
+      });
+      update();
+    }
+
+    if(prev) prev.addEventListener('click', function(){ goTo(index() - 1); });
+    if(next) next.addEventListener('click', function(){ goTo(index() + 1); });
+    track.addEventListener('scroll', function(){ requestAnimationFrame(update); }, {passive:true});
+
+    track.setAttribute('tabindex', '0');
+    track.setAttribute('role', 'region');
+    track.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(index() - 1); }
+      if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(index() + 1); }
+    });
+
+    slider.__goTo = goTo;
+    slider.__buildDots = buildDots;
+    slider.__update = update;
+    sliders.push(slider);
+
+    buildDots();
+  });
+
+  window.addEventListener('resize', refreshSliders);
+}
+
+function refreshSliders(){
+  requestAnimationFrame(function(){
+    sliders.forEach(function(s){ if(s.__update) s.__update(); });
+  });
+}
+function rebuildDots(){
+  sliders.forEach(function(s){ if(s.__buildDots) s.__buildDots(); });
+}
+
+/* ═══════ Başlat ═══════ */
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('portalLang'); }catch(e){}
+  if(saved && LANGS.indexOf(saved) > -1){
+    cur = saved;
+  } else {
+    var nav = (navigator.language || 'tr').toLowerCase();
+    var pref = LANGS.filter(function(x){ return nav.indexOf(x) === 0; })[0];
+    cur = pref || 'tr';
+  }
+
+  /* kayıtlı sekme */
+  var savedTab = null;
+  try{ savedTab = localStorage.getItem('shopTab'); }catch(e){}
+  switchShopTab(savedTab === 'Hat' ? 'Hat' : 'PDF');
+
+  initShopSliders();
+  applyLang(cur);
+
+  $('year').textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
