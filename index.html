@@ -250,6 +250,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
     <nav class="nav-links" id="navLinks" aria-label="Menu">
       <a href="#hakkinda" data-i18n="nav_about">Hakkında</a>
       <a href="#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
+      <a href="shop/index.html" data-i18n="nav_shop">Shop</a>
       <a href="#nasil" data-i18n="nav_how">Nasıl Çalışır?</a>
       <a href="#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
       <a href="#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
@@ -286,6 +287,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
       <div class="hero-cta">
         <a class="btn btn-solid" data-portal href="portal.html"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="cta1">Panele Gir</span></a>
         <a class="btn" href="#uygulamalar"><i class="fa-solid fa-layer-group"></i><span data-i18n="cta2">Uygulamaları Gör</span></a>
+        <a class="btn" href="shop/index.html"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="cta_shop">Shop</span></a>
       </div>
       <ul class="hero-facts">
         <li><b id="statApps">16</b><span data-i18n="fact_apps">uygulama</span></li>
@@ -459,6 +461,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
       <nav class="foot-links" aria-label="Footer">
         <a href="#hakkinda" data-i18n="nav_about">Hakkında</a>
         <a href="#uygulamalar" data-i18n="nav_apps">Uygulamalar</a>
+        <a href="shop/index.html" data-i18n="nav_shop">Shop</a>
         <a href="#hesap" data-i18n="nav_account">Hesap &amp; Veriler</a>
         <a href="#gizlilik" data-i18n="nav_privacy">Gizlilik</a>
         <a data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nav_portfolio">Portfolyo</a>
@@ -507,7 +510,7 @@ var cur = 'tr';
 var I18N = {
 tr:{
   pageTitle:"Ilm & Code — İlim ve Kod Buluşuyor",
-  nav_about:"Hakkında", nav_apps:"Uygulamalar", nav_how:"Nasıl Çalışır?", nav_privacy:"Gizlilik", nav_account:"Hesap & Veriler", nav_portal:"Panele Gir",
+  nav_about:"Hakkında", nav_apps:"Uygulamalar", nav_how:"Nasıl Çalışır?", nav_privacy:"Gizlilik", nav_account:"Hesap & Veriler", nav_portal:"Panele Gir", nav_shop:"Shop", cta_shop:"Shop",
   hero_badge:"İlim & Kod",
   hero_title:"İlmi <em>kodla</em>,<br>kodu <em>ilimle</em> öğren.",
   hero_lead:"Kur'an, hadis, fıkıh, Arapça ve günlük ibadet takibi için geliştirdiğim sade dijital araçlar. Hepsi tek bir panelde birleşir; ilerlemeniz yalnızca sizin cihazınızda saklanır.",
@@ -546,7 +549,7 @@ tr:{
 },
 en:{
   pageTitle:"Ilm & Code — Where Ilm and Code Meet",
-  nav_about:"About", nav_apps:"Apps", nav_how:"How It Works", nav_privacy:"Privacy", nav_account:"Account & Data", nav_portal:"Go to Panel",
+  nav_about:"About", nav_apps:"Apps", nav_how:"How It Works", nav_privacy:"Privacy", nav_account:"Account & Data", nav_portal:"Go to Panel", nav_shop:"Shop", cta_shop:"Shop",
   hero_badge:"Ilm & Code",
   hero_title:"Learn <em>ilm</em> with code,<br>learn code with <em>ilm</em>.",
   hero_lead:"Simple digital tools for Qur'an, hadith, fiqh, Arabic and daily worship tracking. They all come together in one panel; your progress stays only on your device.",
@@ -585,7 +588,7 @@ en:{
 },
 de:{
   pageTitle:"Ilm & Code — Wo Ilm und Code sich treffen",
-  nav_about:"Über", nav_apps:"Apps", nav_how:"So funktioniert's", nav_privacy:"Datenschutz", nav_account:"Konto & Daten", nav_portal:"Zum Panel",
+  nav_about:"Über", nav_apps:"Apps", nav_how:"So funktioniert's", nav_privacy:"Datenschutz", nav_account:"Konto & Daten", nav_portal:"Zum Panel", nav_shop:"Shop", cta_shop:"Zum Shop",
   hero_badge:"Ilm & Code",
   hero_title:"Lerne <em>Ilm</em> mit Code,<br>lerne Code mit <em>Ilm</em>.",
   hero_lead:"Einfache digitale Werkzeuge für Koran, Hadith, Fiqh, Arabisch und tägliche Anbetung. Alle vereinen sich in einem Panel; dein Fortschritt bleibt nur auf deinem Gerät.",
@@ -624,7 +627,7 @@ de:{
 },
 fr:{
   pageTitle:"Ilm & Code — Là où l'ilm et le code se rencontrent",
-  nav_about:"À propos", nav_apps:"Applications", nav_how:"Comment ça marche", nav_privacy:"Confidentialité", nav_account:"Compte & données", nav_portal:"Ouvrir le panneau",
+  nav_about:"À propos", nav_apps:"Applications", nav_how:"Comment ça marche", nav_privacy:"Confidentialité", nav_account:"Compte & données", nav_portal:"Ouvrir le panneau", nav_shop:"Boutique", cta_shop:"Boutique",
   hero_badge:"Ilm & Code",
   hero_title:"Apprends <em>l'ilm</em> par le code,<br>le code par <em>l'ilm</em>.",
   hero_lead:"Des outils numériques simples pour le Coran, le hadith, le fiqh, l'arabe et le suivi quotidien de l'adoration. Tous réunis dans un seul panneau ; votre progression reste sur votre appareil.",
@@ -663,7 +666,7 @@ fr:{
 },
 ar:{
   pageTitle:"Ilm & Code — حيث يلتقي العلم بالكود",
-  nav_about:"عن", nav_apps:"التطبيقات", nav_how:"كيف يعمل", nav_privacy:"الخصوصية", nav_account:"الحساب والبيانات", nav_portal:"افتح اللوحة",
+  nav_about:"عن", nav_apps:"التطبيقات", nav_how:"كيف يعمل", nav_privacy:"الخصوصية", nav_account:"الحساب والبيانات", nav_portal:"افتح اللوحة", nav_shop:"المتجر", cta_shop:"المتجر",
   hero_badge:"علم & كود",
   hero_title:"تعلَّم <em>العلم</em> بالكود،<br>وتعلَّم الكود <em>بالعلم</em>.",
   hero_lead:"أدوات رقمية بسيطة للقرآن والحديث والفقه والعربية ومتابعة العبادة اليومية. تجتمع كلها في لوحة واحدة، ويبقى تقدّمك على جهازك فقط.",
