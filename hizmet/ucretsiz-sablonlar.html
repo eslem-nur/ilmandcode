@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="canonical" href="https://eslem-nur.github.io/ilmandcode/hizmet/ucretsiz-sablonlar.html">
+<title>Ücretsiz Şablonlar • Ilm &amp; Code</title>
+<meta name="description" content="Ücretsiz dijital şablonlar: 3 Aylar çizelgeleri, Gölgeli Kuran, Günlük Dualar ve Notlar Şablonu — indir, kullan, çoğalt.">
+<meta name="author" content="Eslem Nur Çetin">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Ücretsiz Şablonlar • Ilm &amp; Code">
+<meta property="og:description" content="3 Aylar çizelgeleri, Gölgeli Kuran, Günlük Dualar ve Notlar Şablonu — ücretsiz indirilebilir dijital şablonlar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eslem-nur.github.io/ilmandcode/hizmet/ucretsiz-sablonlar.html">
+
+<meta name="theme-color" content="#A06872">
+<link rel="apple-touch-icon" sizes="180x180" href="/ilmandcode/PWA/png/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/ilmandcode/PWA/png/favicon-96x96.png">
+<link rel="icon" type="image/svg+xml" href="/ilmandcode/PWA/svg/favicon.svg">
+<link rel="shortcut icon" href="/ilmandcode/PWA/icon/favicon.ico">
+<link rel="manifest" href="/ilmandcode/PWA/manifest/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script>
+  /* Tema + dil ön okuma */
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      var l = localStorage.getItem('portalLang');
+      if (l) {
+        document.documentElement.setAttribute('lang', l);
+        document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+/* ── Renk paleti: ana site ile birebir ── */
+:root{
+  --primary:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;
+  --bg:#FFF9F9;--bg2:#FFF0F5;--card:#FFFFFF;--card2:#FDF5F5;
+  --text:#4E342E;--text2:#8D6E63;--muted:#A89080;
+  --border:#F0E6E6;--note:#FFF0F5;
+  --shadow:0 4px 15px rgba(183,110,121,.15);
+  --shadow-lg:0 12px 38px rgba(183,110,121,.22);
+  --r:18px;--radius:18px;--t:.3s ease;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Lato','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --primary:#CC8E98;--primary-dark:#A06872;--primary-light:#E0A4AC;
+  --bg:#0D0D0D;--bg2:#141414;--card:#1A1A1A;--card2:#222222;
+  --text:#F5F5F0;--text2:#B0B0B0;--muted:#808080;
+  --border:#2A2A2A;--note:#252525;
+  --shadow:0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 42px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--sans); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  transition:background var(--t), color var(--t);
+  overflow-x:hidden;
+}
+a{color:inherit}
+img{max-width:100%}
+.container{width:min(1140px,92vw); margin-inline:auto; padding:0 clamp(18px,4vw,40px)}
+@media(min-width:1200px){.container{padding:0}}
+
+/* ───────── HEADER ───────── */
+header.site{
+  position:sticky; top:0; z-index:300; background:var(--card);
+  border-bottom:1px solid var(--border); transition:box-shadow var(--t);
+}
+header.site.scrolled{box-shadow:var(--shadow)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 0; position:relative}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; font-family:var(--serif); font-size:1.18rem; font-weight:700; color:var(--text); white-space:nowrap; flex-shrink:0}
+.site-logo{height:clamp(52px,5.5vw,68px); width:auto; flex-shrink:0; display:block; object-fit:contain; transition:transform var(--t)}
+.brand:hover .site-logo{transform:scale(1.06)}
+[data-theme="dark"] .site-logo{filter:brightness(1.15) contrast(1.05)}
+.brand b{color:var(--primary); font-weight:700}
+[dir="rtl"] .brand{font-family:'Scheherazade New',var(--serif); font-size:1.5rem}
+
+.nav-links{display:flex; align-items:center; gap:24px}
+.nav-links a{position:relative; text-decoration:none; font-size:.9rem; font-weight:700; color:var(--text2); padding:4px 0; transition:color var(--t)}
+.nav-links a::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--primary); border-radius:2px; transform:scaleX(0); transform-origin:center; transition:transform var(--t)}
+.nav-links a:hover, .nav-links a.current{color:var(--primary)}
+.nav-links a:hover::after, .nav-links a.current::after{transform:scaleX(1)}
+
+.nav-actions{display:flex; align-items:center; gap:10px}
+.icon-btn{
+  width:44px; height:44px; border-radius:50%; border:2px solid var(--border); background:transparent;
+  color:var(--text); display:grid; place-items:center; cursor:pointer; font-size:1.05rem;
+  transition:all var(--t); text-decoration:none; flex-shrink:0;
+}
+.icon-btn:hover{border-color:var(--primary); color:var(--primary); transform:translateY(-2px)}
+.menu-btn{display:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:1.05rem; align-items:center; justify-content:center; flex-shrink:0}
+
+.lang-wrap{position:relative}
+.lang-menu{
+  position:absolute; top:calc(100% + 8px); inset-inline-end:0; background:var(--card);
+  border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-lg);
+  padding:6px; min-width:170px; display:none; z-index:400;
+}
+.lang-menu.open{display:block; animation:fade .2s ease}
+.lang-menu button{
+  width:100%; text-align:start; background:none; border:0; cursor:pointer; color:var(--text);
+  font-family:var(--sans); font-size:.92rem; font-weight:600; padding:9px 12px; border-radius:9px;
+  display:flex; align-items:center; gap:10px; transition:background var(--t);
+}
+.lang-menu button:hover{background:var(--note); color:var(--primary)}
+.lang-menu button.on{color:var(--primary); font-weight:700}
+.lang-menu button.on::after{content:'\2713'; margin-inline-start:auto; font-weight:700}
+
+/* ───────── BUTONLAR ───────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:12px 26px; min-height:46px; border-radius:30px; font-size:.92rem; font-weight:700;
+  text-decoration:none; cursor:pointer; border:2px solid var(--primary);
+  background:transparent; color:var(--primary); transition:all var(--t); white-space:nowrap; font-family:var(--sans);
+}
+.btn i{font-size:.95em}
+.btn:hover{background:var(--primary); color:#fff; transform:translateY(-2px); box-shadow:var(--shadow)}
+.btn-solid{background:var(--primary); color:#fff; box-shadow:var(--shadow)}
+.btn-solid:hover{filter:brightness(.93); color:#fff}
+.btn-sm{padding:8px 18px; min-height:40px; font-size:.85rem}
+
+/* ───────── SAYFA BAŞLIĞI ───────── */
+.page-hero{padding:clamp(38px,6vw,66px) 0 10px; background:
+  radial-gradient(60% 55% at 12% 8%,var(--bg2),transparent 70%),
+  radial-gradient(50% 50% at 95% 0%,var(--note),transparent 65%)}
+.breadcrumb{display:flex; align-items:center; gap:9px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); margin-bottom:16px}
+.breadcrumb a{text-decoration:none; color:var(--primary); font-weight:700}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--primary-light)}
+.page-title{font-family:var(--serif); font-size:clamp(1.95rem,4.5vw,3rem); font-weight:700; margin:0 0 12px; letter-spacing:-.01em; line-height:1.2}
+[dir="rtl"] .page-title{font-family:'Scheherazade New',var(--serif); font-size:clamp(2.3rem,5vw,3.4rem)}
+.page-subtitle{max-width:640px; margin:0; color:var(--text2); font-size:clamp(.95rem,1.4vw,1.05rem); line-height:1.75}
+
+/* ───────── BÖLÜMLER ───────── */
+.section{padding:clamp(44px,6vw,72px) 0 clamp(52px,7vw,84px)}
+.tag{font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--primary); display:block; margin-bottom:10px}
+.section-title{font-family:var(--serif); font-size:clamp(1.5rem,3.2vw,2.2rem); font-weight:700; margin:0 0 10px; line-height:1.2}
+[dir="rtl"] .section-title{font-family:'Scheherazade New',var(--serif); font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.section-description{color:var(--text2); max-width:660px; margin:0 0 28px; line-height:1.75}
+
+/* ───────── KARTLAR ───────── */
+.grid{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{
+  position:relative; background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  padding:26px 24px; box-shadow:var(--shadow); transition:transform .3s cubic-bezier(.175,.885,.32,1.27), box-shadow .3s, border-color .3s;
+  display:flex; flex-direction:column;
+}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--primary-light)}
+.card-title{font-family:var(--serif); font-size:1.15rem; font-weight:700; color:var(--primary); margin:0 0 8px; line-height:1.3}
+[dir="rtl"] .card-title{font-family:'Scheherazade New',var(--serif); font-size:1.5rem}
+.card-desc{color:var(--text2); font-size:.9rem; line-height:1.75; margin:0; flex-grow:1}
+
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px}
+.badge{
+  font-size:.7rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--primary); background:var(--note); border:1px solid var(--border);
+  border-radius:20px; padding:4px 11px; line-height:1.6;
+}
+.card-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; border-top:1px dashed var(--border); padding-top:16px}
+.card-actions .btn{padding:8px 18px; min-height:40px; font-size:.85rem}
+
+/* Şablon kartları (görselli) */
+.tpl-card{overflow:hidden; padding:0}
+.tpl-img{aspect-ratio:16/10; overflow:hidden; background:var(--bg2)}
+.tpl-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease}
+.tpl-card:hover .tpl-img img{transform:scale(1.05)}
+.tpl-body{padding:20px 20px 22px; display:flex; flex-direction:column; flex-grow:1}
+.repo-link{display:inline-flex; align-items:center; gap:8px; margin-top:14px; color:var(--text2); font-size:.84rem; font-weight:600}
+.repo-link i{color:var(--primary)}
+
+/* Bilgi kutusu */
+.info-box{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:clamp(24px,4vw,34px); margin-top:clamp(40px,6vw,64px);
+}
+.info-box h3{font-family:var(--serif); font-size:clamp(1.15rem,2.4vw,1.4rem); margin:0 0 12px; color:var(--primary); display:flex; align-items:center; gap:12px}
+[dir="rtl"] .info-box h3{font-family:'Scheherazade New',var(--serif)}
+.info-box h3 i{font-size:1rem}
+.info-box p{color:var(--text2); font-size:.95rem; line-height:1.8; margin:0 0 12px}
+.info-box p:last-child{margin-bottom:0}
+
+/* ───────── SAYFA SONU ÇAĞRI ───────── */
+.page-cta{
+  text-align:center; margin-top:clamp(44px,6vw,72px); padding:clamp(28px,4vw,42px) 26px;
+  background:var(--card); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow-lg);
+}
+.page-cta h3{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.6rem); margin:0 0 10px}
+[dir="rtl"] .page-cta h3{font-family:'Scheherazade New',var(--serif); font-size:1.8rem}
+.page-cta p{color:var(--text2); max-width:520px; margin:0 auto 24px; line-height:1.75}
+.cta-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+
+/* ───────── FOOTER ───────── */
+footer.site{background:var(--card);border-top:1px solid var(--border);padding:38px 0 26px}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start;padding-bottom:24px;border-bottom:1px dashed var(--border)}
+.foot-brand{display:flex;gap:12px;align-items:center;text-align:start}
+.foot-brand img{height:44px;width:auto}
+[data-theme="dark"] .foot-brand img{filter:brightness(1.15) contrast(1.05)}
+.foot-brand b{font-family:var(--serif);font-size:1.05rem;display:block;color:var(--primary)}
+[dir="rtl"] .foot-brand b{font-family:'Scheherazade New',var(--serif)}
+.foot-brand span{font-size:.8rem;color:var(--muted)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.foot-links a{font-size:.86rem;font-weight:700;color:var(--text2);text-decoration:none;transition:color var(--t)}
+.foot-links a:hover{color:var(--primary)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:16px;font-size:.8rem;color:var(--muted)}
+.foot-quote{font-family:var(--serif);color:var(--primary);font-size:.95rem}
+
+/* ───────── YUKARI ÇIK ───────── */
+.to-top{
+  position:fixed; bottom:22px; inset-inline-end:22px; z-index:70;
+  width:50px; height:50px; border-radius:50%; border:none;
+  background:var(--primary); color:#fff; font-size:1rem; cursor:pointer;
+  display:grid; place-items:center; box-shadow:var(--shadow-lg);
+  opacity:0; visibility:hidden; transform:translateY(12px); transition:all var(--t);
+}
+.to-top.show{opacity:1; visibility:visible; transform:translateY(0)}
+.to-top:hover{background:var(--primary-dark); transform:translateY(-2px)}
+
+@keyframes fade{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
+[dir="rtl"] .nav-links a::after{transform-origin:right}
+
+/* ───────── RESPONSIVE ───────── */
+@media(max-width:1100px){
+  .nav-links{
+    position:absolute; top:100%; left:0; right:0; background:var(--card);
+    border-bottom:1px solid var(--border);
+    flex-direction:column; align-items:stretch; gap:0;
+    padding:8px clamp(18px,4vw,40px) 16px; box-shadow:var(--shadow); display:none;
+  }
+  .nav-links.open{display:flex; animation:fade .22s ease}
+  .nav-links a{padding:13px 4px; border-bottom:1px dashed var(--border)}
+  .nav-links a::after{display:none}
+  .menu-btn{display:flex}
+}
+@media(max-width:560px){
+  .brand{font-size:1rem; gap:8px}
+  .site-logo{height:46px}
+  .nav-actions{gap:7px}
+  .nav-actions .btn span{display:none}
+  .nav-actions .btn{padding:8px 14px; min-height:40px}
+  .nav-actions .icon-btn, .menu-btn{width:40px; height:40px; font-size:.98rem}
+  .card{padding:22px 20px}
+  .grid{grid-template-columns:1fr}
+  .cta-actions .btn, .card-actions .btn{width:100%}
+  .to-top{width:44px; height:44px; bottom:16px; inset-inline-end:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site" id="siteHeader">
+  <div class="container">
+    <nav class="nav">
+      <a href="../index.html" class="brand">
+        <img src="../png/logo/logo.png" alt="Ilm &amp; Code" class="site-logo">
+        <span>Ilm <b>&amp;</b> Code</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html" data-i18n="nav_home">Ana Sayfa</a>
+        <a href="index.html" class="current" aria-current="page" data-i18n="nav_services">Hizmetler</a>
+        <a href="../shop/index.html" data-i18n="nav_shop">Shop</a>
+        <a href="index.html#contact-forms" data-i18n="nav_contact">İletişim</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-wrap">
+          <button class="icon-btn" id="langBtn" data-i18n-aria="aria_lang" aria-label="Dili değiştir" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <button data-setlang="tr">🇹🇷 Türkçe</button>
+            <button data-setlang="en">🇬🇧 English</button>
+            <button data-setlang="de">🇩🇪 Deutsch</button>
+            <button data-setlang="fr">🇫🇷 Français</button>
+            <button data-setlang="ar">🇸🇦 العربية</button>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" data-i18n-aria="aria_theme" aria-label="Temayı değiştir">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+
+        <a class="btn btn-solid btn-sm" href="../portal.html">
+          <i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" data-i18n-aria="aria_menu" aria-label="Menüyü aç" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═════════ SAYFA BAŞLIĞI ═════════ -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html" data-i18n="crumb_home">Ana Sayfa</a>
+      <span class="sep">/</span>
+      <a href="index.html" data-i18n="crumb_services">Hizmetler</a>
+      <span class="sep">/</span>
+      <span aria-current="page" data-i18n="crumb_current">Ücretsiz Şablonlar</span>
+    </div>
+    <h1 class="page-title" data-i18n="hero_title">Ücretsiz Şablonlar</h1>
+    <p class="page-subtitle" data-i18n="hero_sub">Portfolyomda hazırlayıp sadaka-i cariye niyetiyle ücretsiz sunduğum dijital şablonlar — indir, kullan, dilediğin gibi çoğalt.</p>
+  </div>
+</section>
+
+<!-- ═════════ ŞABLONLAR ═════════ -->
+<section class="section" id="templates">
+  <div class="container">
+
+    <span class="tag" data-i18n="sec_tag">Şablonlar</span>
+    <h2 class="section-title" data-i18n="sec_title">Koleksiyon</h2>
+    <p class="section-description" data-i18n="sec_desc">Her şablon kendi kaynağında açılır — indirme bağlantısını oradan alabilirsin.</p>
+
+    <div class="grid">
+
+      <!-- ⬇⬇ BURAYA-GORSEL-1 / BURAYA-LINK-1 → projeler sayfandaki gerçek adres ve görsel -->
+      <article class="card tpl-card">
+        <div class="tpl-img"><img src="BURAYA-GORSEL-1" alt="3 Aylar Çizelgeleri" loading="lazy"></div>
+        <div class="tpl-body">
+          <h3 class="card-title" data-i18n="t1_t">3 Aylar Çizelgeleri</h3>
+          <p class="card-desc" data-i18n="t1_d">Recep, Şaban ve Ramazan aylarındaki ibadetlerini takip etmek için hazırlanmış çizelgeler.</p>
+          <a class="btn btn-sm" style="margin-top:16px; align-self:flex-start" href="BURAYA-LINK-1" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-download"></i><span data-i18n="btn_get">Görüntüle / İndir</span>
+          </a>
+          <div class="repo-link"><i class="fas fa-gift"></i><span data-i18n="tpl_free">Ücretsiz • Şablon</span></div>
+        </div>
+      </article>
+
+      <article class="card tpl-card">
+        <div class="tpl-img"><img src="BURAYA-GORSEL-2" alt="Gölgeli Kuran" loading="lazy"></div>
+        <div class="tpl-body">
+          <h3 class="card-title" data-i18n="t2_t">Gölgeli Kuran</h3>
+          <p class="card-desc" data-i18n="t2_d">Okuma ilerlemeni sayfa sayfa gölgeleyerek takip ettiğin Kuran hatmi şablonu.</p>
+          <a class="btn btn-sm" style="margin-top:16px; align-self:flex-start" href="BURAYA-LINK-2" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-download"></i><span data-i18n="btn_get">Görüntüle / İndir</span>
+          </a>
+          <div class="repo-link"><i class="fas fa-gift"></i><span data-i18n="tpl_free">Ücretsiz • Şablon</span></div>
+        </div>
+      </article>
+
+      <article class="card tpl-card">
+        <div class="tpl-img"><img src="BURAYA-GORSEL-3" alt="Günlük Dualar Şablonu" loading="lazy"></div>
+        <div class="tpl-body">
+          <h3 class="card-title" data-i18n="t3_t">Günlük Dualar Şablonu</h3>
+          <p class="card-desc" data-i18n="t3_d">Günlük duaları takip etmek, işaretlemek ve kaydetmek için düzenlenmiş şablon.</p>
+          <a class="btn btn-sm" style="margin-top:16px; align-self:flex-start" href="BURAYA-LINK-3" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-download"></i><span data-i18n="btn_get">Görüntüle / İndir</span>
+          </a>
+          <div class="repo-link"><i class="fas fa-gift"></i><span data-i18n="tpl_free">Ücretsiz • Şablon</span></div>
+        </div>
+      </article>
+
+      <article class="card tpl-card">
+        <div class="tpl-img"><img src="BURAYA-GORSEL-4" alt="Notlar Şablonu" loading="lazy"></div>
+        <div class="tpl-body">
+          <h3 class="card-title" data-i18n="t4_t">Notlar Şablonu</h3>
+          <p class="card-desc" data-i18n="t4_d">Ders ve kişisel notlarını düzenli tutmak için genel amaçlı not şablonu.</p>
+          <a class="btn btn-sm" style="margin-top:16px; align-self:flex-start" href="BURAYA-LINK-4" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-download"></i><span data-i18n="btn_get">Görüntüle / İndir</span>
+          </a>
+          <div class="repo-link"><i class="fas fa-gift"></i><span data-i18n="tpl_free">Ücretsiz • Şablon</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- BİLGİ KUTUSU -->
+    <div class="info-box">
+      <h3><i class="fas fa-hand-holding-heart"></i><span data-i18n="info_h">Neden ücretsiz?</span></h3>
+      <p data-i18n="info_p1">Bu şablonlar sadaka-i cariye niyetiyle hazırlanmıştır — hiçbir ücret yok, indirme sınırı yok. İster bizzat kullan, ister ders çalışma gruplarında, aile bireylerinle ya da topluluklarınla paylaş.</p>
+      <p data-i18n="info_p2">Faydalanmakla kalmayıp paylaşan herkese de aynı ecir umulur. Şablonlarla ilgili bir önerin ya da hata bildirimin olursa hizmetler sayfasındaki iletişim formundan yazabilirsin.</p>
+    </div>
+
+    <!-- SAYFA SONU ÇAĞRI -->
+    <div class="page-cta">
+      <h3 data-i18n="cta_title">Aradığın şablon burada yok mu?</h3>
+      <p data-i18n="cta_text">Fikrindeki bir şablonu söyle — uygun görürsem koleksiyona ekleyebilirim.</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href="index.html#contact-forms">
+          <i class="fas fa-envelope"></i><span data-i18n="cta_contact">İletişime Geç</span>
+        </a>
+        <a class="btn" href="https://eslem-nur.github.io/official/projeler/index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-folder-open"></i><span data-i18n="cta_projects">Projelerime Bak</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../png/logo/logo.png" alt="Ilm &amp; Code">
+        <div>
+          <b>Ilm &amp; Code</b>
+          <span data-i18n="foot_tagline">İlim ve kodun buluştuğu yer</span>
+        </div>
+      </div>
+      <nav class="foot-links">
+        <a href="../index.html" data-i18n="nav_home">Ana Sayfa</a>
+        <a href="index.html" data-i18n="nav_services">Hizmetler</a>
+        <a href="../shop/index.html" data-i18n="nav_shop">Shop</a>
+        <a href="index.html#contact-forms" data-i18n="nav_contact">İletişim</a>
+        <a href="../portal.html" data-i18n="foot_portal">Panel</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="current-year">2026</span> Ilm &amp; Code</span>
+      <span class="foot-quote">رَبِّ زِدْنَا عِلْمًا · Rabbim, ilmimizi arttır</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" data-i18n-aria="aria_top" aria-label="Yukarı çık">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+/* ═════════════ ÇEVİRİLER ═════════════ */
+const I18N = {
+  tr: {
+    doc_title:"Ücretsiz Şablonlar • Ilm & Code",
+    nav_home:"Ana Sayfa", nav_services:"Hizmetler", nav_shop:"Shop", nav_contact:"İletişim", nav_portal:"Panele Gir",
+    crumb_home:"Ana Sayfa", crumb_services:"Hizmetler", crumb_current:"Ücretsiz Şablonlar",
+    hero_title:"Ücretsiz Şablonlar",
+    hero_sub:"Portfolyomda hazırlayıp sadaka-i cariye niyetiyle ücretsiz sunduğum dijital şablonlar — indir, kullan, dilediğin gibi çoğalt.",
+    sec_tag:"Şablonlar",
+    sec_title:"Koleksiyon",
+    sec_desc:"Her şablon kendi kaynağında açılır — indirme bağlantısını oradan alabilirsin.",
+    t1_t:"3 Aylar Çizelgeleri", t1_d:"Recep, Şaban ve Ramazan aylarındaki ibadetlerini takip etmek için hazırlanmış çizelgeler.",
+    t2_t:"Gölgeli Kuran", t2_d:"Okuma ilerlemeni sayfa sayfa gölgeleyerek takip ettiğin Kuran hatmi şablonu.",
+    t3_t:"Günlük Dualar Şablonu", t3_d:"Günlük duaları takip etmek, işaretlemek ve kaydetmek için düzenlenmiş şablon.",
+    t4_t:"Notlar Şablonu", t4_d:"Ders ve kişisel notlarını düzenli tutmak için genel amaçlı not şablonu.",
+    btn_get:"Görüntüle / İndir", tpl_free:"Ücretsiz • Şablon",
+    info_h:"Neden ücretsiz?",
+    info_p1:"Bu şablonlar sadaka-i cariye niyetiyle hazırlanmıştır — hiçbir ücret yok, indirme sınırı yok. İster bizzat kullan, ister ders çalışma gruplarında, aile bireylerinle ya da topluluklarınla paylaş.",
+    info_p2:"Faydalanmakla kalmayıp paylaşan herkese de aynı ecir umulur. Şablonlarla ilgili bir önerin ya da hata bildirimin olursa hizmetler sayfasındaki iletişim formundan yazabilirsin.",
+    cta_title:"Aradığın şablon burada yok mu?",
+    cta_text:"Fikrindeki bir şablonu söyle — uygun görürsem koleksiyona ekleyebilirim.",
+    cta_contact:"İletişime Geç", cta_projects:"Projelerime Bak",
+    foot_tagline:"İlim ve kodun buluştuğu yer", foot_portal:"Panel",
+    aria_lang:"Dili değiştir", aria_theme:"Temayı değiştir", aria_menu:"Menüyü aç", aria_top:"Yukarı çık"
+  },
+
+  en: {
+    doc_title:"Free Templates • Ilm & Code",
+    nav_home:"Home", nav_services:"Services", nav_shop:"Shop", nav_contact:"Contact", nav_portal:"Go to Panel",
+    crumb_home:"Home", crumb_services:"Services", crumb_current:"Free Templates",
+    hero_title:"Free Templates",
+    hero_sub:"Digital templates I prepared and offer for free, with the intention of ongoing charity — download, use and share as you wish.",
+    sec_tag:"Templates",
+    sec_title:"Collection",
+    sec_desc:"Each template opens at its own source — you can get the download link there.",
+    t1_t:"Three Months Planners", t1_d:"Planners prepared to track your worship during Rajab, Sha'ban and Ramadan.",
+    t2_t:"Shaded Quran", t2_d:"A Quran khatm template where you shade your reading progress page by page.",
+    t3_t:"Daily Duas Template", t3_d:"A template laid out for following, marking and logging daily duas.",
+    t4_t:"Notes Template", t4_d:"A general-purpose notes template for keeping lesson and personal notes tidy.",
+    btn_get:"View / Download", tpl_free:"Free • Template",
+    info_h:"Why free?",
+    info_p1:"These templates were prepared with the intention of ongoing charity (sadaka-i cariye) — no charge, no download limits. Use them yourself, or share them in study groups, with family members or your communities.",
+    info_p2:"May the same reward be hoped for everyone who benefits and shares them. If you have a suggestion or want to report an error in a template, write to me via the contact form on the services page.",
+    cta_title:"Can't find the template you're looking for?",
+    cta_text:"Tell me about a template idea — if I find it suitable, I can add it to the collection.",
+    cta_contact:"Get in Touch", cta_projects:"See My Projects",
+    foot_tagline:"Where ilm and code meet", foot_portal:"Panel",
+    aria_lang:"Change language", aria_theme:"Toggle theme", aria_menu:"Open menu", aria_top:"Back to top"
+  },
+
+  de: {
+    doc_title:"Kostenlose Vorlagen • Ilm & Code",
+    nav_home:"Startseite", nav_services:"Leistungen", nav_shop:"Shop", nav_contact:"Kontakt", nav_portal:"Zum Panel",
+    crumb_home:"Startseite", crumb_services:"Leistungen", crumb_current:"Kostenlose Vorlagen",
+    hero_title:"Kostenlose Vorlagen",
+    hero_sub:"Digitale Vorlagen, die ich in der Absicht einer fortwährenden Wohltat kostenlos anbiete — herunterladen, nutzen und beliebig weiterverwenden.",
+    sec_tag:"Vorlagen",
+    sec_title:"Sammlung",
+    sec_desc:"Jede Vorlage öffnet sich an ihrer eigenen Quelle — den Download-Link findest du dort.",
+    t1_t:"Drei-Monate-Planner", t1_d:"Planner, um deine Andacht in Radschab, Schaban und Ramadan nachzuverfolgen.",
+    t2_t:"Schattierter Koran", t2_d:"Eine Koran-Chatm-Vorlage, in der du deinen Lesefortschritt Seite für Seite ausbeschattest.",
+    t3_t:"Tägliche-Dua-Vorlage", t3_d:"Eine Vorlage zum Nachverfolgen, Abhaken und Festhalten täglicher Duas.",
+    t4_t:"Notizvorlage", t4_d:"Eine universelle Notizvorlage, um Unterrichts- und persönliche Notizen ordentlich zu halten.",
+    btn_get:"Ansehen / Herunterladen", tpl_free:"Kostenlos • Vorlage",
+    info_h:"Warum kostenlos?",
+    info_p1:"Diese Vorlagen wurden in der Absicht einer fortwährenden Wohltat (Sadaka-i Cariye) erstellt — keine Gebühren, keine Download-Limits. Nutze sie selbst oder teile sie in Lerngruppen, mit Familienmitgliedern oder deinen Communities.",
+    info_p2:"Allen, die davon profitieren und sie weiterteilen, gilt dieselbe Hoffnung auf Lohn. Wenn du einen Vorschlag hast oder einen Fehler melden möchtest, schreib mir über das Kontaktformular auf der Leistungsseite.",
+    cta_title:"Deine gesuchte Vorlage ist nicht dabei?",
+    cta_text:"Erzähl mir von einer Vorlage-Idee — wenn ich sie passend finde, kann ich sie in die Sammlung aufnehmen.",
+    cta_contact:"Kontakt aufnehmen", cta_projects:"Meine Projekte",
+    foot_tagline:"Wo Ilm und Code sich treffen", foot_portal:"Panel",
+    aria_lang:"Sprache ändern", aria_theme:"Design wechseln", aria_menu:"Menü öffnen", aria_top:"Nach oben"
+  },
+
+  fr: {
+    doc_title:"Modèles gratuits • Ilm & Code",
+    nav_home:"Accueil", nav_services:"Services", nav_shop:"Boutique", nav_contact:"Contact", nav_portal:"Aller au portail",
+    crumb_home:"Accueil", crumb_services:"Services", crumb_current:"Modèles gratuits",
+    hero_title:"Modèles gratuits",
+    hero_sub:"Des modèles numériques que j'offre gratuitement, avec l'intention d'une aumône continuing — téléchargez, utilisez, partagez.",
+    sec_tag:"Modèles",
+    sec_title:"Collection",
+    sec_desc:"Chaque modèle s'ouvre à sa source — le lien de téléchargement s'y trouve.",
+    t1_t:"Planners des trois mois", t1_d:"Des planners préparés pour suivre tes actes d'adoration en Rajab, Cha'bane et Ramadan.",
+    t2_t:"Coran ombré", t2_d:"Un modèle de khatm du Coran où vous ombrgez votre progression de lecture page par page.",
+    t3_t:"Modèle de douas quotidiennes", t3_d:"Un modèle conçu pour suivre, cocher et consigner les douas quotidiennes.",
+    t4_t:"Modèle de notes", t4_d:"Un modèle de notes polyvalent pour garder tes notes de cours et personnelles bien rangées.",
+    btn_get:"Voir / Télécharger", tpl_free:"Gratuit • Modèle",
+    info_h:"Pourquoi gratuit ?",
+    info_p1:"Ces modèles ont été préparés avec l'intention d'une aumône continu (sadaka-i cariye) — aucun frais, aucune limite de téléchargement. Utilise-les toi-même, ou partage-les dans des groupes d'étude, avec ta famille ou tes communautés.",
+    info_p2:"La même récompense est espérée pour tous ceux qui en profitent et les partagent. Si tu as une suggestion ou veux signaler une erreur, écris-moi via le formulaire de contact de la page Services.",
+    cta_title:"Le modèle que tu cherches n'est pas là ?",
+    cta_text:"Parle-moi d'une idée de modèle — si je la trouve pertinente, je peux l'ajouter à la collection.",
+    cta_contact:"Me contacter", cta_projects:"Voir mes projets",
+    foot_tagline:"Où l'ilm et le code se rencontrent", foot_portal:"Panel",
+    aria_lang:"Changer de langue", aria_theme:"Changer de thème", aria_menu:"Ouvrir le menu", aria_top:"Retour en haut"
+  },
+
+  ar: {
+    doc_title:"قوالب مجانية • Ilm & Code",
+    nav_home:"الرئيسية", nav_services:"الخدمات", nav_shop:"المتجر", nav_contact:"تواصل", nav_portal:"الدخول إلى البوابة",
+    crumb_home:"الرئيسية", crumb_services:"الخدمات", crumb_current:"قوالب مجانية",
+    hero_title:"قوالب مجانية",
+    hero_sub:"قوالب رقمية أقدّمها مجانًا بنية الصدقة الجارية — نزّلها واستعملها وشاركها كما تشاء.",
+    sec_tag:"قوالب",
+    sec_title:"المجموعة",
+    sec_desc:"كل قالب يُفتح في مصدره الخاص — تجد رابط التنزيل هناك.",
+    t1_t:"جداول الأشهر الثلاثة", t1_d:"جداول لإتاحة متابعة عبادتك في رجب وشعبان ورمضان.",
+    t2_t:"القرآن المظلل", t2_d:"قالب ختمة قرآن تظلّل فيه تقدّم قراءتك صفحة صفحة.",
+    t3_t:"قالب الأدعية اليومية", t3_d:"قالب مرتّب لمتابعة الأدعية اليومية وتأشيرها وتدوينها.",
+    t4_t:"قالب الملاحظات", t4_d:"قالب ملاحظات عام لترتيب ملاحظاتك الدراسية والشخصية.",
+    btn_get:"عرض / تنزيل", tpl_free:"مجاني • قالب",
+    info_h:"لماذا مجانًا؟",
+    info_p1:"أُعدّت هذه القوالب بنية الصدقة الجارية — بلا مقابل وبلا حدود للتنزيل. استعملها بنفسك أو شاركها في مجموعات الدراسة ومع أسرتك ومجتمعاتك.",
+    info_p2:"أرجو أن يكون لنافعيها وناشريها الأجر نفسه. إن كان لديك اقتراح أو تريد الإبلاغ عن خطأ، اكتب لي عبر نموذج التواصل في صفحة الخدمات.",
+    cta_title:"لم تجد القالب الذي تبحث عنه؟",
+    cta_text:"أخبرني بفكرة قالب — إن رأيتها مناسبة يمكنني إضافتها إلى المجموعة.",
+    cta_contact:"تواصل معي", cta_projects:"تصفّح أعمالي",
+    foot_tagline:"حيث يلتقي العلم والبرمجة", foot_portal:"اللوحة",
+    aria_lang:"تغيير اللغة", aria_theme:"تبديل المظهر", aria_menu:"فتح القائمة", aria_top:"العودة إلى الأعلى"
+  }
+};
+
+/* ═════════════ TEMA ═════════════ */
+const root = document.documentElement;
+const themeIcon = document.getElementById('themeIcon');
+
+function applyTheme(mode){
+  root.setAttribute('data-theme', mode);
+  if (themeIcon) themeIcon.className = mode === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('theme', mode); } catch (e) {}
+}
+applyTheme(root.getAttribute('data-theme') || 'light');
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ═════════════ DİL ═════════════ */
+const langBtn  = document.getElementById('langBtn');
+const langMenu = document.getElementById('langMenu');
+
+function setLang(lang){
+  const dict = I18N[lang] || I18N.tr;
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (dict[key] != null) {
+      el.setAttribute('aria-label', dict[key]);
+      if (el.hasAttribute('title')) el.setAttribute('title', dict[key]);
+    }
+  });
+
+  if (dict.doc_title) document.title = dict.doc_title;
+
+  langMenu.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.setlang === lang);
+  });
+
+  try { localStorage.setItem('portalLang', lang); } catch (e) {}
+}
+
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = langMenu.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+langMenu.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-setlang]');
+  if (!btn) return;
+  setLang(btn.dataset.setlang);
+  langMenu.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+});
+document.addEventListener('click', (e) => {
+  if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) {
+    langMenu.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ═════════════ MOBİL MENÜ ═════════════ */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+});
+navLinks.addEventListener('click', (e) => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+  }
+});
+
+/* ═════════════ HEADER GÖLGE + YUKARI ÇIK ═════════════ */
+const headerEl = document.getElementById('siteHeader');
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  headerEl.classList.toggle('scrolled', y > 10);
+  toTop.classList.toggle('show', y > 420);
+}, { passive:true });
+toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* ═════════════ YIL ═════════════ */
+document.getElementById('current-year').textContent = new Date().getFullYear();
+
+/* ═════════════ BAŞLAT ═════════════ */
+(function init(){
+  let saved = 'tr';
+  try { saved = localStorage.getItem('portalLang') || 'tr'; } catch (e) {}
+  setLang(I18N[saved] ? saved : 'tr');
+})();
+</script>
+</body>
+</html>
