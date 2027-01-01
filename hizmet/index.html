@@ -259,6 +259,11 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
   *{animation:none !important; transition:none !important}
   html{scroll-behavior:auto}
 }
+  /* ── Portfolyo bağlantısı (header'da mobilde sadece ikon) ── */
+@media(max-width:700px){
+  .nav-actions .portfolio-link .lbl{display:none}
+  .nav-actions .portfolio-link{padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -297,6 +302,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
           <i class="fas fa-moon" id="themeIcon"></i>
         </button>
 
+        <a class="btn btn-sm portfolio-link" data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><i class="fa-solid fa-briefcase"></i><span class="lbl" data-i18n="nav_portfolio">Portfolyo</span></a>
         <a class="btn btn-solid btn-sm" href="../portal.html">
           <i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span>
         </a>
@@ -422,6 +428,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
         <a href="index.html" data-i18n="nav_services">Hizmetler</a>
         <a href="../shop/index.html" data-i18n="nav_shop">Shop</a>
         <a href="../index.html#contact" data-i18n="nav_contact">İletişim</a>
+        <a data-portfolio href="https://eslem-nur.github.io/official/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nav_portfolio">Portfolyo</a>
         <a href="../portal.html" data-i18n="foot_portal">Panel</a>
       </nav>
     </div>
@@ -450,7 +457,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 const I18N = {
   tr: {
     doc_title:"Hizmetler • Ilm & Code",
-    nav_home:"Ana Sayfa", nav_services:"Hizmetler", nav_shop:"Shop", nav_contact:"İletişim", nav_portal:"Panele Gir",
+    nav_home:"Ana Sayfa", nav_services:"Hizmetler", nav_shop:"Shop", nav_contact:"İletişim", nav_portal:"Panele Gir", nav_portfolio:"Portfolyo",
     crumb_home:"Ana Sayfa",
     hero_title:"Hizmetlerim",
     hero_sub:"Sunduğum hizmetlerin genel görünümü. Her hizmetin kendi detay sayfası vardır — içerik, örnekler ve iletişim bilgileri orada yer alır.",
@@ -481,7 +488,7 @@ const I18N = {
 
   en: {
     doc_title:"Services • Ilm & Code",
-    nav_home:"Home", nav_services:"Services", nav_shop:"Shop", nav_contact:"Contact", nav_portal:"Go to Panel",
+    nav_home:"Home", nav_services:"Services", nav_shop:"Shop", nav_contact:"Contact", nav_portal:"Go to Panel", nav_portfolio:"Portfolio",
     crumb_home:"Home",
     hero_title:"My Services",
     hero_sub:"An overview of the services I offer. Each service has its own detail page — content, samples and contact information live there.",
@@ -512,7 +519,7 @@ const I18N = {
 
   de: {
     doc_title:"Leistungen • Ilm & Code",
-    nav_home:"Startseite", nav_services:"Leistungen", nav_shop:"Shop", nav_contact:"Kontakt", nav_portal:"Zum Panel",
+    nav_home:"Startseite", nav_services:"Leistungen", nav_shop:"Shop", nav_contact:"Kontakt", nav_portal:"Zum Panel", nav_portfolio:"Portfolio",
     crumb_home:"Startseite",
     hero_title:"Meine Leistungen",
     hero_sub:"Ein Überblick über meine Leistungen. Jede Leistung hat eine eigene Detailseite — Inhalte, Beispiele und Kontaktdaten finden Sie dort.",
@@ -543,7 +550,7 @@ const I18N = {
 
   fr: {
     doc_title:"Services • Ilm & Code",
-    nav_home:"Accueil", nav_services:"Services", nav_shop:"Boutique", nav_contact:"Contact", nav_portal:"Aller au portail",
+    nav_home:"Accueil", nav_services:"Services", nav_shop:"Boutique", nav_contact:"Contact", nav_portal:"Aller au portail", nav_portfolio:"Portfolio",
     crumb_home:"Accueil",
     hero_title:"Mes services",
     hero_sub:"Un aperçu des services que je propose. Chaque service a sa propre page de détails — contenu, exemples et coordonnées s'y trouvent.",
@@ -574,7 +581,7 @@ const I18N = {
 
   ar: {
     doc_title:"الخدمات • Ilm & Code",
-    nav_home:"الرئيسية", nav_services:"الخدمات", nav_shop:"المتجر", nav_contact:"تواصل", nav_portal:"الدخول إلى البوابة",
+    nav_home:"الرئيسية", nav_services:"الخدمات", nav_shop:"المتجر", nav_contact:"تواصل", nav_portal:"الدخول إلى البوابة", nav_portfolio:"أعمالي",
     crumb_home:"الرئيسية",
     hero_title:"خدماتي",
     hero_sub:"نظرة عامة على الخدمات التي أقدّمها. لكل خدمة صفحة تفاصيل خاصة بها — المحتوى والأمثلة ومعلومات التواصل تجدها هناك.",
