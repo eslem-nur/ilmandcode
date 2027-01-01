@@ -112,9 +112,24 @@ header.site.scrolled{box-shadow:var(--shadow)}
   .site-logo{height:46px}
   .nav-actions{gap:7px}
   .nav-actions .btn-sm{padding:8px 13px;font-size:.8rem}
-  .nav-actions .icon-btn{width:40px;height:40px;font-size:.98rem}
   .nav-actions .btn span{display:none}
-  .nav-actions .btn{padding:8px 14px;min-height:40px}
+  .nav-actions .icon-btn,
+  .nav-actions .btn,
+  .menu-btn{
+    width:40px; height:40px; min-height:40px;
+    padding:0; flex-shrink:0;
+    display:grid; place-items:center;
+    font-size:.98rem;
+    border-radius:50%;
+  }
+  .brand span{display:none}                /* sadece logo kalır */
+}
+
+  @media(max-width:360px){
+  .nav-actions{gap:5px}
+  .nav-actions .icon-btn,
+  .nav-actions .btn,
+  .menu-btn{width:34px; height:34px; min-height:34px; font-size:.9rem}
 }
 
 /* ── Dil menüsü ── */
