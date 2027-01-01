@@ -196,27 +196,25 @@ header.site.scrolled{box-shadow:var(--shadow)}
 .cta-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
 
 /* ───────── FOOTER ───────── */
-footer.site{background:var(--card); border-top:1px solid var(--border); padding:44px 0 30px}
-.footer-content{text-align:center}
-.footer-arabic{font-family:'Scheherazade New',var(--serif); font-size:1.9rem; color:var(--primary); margin-bottom:6px}
-.footer-quote{color:var(--text2); font-size:.92rem; margin:0 0 22px}
-.social-links{display:flex; justify-content:center; gap:12px; margin-bottom:24px}
-.social-link{
-  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
-  border:2px solid var(--border); background:transparent; color:var(--text);
-  text-decoration:none; font-size:1.05rem; transition:all var(--t);
-}
-.social-link:hover{background:var(--primary); color:#fff; border-color:var(--primary); transform:translateY(-3px)}
-.back-home-bar{margin-bottom:26px}
-.copyright{font-size:.84rem; color:var(--muted); margin:0 0 14px}
-.trademark-notice{font-size:.78rem; color:var(--muted); margin:0 0 16px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px}
-.brand-badge{background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:4px 12px; color:var(--primary); font-weight:700; transition:all var(--t)}
-.brand-badge:hover{background:var(--primary); color:#fff; border-color:var(--primary)}
-.trademark-notice .separator{color:var(--primary-light)}
-.legal-links{display:flex; justify-content:center; align-items:center; gap:10px; margin:0 0 14px; flex-wrap:wrap}
-.legal-links .btn{padding:7px 16px; min-height:36px; font-size:.78rem}
-.legal-links .dot{color:var(--primary-light)}
-.legal-note{font-size:.74rem; color:var(--muted); margin:0}
+footer.site{background:var(--card);border-top:1px solid var(--border);padding:38px 0 26px}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start;padding-bottom:24px;border-bottom:1px dashed var(--border)}
+.foot-brand{display:flex;gap:12px;align-items:center;text-align:start}
+.foot-brand img{height:44px;width:auto}
+[data-theme="dark"] .foot-brand img{filter:brightness(1.15) contrast(1.05)}
+.foot-brand b{font-family:var(--serif);font-size:1.05rem;display:block;color:var(--primary)}
+[dir="rtl"] .foot-brand b{font-family:'Scheherazade New',var(--serif)}
+.foot-brand span{font-size:.8rem;color:var(--muted)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.foot-links a{font-size:.86rem;font-weight:700;color:var(--text2);text-decoration:none;transition:color var(--t)}
+.foot-links a:hover{color:var(--primary)}
+
+.foot-brands{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding-top:16px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.foot-brands .chip{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;color:var(--primary);transition:all var(--t)}
+.foot-brands .chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.foot-brands .sep{color:var(--primary-light)}
+
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:16px;font-size:.8rem;color:var(--muted)}
+.foot-quote{font-family:var(--serif);color:var(--primary);font-size:.95rem}
 
 /* ───────── YUKARI ÇIK ───────── */
 .to-top{
@@ -410,48 +408,38 @@ footer.site{background:var(--card); border-top:1px solid var(--border); padding:
 
 <!-- ═════════ FOOTER ═════════ -->
 <footer class="site">
-  <div class="container footer-content">
-    <div class="footer-arabic">رَبِّ زِدْنَا عِلْمًا</div>
-    <p class="footer-quote" data-i18n="f_quote">Rabbim, ilmimizi arttır.</p>
-
-    <div class="social-links">
-      <a href="https://eslem-nur.github.io/Business-Card/index.html" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Business Card">
-        <i class="fa-solid fa-id-card"></i>
-      </a>
-      <a href="https://www.freecodecamp.org/eslemnur" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="freeCodeCamp">
-        <i class="fa-brands fa-free-code-camp"></i>
-      </a>
-      <a href="https://ko-fi.com/eslemnur_notes" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Ko-fi">
-        <i class="fa-solid fa-mug-hot"></i>
-      </a>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../png/logo/logo.png" alt="Ilm &amp; Code">
+        <div>
+          <b>Ilm &amp; Code</b>
+          <span data-i18n="foot_tagline">İlim ve kodun buluştuğu yer</span>
+        </div>
+      </div>
+      <nav class="foot-links">
+        <a href="../index.html" data-i18n="nav_home">Ana Sayfa</a>
+        <a href="index.html" data-i18n="nav_services">Hizmetler</a>
+        <a href="../shop/index.html" data-i18n="nav_shop">Shop</a>
+        <a href="../index.html#contact" data-i18n="nav_contact">İletişim</a>
+        <a href="../portal.html" data-i18n="foot_portal">Panel</a>
+      </nav>
     </div>
 
-    <div class="back-home-bar">
-      <a class="btn" href="../index.html">
-        <i class="fas fa-arrow-left"></i><span data-i18n="f_back">Ana Sayfaya Dön</span>
-      </a>
+    <p class="foot-brands">
+      <span class="chip">Ilm &amp; Code™</span>
+      <span class="sep">•</span>
+      <span class="chip">Eslem Nur Kalligrafie™</span>
+    </p>
+
+    <div class="foot-bottom">
+      <span>© <span id="current-year">2026</span> Ilm &amp; Code</span>
+      <span class="foot-quote">رَبِّ زِدْنَا عِلْمًا · Rabbim, ilmimizi arttır</span>
     </div>
-
-    <p class="copyright">© <span id="current-year"></span> Eslem Nur Çetin | <span data-i18n="f_rights">Tüm hakları saklıdır.</span></p>
-
-    <p class="trademark-notice">
-      <strong data-i18n="f_brands">Markalar:</strong>
-      <span class="brand-badge">Ilm &amp; Code™</span>
-      <span class="separator">•</span>
-      <span class="brand-badge">Eslem Nur Notes™</span>
-      <span class="separator">•</span>
-      <span class="brand-badge">Eslem Nur Kalligrafie™</span>
-    </p>
-
-    <p class="legal-links">
-      <a class="btn" href="https://eslem-nur.github.io/official/legal/impressum.html">Impressum</a>
-      <span class="dot">•</span>
-      <a class="btn" href="https://eslem-nur.github.io/official/legal/datenschutz.html">Datenschutz</a>
-    </p>
-
-    <p class="legal-note" data-i18n="f_note">™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya</p>
   </div>
 </footer>
+
+
 
 <button class="to-top" id="toTop" data-i18n-aria="aria_top" aria-label="Yukarı çık">
   <i class="fas fa-arrow-up"></i>
@@ -487,7 +475,7 @@ const I18N = {
     f_back:"Ana Sayfaya Dön",
     f_rights:"Tüm hakları saklıdır.",
     f_brands:"Markalar:",
-    f_note:"™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya",
+    f_note:"™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya", foot_tagline:"İlim ve kodun buluştuğu yer", foot_portal:"Panel",
     aria_lang:"Dili değiştir", aria_theme:"Temayı değiştir", aria_menu:"Menüyü aç", aria_top:"Yukarı çık"
   },
 
@@ -518,7 +506,7 @@ const I18N = {
     f_back:"Back to Home",
     f_rights:"All rights reserved.",
     f_brands:"Brands:",
-    f_note:"™ indicates an unregistered trademark. Personal brand project • Germany",
+    f_note:"™ indicates an unregistered trademark. Personal brand project • Germany", foot_tagline:"Where ilm and code meet", foot_portal:"Panel",
     aria_lang:"Change language", aria_theme:"Toggle theme", aria_menu:"Open menu", aria_top:"Back to top"
   },
 
@@ -549,7 +537,7 @@ const I18N = {
     f_back:"Zurück zur Startseite",
     f_rights:"Alle Rechte vorbehalten.",
     f_brands:"Marken:",
-    f_note:"™ steht für eine nicht eingetragene Marke. Persönliches Markenprojekt • Deutschland",
+    f_note:"™ steht für eine nicht eingetragene Marke. Persönliches Markenprojekt • Deutschland", foot_tagline:"Wo Ilm und Code sich treffen", foot_portal:"Panel",
     aria_lang:"Sprache ändern", aria_theme:"Design wechseln", aria_menu:"Menü öffnen", aria_top:"Nach oben"
   },
 
@@ -580,7 +568,7 @@ const I18N = {
     f_back:"Retour à l'accueil",
     f_rights:"Tous droits réservés.",
     f_brands:"Marques :",
-    f_note:"™ désigne une marque non déposée. Projet de marque personnel • Allemagne",
+    f_note:"™ désigne une marque non déposée. Projet de marque personnel • Allemagne", foot_tagline:"Où l'ilm et le code se rencontrent", foot_portal:"Panel",
     aria_lang:"Changer de langue", aria_theme:"Changer de thème", aria_menu:"Ouvrir le menu", aria_top:"Retour en haut"
   },
 
@@ -611,7 +599,7 @@ const I18N = {
     f_back:"العودة إلى الصفحة الرئيسية",
     f_rights:"جميع الحقوق محفوظة.",
     f_brands:"العلامات:",
-    f_note:"™ تعني علامة تجارية غير مسجّلة. مشروع علامة شخصية • ألمانيا",
+    f_note:"™ تعني علامة تجارية غير مسجّلة. مشروع علامة شخصية • ألمانيا", foot_tagline:"حيث يلتقي العلم والبرمجة", foot_portal:"اللوحة",
     aria_lang:"تغيير اللغة", aria_theme:"تبديل المظهر", aria_menu:"فتح القائمة", aria_top:"العودة إلى الأعلى"
   }
 };
