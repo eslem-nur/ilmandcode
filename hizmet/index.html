@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="canonical" href="https://eslem-nur.github.io/ilmandcode/hizmet/index.html">
+<title>Hizmetler • Ilm &amp; Code</title>
+<meta name="description" content="Ilm &amp; Code hizmetleri: özet ders notları (Flipbook), dijital şablonlar ve web geliştirme. Aktif hizmetler ve yakında gelecekler.">
+<meta name="author" content="Eslem Nur Çetin">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Hizmetler • Ilm &amp; Code">
+<meta property="og:description" content="Özet ders notları, dijital şablonlar ve web geliştirme hizmetleri.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eslem-nur.github.io/ilmandcode/hizmet/index.html">
+
+<meta name="theme-color" content="#A06872">
+<link rel="apple-touch-icon" sizes="180x180" href="/ilmandcode/PWA/png/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/ilmandcode/PWA/png/favicon-96x96.png">
+<link rel="icon" type="image/svg+xml" href="/ilmandcode/PWA/svg/favicon.svg">
+<link rel="shortcut icon" href="/ilmandcode/PWA/icon/favicon.ico">
+<link rel="manifest" href="/ilmandcode/PWA/manifest/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script>
+  /* Tema + dil ön okuma: sayfa açılırken bir anlık yanıp sönmeyi engeller */
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      var l = localStorage.getItem('portalLang');
+      if (l) {
+        document.documentElement.setAttribute('lang', l);
+        document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+/* ── Renk paleti: ana site (index.html) ile BİREBİR aynı ── */
+:root{
+  --primary:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;
+  --bg:#FFF9F9;--bg2:#FFF0F5;--card:#FFFFFF;--card2:#FDF5F5;
+  --text:#4E342E;--text2:#8D6E63;--muted:#A89080;
+  --border:#F0E6E6;--note:#FFF0F5;
+  --shadow:0 4px 15px rgba(183,110,121,.15);
+  --shadow-lg:0 12px 38px rgba(183,110,121,.22);
+  --r:18px;--radius:18px;--t:.3s ease;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Lato','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --primary:#CC8E98;--primary-dark:#A06872;--primary-light:#E0A4AC;
+  --bg:#0D0D0D;--bg2:#141414;--card:#1A1A1A;--card2:#222222;
+  --text:#F5F5F0;--text2:#B0B0B0;--muted:#808080;
+  --border:#2A2A2A;--note:#252525;
+  --shadow:0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 42px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--sans); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  transition:background var(--t), color var(--t);
+  overflow-x:hidden;
+}
+a{color:inherit}
+.container{width:min(1140px,92vw); margin-inline:auto; padding:0 clamp(18px,4vw,40px)}
+@media(min-width:1200px){.container{padding:0}}
+
+/* ───────── HEADER (ana sitedekiyle aynı yapı) ───────── */
+header.site{
+  position:sticky; top:0; z-index:300; background:var(--card);
+  border-bottom:1px solid var(--border); transition:box-shadow var(--t);
+}
+header.site.scrolled{box-shadow:var(--shadow)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 0; position:relative}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; font-family:var(--serif); font-size:1.18rem; font-weight:700; color:var(--text); white-space:nowrap; flex-shrink:0}
+.site-logo{height:clamp(52px,5.5vw,68px); width:auto; flex-shrink:0; display:block; object-fit:contain; transition:transform var(--t)}
+.brand:hover .site-logo{transform:scale(1.06)}
+[data-theme="dark"] .site-logo{filter:brightness(1.15) contrast(1.05)}
+.brand b{color:var(--primary); font-weight:700}
+[dir="rtl"] .brand{font-family:'Scheherazade New',var(--serif); font-size:1.5rem}
+
+.nav-links{display:flex; align-items:center; gap:24px}
+.nav-links a{position:relative; text-decoration:none; font-size:.9rem; font-weight:700; color:var(--text2); padding:4px 0; transition:color var(--t)}
+.nav-links a::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--primary); border-radius:2px; transform:scaleX(0); transform-origin:center; transition:transform var(--t)}
+.nav-links a:hover, .nav-links a.current{color:var(--primary)}
+.nav-links a:hover::after, .nav-links a.current::after{transform:scaleX(1)}
+
+.nav-actions{display:flex; align-items:center; gap:10px}
+.icon-btn{
+  width:44px; height:44px; border-radius:50%; border:2px solid var(--border); background:transparent;
+  color:var(--text); display:grid; place-items:center; cursor:pointer; font-size:1.05rem;
+  transition:all var(--t); text-decoration:none; flex-shrink:0;
+}
+.icon-btn:hover{border-color:var(--primary); color:var(--primary); transform:translateY(-2px)}
+.menu-btn{display:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:1.05rem; align-items:center; justify-content:center; flex-shrink:0}
+
+.lang-wrap{position:relative}
+.lang-menu{
+  position:absolute; top:calc(100% + 8px); inset-inline-end:0; background:var(--card);
+  border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-lg);
+  padding:6px; min-width:170px; display:none; z-index:400;
+}
+.lang-menu.open{display:block; animation:fade .2s ease}
+.lang-menu button{
+  width:100%; text-align:start; background:none; border:0; cursor:pointer; color:var(--text);
+  font-family:var(--sans); font-size:.92rem; font-weight:600; padding:9px 12px; border-radius:9px;
+  display:flex; align-items:center; gap:10px; transition:background var(--t);
+}
+.lang-menu button:hover{background:var(--note); color:var(--primary)}
+.lang-menu button.on{color:var(--primary); font-weight:700}
+.lang-menu button.on::after{content:'\2713'; margin-inline-start:auto; font-weight:700}
+
+/* ───────── BUTONLAR (ana site: .btn + .btn-solid) ───────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:12px 26px; min-height:46px; border-radius:30px; font-size:.92rem; font-weight:700;
+  text-decoration:none; cursor:pointer; border:2px solid var(--primary);
+  background:transparent; color:var(--primary); transition:all var(--t); white-space:nowrap; font-family:var(--sans);
+}
+.btn i{font-size:.95em}
+.btn:hover{background:var(--primary); color:#fff; transform:translateY(-2px); box-shadow:var(--shadow)}
+.btn-solid{background:var(--primary); color:#fff; box-shadow:var(--shadow)}
+.btn-solid:hover{filter:brightness(.93); color:#fff}
+.btn-sm{padding:8px 18px; min-height:40px; font-size:.85rem}
+
+/* ───────── SAYFA BAŞLIĞI ───────── */
+.page-hero{padding:clamp(38px,6vw,66px) 0 10px; background:
+  radial-gradient(60% 55% at 12% 8%,var(--bg2),transparent 70%),
+  radial-gradient(50% 50% at 95% 0%,var(--note),transparent 65%)}
+.breadcrumb{display:flex; align-items:center; gap:9px; font-size:.85rem; color:var(--muted); margin-bottom:16px}
+.breadcrumb a{text-decoration:none; color:var(--primary); font-weight:700}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--primary-light)}
+.page-title{font-family:var(--serif); font-size:clamp(1.95rem,4.5vw,3rem); font-weight:700; margin:0 0 12px; letter-spacing:-.01em; line-height:1.2}
+[dir="rtl"] .page-title{font-family:'Scheherazade New',var(--serif); font-size:clamp(2.3rem,5vw,3.4rem)}
+.page-subtitle{max-width:640px; margin:0; color:var(--text2); font-size:clamp(.95rem,1.4vw,1.05rem); line-height:1.75}
+
+/* ───────── BÖLÜMLER ───────── */
+.section{padding:clamp(44px,6vw,72px) 0 clamp(52px,7vw,84px)}
+.tag{font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--primary); display:block; margin-bottom:10px}
+.section-title{font-family:var(--serif); font-size:clamp(1.5rem,3.2vw,2.2rem); font-weight:700; margin:0 0 10px; line-height:1.2}
+[dir="rtl"] .section-title{font-family:'Scheherazade New',var(--serif); font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.section-description{color:var(--text2); max-width:660px; margin:0 0 28px; line-height:1.75}
+.section-desc-gap{margin-top:clamp(40px,6vw,64px)}
+
+/* ───────── KARTLAR ───────── */
+.grid{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{
+  position:relative; background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  padding:26px 24px; box-shadow:var(--shadow); transition:transform .3s cubic-bezier(.175,.885,.32,1.27), box-shadow .3s, border-color .3s;
+  display:flex; flex-direction:column;
+}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--primary-light)}
+.card-title{font-family:var(--serif); font-size:1.15rem; font-weight:700; color:var(--primary); margin:0 0 8px; line-height:1.3}
+[dir="rtl"] .card-title{font-family:'Scheherazade New',var(--serif); font-size:1.5rem}
+.card-desc{color:var(--text2); font-size:.9rem; line-height:1.75; margin:0; flex-grow:1}
+
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px}
+.badge{
+  font-size:.7rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--primary); background:var(--note); border:1px solid var(--border);
+  border-radius:20px; padding:4px 11px; line-height:1.6;
+}
+.card-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; border-top:1px dashed var(--border); padding-top:16px}
+.card-actions .btn{padding:8px 18px; min-height:40px; font-size:.85rem}
+
+.soon-badge{
+  position:absolute; top:16px; inset-inline-end:16px;
+  font-size:.66rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--primary); background:var(--note); border:1px solid var(--border);
+  border-radius:20px; padding:4px 11px;
+}
+.card.soon{background:var(--bg2); border-style:dashed}
+.card.soon .card-title{color:var(--text); padding-inline-end:80px}
+.repo-link{display:inline-flex; align-items:center; gap:8px; margin-top:16px; color:var(--text2); font-size:.84rem; font-weight:600}
+.repo-link i{color:var(--primary)}
+
+/* ───────── SAYFA SONU ÇAĞRI ───────── */
+.page-cta{
+  text-align:center; margin-top:clamp(44px,6vw,72px); padding:clamp(28px,4vw,42px) 26px;
+  background:var(--card); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow-lg);
+}
+.page-cta h3{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.6rem); margin:0 0 10px}
+[dir="rtl"] .page-cta h3{font-family:'Scheherazade New',var(--serif); font-size:1.8rem}
+.page-cta p{color:var(--text2); max-width:520px; margin:0 auto 24px; line-height:1.75}
+.cta-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+
+/* ───────── FOOTER ───────── */
+footer.site{background:var(--card); border-top:1px solid var(--border); padding:44px 0 30px}
+.footer-content{text-align:center}
+.footer-arabic{font-family:'Scheherazade New',var(--serif); font-size:1.9rem; color:var(--primary); margin-bottom:6px}
+.footer-quote{color:var(--text2); font-size:.92rem; margin:0 0 22px}
+.social-links{display:flex; justify-content:center; gap:12px; margin-bottom:24px}
+.social-link{
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  border:2px solid var(--border); background:transparent; color:var(--text);
+  text-decoration:none; font-size:1.05rem; transition:all var(--t);
+}
+.social-link:hover{background:var(--primary); color:#fff; border-color:var(--primary); transform:translateY(-3px)}
+.back-home-bar{margin-bottom:26px}
+.copyright{font-size:.84rem; color:var(--muted); margin:0 0 14px}
+.trademark-notice{font-size:.78rem; color:var(--muted); margin:0 0 16px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px}
+.brand-badge{background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:4px 12px; color:var(--primary); font-weight:700; transition:all var(--t)}
+.brand-badge:hover{background:var(--primary); color:#fff; border-color:var(--primary)}
+.trademark-notice .separator{color:var(--primary-light)}
+.legal-links{display:flex; justify-content:center; align-items:center; gap:10px; margin:0 0 14px; flex-wrap:wrap}
+.legal-links .btn{padding:7px 16px; min-height:36px; font-size:.78rem}
+.legal-links .dot{color:var(--primary-light)}
+.legal-note{font-size:.74rem; color:var(--muted); margin:0}
+
+/* ───────── YUKARI ÇIK ───────── */
+.to-top{
+  position:fixed; bottom:22px; inset-inline-end:22px; z-index:70;
+  width:50px; height:50px; border-radius:50%; border:none;
+  background:var(--primary); color:#fff; font-size:1rem; cursor:pointer;
+  display:grid; place-items:center; box-shadow:var(--shadow-lg);
+  opacity:0; visibility:hidden; transform:translateY(12px); transition:all var(--t);
+}
+.to-top.show{opacity:1; visibility:visible; transform:translateY(0)}
+.to-top:hover{background:var(--primary-dark); transform:translateY(-2px)}
+
+@keyframes fade{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
+[dir="rtl"] .nav-links a::after{transform-origin:right}
+
+/* ───────── RESPONSIVE ───────── */
+@media(max-width:1100px){
+  .nav-links{
+    position:absolute; top:100%; left:0; right:0; background:var(--card);
+    border-bottom:1px solid var(--border);
+    flex-direction:column; align-items:stretch; gap:0;
+    padding:8px clamp(18px,4vw,40px) 16px; box-shadow:var(--shadow); display:none;
+  }
+  .nav-links.open{display:flex; animation:fade .22s ease}
+  .nav-links a{padding:13px 4px; border-bottom:1px dashed var(--border)}
+  .nav-links a::after{display:none}
+  .menu-btn{display:flex}
+}
+@media(max-width:560px){
+  .brand{font-size:1rem; gap:8px}
+  .site-logo{height:46px}
+  .nav-actions{gap:7px}
+  .nav-actions .btn span{display:none}
+  .nav-actions .btn{padding:8px 14px; min-height:40px}
+  .nav-actions .icon-btn, .menu-btn{width:40px; height:40px; font-size:.98rem}
+  .card{padding:22px 20px}
+  .grid{grid-template-columns:1fr}
+  .cta-actions .btn, .card-actions .btn{width:100%}
+  .to-top{width:44px; height:44px; bottom:16px; inset-inline-end:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site" id="siteHeader">
+  <div class="container">
+    <nav class="nav">
+      <a href="../index.html" class="brand">
+        <img src="../png/logo/logo.png" alt="Ilm &amp; Code" class="site-logo">
+        <span>Ilm <b>&amp;</b> Code</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html" data-i18n="nav_home">Ana Sayfa</a>
+        <a href="index.html" class="current" aria-current="page" data-i18n="nav_services">Hizmetler</a>
+        <a href="../shop/index.html" data-i18n="nav_shop">Shop</a>
+        <a href="../index.html#contact" data-i18n="nav_contact">İletişim</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-wrap">
+          <button class="icon-btn" id="langBtn" data-i18n-aria="aria_lang" aria-label="Dili değiştir" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <button data-setlang="tr">Türkçe</button>
+            <button data-setlang="en">English</button>
+            <button data-setlang="de">Deutsch</button>
+            <button data-setlang="fr">Français</button>
+            <button data-setlang="ar">العربية</button>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" data-i18n-aria="aria_theme" aria-label="Temayı değiştir">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+
+        <a class="btn btn-solid btn-sm" href="../portal.html">
+          <i class="fa-solid fa-right-to-bracket"></i><span data-i18n="nav_portal">Panele Gir</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" data-i18n-aria="aria_menu" aria-label="Menüyü aç" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═════════ SAYFA BAŞLIĞI ═════════ -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html" data-i18n="crumb_home">Ana Sayfa</a>
+      <span class="sep">/</span>
+      <span aria-current="page" data-i18n="nav_services">Hizmetler</span>
+    </div>
+    <h1 class="page-title" data-i18n="hero_title">Hizmetlerim</h1>
+    <p class="page-subtitle" data-i18n="hero_sub">Sunduğum hizmetlerin genel görünümü. Her hizmetin kendi detay sayfası vardır — içerik, örnekler ve iletişim bilgileri orada yer alır.</p>
+  </div>
+</section>
+
+<!-- ═════════ HİZMETLER ═════════ -->
+<section class="section" id="services">
+  <div class="container">
+
+    <span class="tag" data-i18n="sec_active_tag">Hizmetler</span>
+    <h2 class="section-title" data-i18n="sec_active_title">Aktif Hizmetler</h2>
+    <p class="section-description" data-i18n="sec_active_desc">Şu anda sunduğum hizmetler. Zamanla yeni hizmetler eklenecek.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3 class="card-title" data-i18n="c1_title">Özet Ders Notları (Flipbook)</h3>
+        <p class="card-desc" data-i18n="c1_desc">Tefsir, Tecvid ve Arapça derslerimden derlediğim özet notlar — Heyzine üzerinden gerçek bir kitap gibi sayfa çevirerek okuyabileceğin Flipbook formatında, ücretsiz ve herkese açık şekilde sunuluyor.</p>
+        <div class="badges">
+          <span class="badge" data-i18n="b_tefsir">Tefsir</span>
+          <span class="badge" data-i18n="b_tecvid">Tecvid</span>
+          <span class="badge" data-i18n="b_arapca">Arapça</span>
+          <span class="badge" data-i18n="b_flipbook">Flipbook</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-solid" href="https://eslem-nur.github.io/official/hizmet/ozet-notlar.html">
+            <i class="fas fa-arrow-right"></i><span data-i18n="btn_detail">Detayları Gör</span>
+          </a>
+          <a class="btn" href="https://heyzine.com/flip-book/10ffc7c254.html" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-book-open"></i><span data-i18n="btn_read">Hemen Oku</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ───────── YAKINDA ───────── -->
+    <h2 class="section-title section-desc-gap" data-i18n="sec_soon_title">Yakında</h2>
+    <p class="section-description" data-i18n="sec_soon_desc">Üzerinde çalıştığım veya planladığım hizmetler. Hazır olduklarında burada aktif olacaklar.</p>
+
+    <div class="grid">
+
+      <article class="card soon">
+        <span class="soon-badge" data-i18n="soon_badge">Yakında</span>
+        <h3 class="card-title" data-i18n="s1_t">Logo &amp; Marka Kimliği</h3>
+        <p class="card-desc" data-i18n="s1_d">Basit logo tasarımı, renk paleti ve tipografi seti. Web sitesiyle uyumlu görsel kimlik.</p>
+        <div class="repo-link"><i class="fas fa-hourglass-half"></i><span data-i18n="soon_status">Hazırlanıyor</span></div>
+      </article>
+
+      <article class="card soon">
+        <span class="soon-badge" data-i18n="soon_badge">Yakında</span>
+        <h3 class="card-title" data-i18n="s2_t">Dijital Şablon Tasarımı</h3>
+        <p class="card-desc" data-i18n="s2_d">GoodNotes defterleri, PDF planlayıcılar ve not şablonları — sizin markanıza özel.</p>
+        <div class="repo-link"><i class="fas fa-hourglass-half"></i><span data-i18n="soon_status">Hazırlanıyor</span></div>
+      </article>
+
+      <article class="card soon">
+        <span class="soon-badge" data-i18n="soon_badge">Yakında</span>
+        <h3 class="card-title" data-i18n="s3_t">Bakım &amp; Güncelleme Desteği</h3>
+        <p class="card-desc" data-i18n="s3_d">Mevcut sitenizin içerik güncellemesi, hata düzeltmesi ve küçük iyileştirmeleri.</p>
+        <div class="repo-link"><i class="fas fa-hourglass-half"></i><span data-i18n="soon_status">Hazırlanıyor</span></div>
+      </article>
+
+      <article class="card soon">
+        <span class="soon-badge" data-i18n="soon_badge">Yakında</span>
+        <h3 class="card-title" data-i18n="s4_t">Web Tasarım &amp; Frontend Geliştirme</h3>
+        <p class="card-desc" data-i18n="s4_d">Kurumsal siteler, portfolyolar, kişisel websiteleri ve JavaScript tabanlı web uygulamaları. Hazır şablon değil — tamamen isteğinize göre, sıfırdan yazılmış, mobil uyumlu ve çok dilli siteler.</p>
+        <div class="repo-link"><i class="fas fa-hourglass-half"></i><span data-i18n="soon_status">Hazırlanıyor</span></div>
+      </article>
+
+    </div>
+
+    <!-- ───────── SAYFA SONU ÇAĞRI ───────── -->
+    <div class="page-cta">
+      <h3 data-i18n="cta_title">Aradığınız hizmeti bulamadınız mı?</h3>
+      <p data-i18n="cta_text">Aklınızda farklı bir proje varsa yazın — kapsamı birlikte değerlendirelim.</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href="../index.html#contact">
+          <i class="fas fa-envelope"></i><span data-i18n="cta_contact">İletişime Geç</span>
+        </a>
+        <a class="btn" href="https://eslem-nur.github.io/official/projeler/index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-folder-open"></i><span data-i18n="cta_projects">Projelerime Bak</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site">
+  <div class="container footer-content">
+    <div class="footer-arabic">رَبِّ زِدْنَا عِلْمًا</div>
+    <p class="footer-quote" data-i18n="f_quote">Rabbim, ilmimizi arttır.</p>
+
+    <div class="social-links">
+      <a href="https://eslem-nur.github.io/Business-Card/index.html" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Business Card">
+        <i class="fa-solid fa-id-card"></i>
+      </a>
+      <a href="https://www.freecodecamp.org/eslemnur" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="freeCodeCamp">
+        <i class="fa-brands fa-free-code-camp"></i>
+      </a>
+      <a href="https://ko-fi.com/eslemnur_notes" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Ko-fi">
+        <i class="fa-solid fa-mug-hot"></i>
+      </a>
+    </div>
+
+    <div class="back-home-bar">
+      <a class="btn" href="../index.html">
+        <i class="fas fa-arrow-left"></i><span data-i18n="f_back">Ana Sayfaya Dön</span>
+      </a>
+    </div>
+
+    <p class="copyright">© <span id="current-year"></span> Eslem Nur Çetin | <span data-i18n="f_rights">Tüm hakları saklıdır.</span></p>
+
+    <p class="trademark-notice">
+      <strong data-i18n="f_brands">Markalar:</strong>
+      <span class="brand-badge">Ilm &amp; Code™</span>
+      <span class="separator">•</span>
+      <span class="brand-badge">Eslem Nur Notes™</span>
+      <span class="separator">•</span>
+      <span class="brand-badge">Eslem Nur Kalligrafie™</span>
+    </p>
+
+    <p class="legal-links">
+      <a class="btn" href="https://eslem-nur.github.io/official/legal/impressum.html">Impressum</a>
+      <span class="dot">•</span>
+      <a class="btn" href="https://eslem-nur.github.io/official/legal/datenschutz.html">Datenschutz</a>
+    </p>
+
+    <p class="legal-note" data-i18n="f_note">™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" data-i18n-aria="aria_top" aria-label="Yukarı çık">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+/* ═════════════ ÇEVİRİLER ═════════════ */
+const I18N = {
+  tr: {
+    doc_title:"Hizmetler • Ilm & Code",
+    nav_home:"Ana Sayfa", nav_services:"Hizmetler", nav_shop:"Shop", nav_contact:"İletişim", nav_portal:"Panele Gir",
+    crumb_home:"Ana Sayfa",
+    hero_title:"Hizmetlerim",
+    hero_sub:"Sunduğum hizmetlerin genel görünümü. Her hizmetin kendi detay sayfası vardır — içerik, örnekler ve iletişim bilgileri orada yer alır.",
+    sec_active_tag:"Hizmetler",
+    sec_active_title:"Aktif Hizmetler",
+    sec_active_desc:"Şu anda sunduğum hizmetler. Zamanla yeni hizmetler eklenecek.",
+    c1_title:"Özet Ders Notları (Flipbook)",
+    c1_desc:"Tefsir, Tecvid ve Arapça derslerimden derlediğim özet notlar — Heyzine üzerinden gerçek bir kitap gibi sayfa çevirerek okuyabileceğin Flipbook formatında, ücretsiz ve herkese açık şekilde sunuluyor.",
+    b_tefsir:"Tefsir", b_tecvid:"Tecvid", b_arapca:"Arapça", b_flipbook:"Flipbook",
+    btn_detail:"Detayları Gör", btn_read:"Hemen Oku",
+    sec_soon_title:"Yakında",
+    sec_soon_desc:"Üzerinde çalıştığım veya planladığım hizmetler. Hazır olduklarında burada aktif olacaklar.",
+    soon_badge:"Yakında", soon_status:"Hazırlanıyor",
+    s1_t:"Logo & Marka Kimliği", s1_d:"Basit logo tasarımı, renk paleti ve tipografi seti. Web sitesiyle uyumlu görsel kimlik.",
+    s2_t:"Dijital Şablon Tasarımı", s2_d:"GoodNotes defterleri, PDF planlayıcılar ve not şablonları — sizin markanıza özel.",
+    s3_t:"Bakım & Güncelleme Desteği", s3_d:"Mevcut sitenizin içerik güncellemesi, hata düzeltmesi ve küçük iyileştirmeleri.",
+    s4_t:"Web Tasarım & Frontend Geliştirme", s4_d:"Kurumsal siteler, portfolyolar, kişisel websiteleri ve JavaScript tabanlı web uygulamaları. Hazır şablon değil — tamamen isteğinize göre, sıfırdan yazılmış, mobil uyumlu ve çok dilli siteler.",
+    cta_title:"Aradığınız hizmeti bulamadınız mı?",
+    cta_text:"Aklınızda farklı bir proje varsa yazın — kapsamı birlikte değerlendirelim.",
+    cta_contact:"İletişime Geç", cta_projects:"Projelerime Bak",
+    f_quote:"Rabbim, ilmimizi arttır.",
+    f_back:"Ana Sayfaya Dön",
+    f_rights:"Tüm hakları saklıdır.",
+    f_brands:"Markalar:",
+    f_note:"™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya",
+    aria_lang:"Dili değiştir", aria_theme:"Temayı değiştir", aria_menu:"Menüyü aç", aria_top:"Yukarı çık"
+  },
+
+  en: {
+    doc_title:"Services • Ilm & Code",
+    nav_home:"Home", nav_services:"Services", nav_shop:"Shop", nav_contact:"Contact", nav_portal:"Go to Panel",
+    crumb_home:"Home",
+    hero_title:"My Services",
+    hero_sub:"An overview of the services I offer. Each service has its own detail page — content, samples and contact information live there.",
+    sec_active_tag:"Services",
+    sec_active_title:"Active Services",
+    sec_active_desc:"The services I currently offer. New ones will be added over time.",
+    c1_title:"Study Notes Summary (Flipbook)",
+    c1_desc:"Summary notes compiled from my Tafsir, Tajwid and Arabic lessons — available free and open to everyone in Flipbook format, so you can turn pages like a real book via Heyzine.",
+    b_tefsir:"Tafsir", b_tecvid:"Tajwid", b_arapca:"Arabic", b_flipbook:"Flipbook",
+    btn_detail:"View Details", btn_read:"Read Now",
+    sec_soon_title:"Coming Soon",
+    sec_soon_desc:"Services I'm working on or planning. They will become active here once ready.",
+    soon_badge:"Coming Soon", soon_status:"In Progress",
+    s1_t:"Logo & Brand Identity", s1_d:"Simple logo design, colour palette and typography set. A visual identity that matches your website.",
+    s2_t:"Digital Template Design", s2_d:"GoodNotes notebooks, PDF planners and note templates — tailored to your brand.",
+    s3_t:"Maintenance & Update Support", s3_d:"Content updates, bug fixes and small improvements for your existing site.",
+    s4_t:"Web Design & Frontend Development", s4_d:"Corporate sites, portfolios, personal websites and JavaScript-based web apps. No ready-made templates — written from scratch, mobile-friendly and multilingual.",
+    cta_title:"Couldn't find the service you were looking for?",
+    cta_text:"If you have a different project in mind, write to me — we'll scope it together.",
+    cta_contact:"Get in Touch", cta_projects:"See My Projects",
+    f_quote:"My Lord, increase our knowledge.",
+    f_back:"Back to Home",
+    f_rights:"All rights reserved.",
+    f_brands:"Brands:",
+    f_note:"™ indicates an unregistered trademark. Personal brand project • Germany",
+    aria_lang:"Change language", aria_theme:"Toggle theme", aria_menu:"Open menu", aria_top:"Back to top"
+  },
+
+  de: {
+    doc_title:"Leistungen • Ilm & Code",
+    nav_home:"Startseite", nav_services:"Leistungen", nav_shop:"Shop", nav_contact:"Kontakt", nav_portal:"Zum Panel",
+    crumb_home:"Startseite",
+    hero_title:"Meine Leistungen",
+    hero_sub:"Ein Überblick über meine Leistungen. Jede Leistung hat eine eigene Detailseite — Inhalte, Beispiele und Kontaktdaten finden Sie dort.",
+    sec_active_tag:"Leistungen",
+    sec_active_title:"Aktive Leistungen",
+    sec_active_desc:"Meine derzeitigen Leistungen. Neue kommen mit der Zeit hinzu.",
+    c1_title:"Zusammenfassungen des Unterrichts (Flipbook)",
+    c1_desc:"Kurznotizen aus meinen Tafsir-, Tajwid- und Arabisch-Stunden — kostenlos und für alle offen im Flipbook-Format, mit dem du bei Heyzine wie in einem echten Buch blättern kannst.",
+    b_tefsir:"Tafsir", b_tecvid:"Tajwid", b_arapca:"Arabisch", b_flipbook:"Flipbook",
+    btn_detail:"Details ansehen", btn_read:"Jetzt lesen",
+    sec_soon_title:"Bald",
+    sec_soon_desc:"Leistungen, an denen ich arbeite oder die ich plane. Sobald sie fertig sind, werden sie hier aktiv.",
+    soon_badge:"Bald", soon_status:"In Arbeit",
+    s1_t:"Logo & Markenidentität", s1_d:"Einfaches Logo-Design, Farbpalette und Typografie-Set. Eine visuelle Identität, die zur Website passt.",
+    s2_t:"Digitales Template-Design", s2_d:"GoodNotes-Notizbücher, PDF-Planer und Notizvorlagen — individuell für deine Marke.",
+    s3_t:"Pflege & Update-Support", s3_d:"Inhaltsupdates, Fehlerbehebung und kleine Verbesserungen an deiner bestehenden Website.",
+    s4_t:"Webdesign & Frontend-Entwicklung", s4_d:"Unternehmensseiten, Portfolios, persönliche Websites und JavaScript-basierte Web-Apps. Keine fertigen Vorlagen — von Grund auf geschrieben, mobilfreundlich und mehrsprachig.",
+    cta_title:"Deine gewünschte Leistung nicht gefunden?",
+    cta_text:"Wenn du ein anderes Projekt im Kopf hast, schreib mir — wir besprechen den Umfang gemeinsam.",
+    cta_contact:"Kontakt aufnehmen", cta_projects:"Meine Projekte",
+    f_quote:"Mein Herr, vermehre unser Wissen.",
+    f_back:"Zurück zur Startseite",
+    f_rights:"Alle Rechte vorbehalten.",
+    f_brands:"Marken:",
+    f_note:"™ steht für eine nicht eingetragene Marke. Persönliches Markenprojekt • Deutschland",
+    aria_lang:"Sprache ändern", aria_theme:"Design wechseln", aria_menu:"Menü öffnen", aria_top:"Nach oben"
+  },
+
+  fr: {
+    doc_title:"Services • Ilm & Code",
+    nav_home:"Accueil", nav_services:"Services", nav_shop:"Boutique", nav_contact:"Contact", nav_portal:"Aller au portail",
+    crumb_home:"Accueil",
+    hero_title:"Mes services",
+    hero_sub:"Un aperçu des services que je propose. Chaque service a sa propre page de détails — contenu, exemples et coordonnées s'y trouvent.",
+    sec_active_tag:"Services",
+    sec_active_title:"Services actifs",
+    sec_active_desc:"Les services que je propose actuellement. De nouveaux seront ajoutés avec le temps.",
+    c1_title:"Résumés de cours (Flipbook)",
+    c1_desc:"Notes synthétiques tirées de mes cours de Tafsir, Tajwid et arabe — disponibles gratuitement et ouvertes à tous au format Flipbook, avec lequel vous tournez les pages comme un vrai livre via Heyzine.",
+    b_tefsir:"Tafsir", b_tecvid:"Tajwid", b_arapca:"Arabe", b_flipbook:"Flipbook",
+    btn_detail:"Voir les détails", btn_read:"Lire maintenant",
+    sec_soon_title:"Bientôt",
+    sec_soon_desc:"Services en cours de préparation ou prévus. Ils deviendront actifs ici dès qu'ils seront prêts.",
+    soon_badge:"Bientôt", soon_status:"En préparation",
+    s1_t:"Logo & identité de marque", s1_d:"Création de logo simple, palette de couleurs et ensemble typographique. Une identité visuelle cohérente avec votre site.",
+    s2_t:"Design de modèles numériques", s2_d:"Cahiers GoodNotes, planners PDF et modèles de notes — adaptés à votre marque.",
+    s3_t:"Maintenance & mises à jour", s3_d:"Mise à jour de contenu, correction de bugs et petites améliorations pour votre site existant.",
+    s4_t:"Design web & développement frontend", s4_d:"Sites d'entreprise, portfolios, sites personnels et applications web en JavaScript. Pas de modèle prêt à l'emploi — écrit de zéro, adapté au mobile et multilingue.",
+    cta_title:"Vous n'avez pas trouvé le service recherché ?",
+    cta_text:"Si vous avez un autre projet en tête, écrivez-moi — nous en évaluerons la portée ensemble.",
+    cta_contact:"Me contacter", cta_projects:"Voir mes projets",
+    f_quote:"Seigneur, augmente notre savoir.",
+    f_back:"Retour à l'accueil",
+    f_rights:"Tous droits réservés.",
+    f_brands:"Marques :",
+    f_note:"™ désigne une marque non déposée. Projet de marque personnel • Allemagne",
+    aria_lang:"Changer de langue", aria_theme:"Changer de thème", aria_menu:"Ouvrir le menu", aria_top:"Retour en haut"
+  },
+
+  ar: {
+    doc_title:"الخدمات • Ilm & Code",
+    nav_home:"الرئيسية", nav_services:"الخدمات", nav_shop:"المتجر", nav_contact:"تواصل", nav_portal:"الدخول إلى البوابة",
+    crumb_home:"الرئيسية",
+    hero_title:"خدماتي",
+    hero_sub:"نظرة عامة على الخدمات التي أقدّمها. لكل خدمة صفحة تفاصيل خاصة بها — المحتوى والأمثلة ومعلومات التواصل تجدها هناك.",
+    sec_active_tag:"الخدمات",
+    sec_active_title:"الخدمات المتاحة",
+    sec_active_desc:"الخدمات التي أقدّمها حاليًا. ستُضاف خدمات جديدة مع الوقت.",
+    c1_title:"ملخصات الدروس (Flipbook)",
+    c1_desc:"ملخصات جمعتُها من دروس التفسير والتجويد واللغة العربية — متاحة مجانًا وللجميع بصيغة Flipbook تُقرأ بتقليب الصفحات ككتاب حقيقي عبر Heyzine.",
+    b_tefsir:"التفسير", b_tecvid:"التجويد", b_arapca:"اللغة العربية", b_flipbook:"Flipbook",
+    btn_detail:"عرض التفاصيل", btn_read:"اقرأ الآن",
+    sec_soon_title:"قريبًا",
+    sec_soon_desc:"خدمات أعمل عليها أو أخطّط لها. ستظهر هنا عند جاهزيتها.",
+    soon_badge:"قريبًا", soon_status:"قيد التحضير",
+    s1_t:"الشعار والهوية البصرية", s1_d:"تصميم شعار بسيط، لوحة ألوان ومجموعة خطوط. هوية بصرية متناسقة مع الموقع.",
+    s2_t:"تصميم القوالب الرقمية", s2_d:"دفاتر GoodNotes ومخطّطات PDF وقوالب ملاحظات — خاصة بعلامتك.",
+    s3_t:"دعم الصيانة والتحديث", s3_d:"تحديث محتوى الموقع الحالي، إصلاح الأخطاء وتحسينات صغيرة.",
+    s4_t:"تصميم الويب وتطوير الواجهة", s4_d:"مواقع للشركات، ملفات أعمال، مواقع شخصية وتطبيقات ويب بجافاسكربت. ليست قوالب جاهزة — مكتوبة من الصفر، متوافقة مع الجوال ومتعددة اللغات.",
+    cta_title:"لم تجد الخدمة التي تبحث عنها؟",
+    cta_text:"إن كان لديك مشروع مختلف في ذهنك فاكتب لي — نناقش النطاق معًا.",
+    cta_contact:"تواصل معي", cta_projects:"تصفّح أعمالي",
+    f_quote:"ربِّ زدنا علمًا.",
+    f_back:"العودة إلى الصفحة الرئيسية",
+    f_rights:"جميع الحقوق محفوظة.",
+    f_brands:"العلامات:",
+    f_note:"™ تعني علامة تجارية غير مسجّلة. مشروع علامة شخصية • ألمانيا",
+    aria_lang:"تغيير اللغة", aria_theme:"تبديل المظهر", aria_menu:"فتح القائمة", aria_top:"العودة إلى الأعلى"
+  }
+};
+
+/* ═════════════ TEMA ═════════════ */
+const root = document.documentElement;
+const themeIcon = document.getElementById('themeIcon');
+
+function applyTheme(mode){
+  root.setAttribute('data-theme', mode);
+  if (themeIcon) themeIcon.className = mode === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('theme', mode); } catch (e) {}
+}
+applyTheme(root.getAttribute('data-theme') || 'light');
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ═════════════ DİL ═════════════ */
+const langBtn  = document.getElementById('langBtn');
+const langMenu = document.getElementById('langMenu');
+
+function setLang(lang){
+  const dict = I18N[lang] || I18N.tr;
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (dict[key] != null) {
+      el.setAttribute('aria-label', dict[key]);
+      if (el.hasAttribute('title')) el.setAttribute('title', dict[key]);
+    }
+  });
+
+  if (dict.doc_title) document.title = dict.doc_title;
+
+  langMenu.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.setlang === lang);
+  });
+
+  try { localStorage.setItem('portalLang', lang); } catch (e) {}
+}
+
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = langMenu.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+langMenu.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-setlang]');
+  if (!btn) return;
+  setLang(btn.dataset.setlang);
+  langMenu.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+});
+document.addEventListener('click', (e) => {
+  if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) {
+    langMenu.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ═════════════ MOBİL MENÜ ═════════════ */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+});
+navLinks.addEventListener('click', (e) => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+  }
+});
+
+/* ═════════════ HEADER GÖLGE + YUKARI ÇIK ═════════════ */
+const headerEl = document.getElementById('siteHeader');
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  headerEl.classList.toggle('scrolled', y > 10);
+  toTop.classList.toggle('show', y > 420);
+}, { passive:true });
+toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* ═════════════ YIL ═════════════ */
+document.getElementById('current-year').textContent = new Date().getFullYear();
+
+/* ═════════════ BAŞLAT ═════════════ */
+(function init(){
+  let saved = 'tr';
+  try { saved = localStorage.getItem('portalLang') || 'tr'; } catch (e) {}
+  setLang(I18N[saved] ? saved : 'tr');
+})();
+</script>
+</body>
+</html>
