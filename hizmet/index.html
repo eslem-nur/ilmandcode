@@ -216,6 +216,43 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 .foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:16px;font-size:.8rem;color:var(--muted)}
 .foot-quote{font-family:var(--serif);color:var(--primary);font-size:.95rem}
 
+/* ───────── İLETİŞİM FORMLARI ───────── */
+.tab-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab-btn{padding:10px 20px;border-radius:30px;border:2px solid var(--border);background:var(--card);color:var(--text2);font-family:var(--sans);font-size:.88rem;font-weight:700;cursor:pointer;transition:all var(--t)}
+.tab-btn i{margin-inline-end:7px}
+.tab-btn:hover{border-color:var(--primary-light);color:var(--primary)}
+.tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.contact-form-group{display:none}
+.contact-form-group.active{display:block;animation:fade .25s ease}
+
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,4vw,34px)}
+.form-grid{display:grid;gap:0 16px;grid-template-columns:1fr 1fr}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.86rem;font-weight:700;color:var(--text2);margin-bottom:7px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 14px;background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--sans);font-size:.95rem;transition:border-color var(--t),background var(--t)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--primary)}
+.form-group textarea{resize:vertical;min-height:120px}
+.contact-form fieldset{border:1px dashed var(--border);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.contact-form legend{font-size:.86rem;font-weight:700;color:var(--text2);padding:0 8px}
+.choice{display:inline-flex;align-items:center;gap:8px;margin:6px 18px 6px 0;font-size:.9rem;cursor:pointer}
+.choice input{accent-color:var(--primary)}
+
+.feedback-section{background:var(--note);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:18px}
+.feedback-section h3{font-family:var(--serif);font-size:1rem;margin:0 0 10px;color:var(--primary)}
+[dir="rtl"] .feedback-section h3{font-family:'Scheherazade New',var(--serif)}
+.star-rating{display:flex;gap:8px;font-size:1.55rem;line-height:1}
+.star{color:var(--muted);cursor:pointer;transition:color var(--t),transform var(--t);user-select:none}
+.star:hover{transform:scale(1.15)}
+.star.filled{color:var(--primary)}
+.rating-text{font-size:.84rem;color:var(--text2);margin:8px 0 0}
+
+.form-feedback{border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:.9rem;font-weight:600}
+.form-feedback.ok{background:var(--note);color:var(--primary);border:1px solid var(--primary-light)}
+.form-feedback.err{background:#FDECEC;color:#B0413E;border:1px solid #E8B4B0}
+[data-theme="dark"] .form-feedback.err{background:#2A1618;color:#E0A4AC;border-color:#5A3038}
+  
+
 /* ───────── YUKARI ÇIK ───────── */
 .to-top{
   position:fixed; bottom:22px; inset-inline-end:22px; z-index:70;
@@ -254,6 +291,8 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
   .grid{grid-template-columns:1fr}
   .cta-actions .btn, .card-actions .btn{width:100%}
   .to-top{width:44px; height:44px; bottom:16px; inset-inline-end:16px}
+  .form-grid{grid-template-columns:1fr}
+  .cta-actions .btn,.contact-form .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none !important; transition:none !important}
@@ -395,6 +434,128 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 
     </div>
 
+        <!-- ───────── İLETİŞİM FORMLARI ───────── -->
+    <h2 class="section-title section-desc-gap" data-i18n="form_section_title">İletişim</h2>
+    <p class="section-description" data-i18n="form_section_desc">Bir sorunuz mu var? Aşağıdaki formlardan size uygun olanı seçebilirsiniz.</p>
+
+    <div class="tab-controls">
+      <button class="tab-btn contact-tab-btn active" data-form="iletisim" aria-selected="true">
+        <i class="fas fa-envelope"></i><span data-i18n="tab_contact">İletişim Formu</span>
+      </button>
+      <button class="tab-btn contact-tab-btn" data-form="oneri" aria-selected="false">
+        <i class="fas fa-comment-dots"></i><span data-i18n="tab_survey">Görüş &amp; Öneri</span>
+      </button>
+    </div>
+
+    <!-- İLETİŞİM FORMU -->
+    <div id="group-iletisim" class="contact-form-group active">
+      <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="d0e701bb-d62f-4f73-b9eb-ae260cb02a14">
+        <input type="hidden" name="subject" value="Ilm & Code • Hizmetler sayfası mesajı">
+        <input type="hidden" name="from_name" value="Ilm &amp; Code Web Sitesi">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contactName" data-i18n="lb_name">Adınız *</label>
+            <input type="text" id="contactName" name="name" data-i18n-ph="ph_name" placeholder="Adınız Soyadınız" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail" data-i18n="lb_email">E-posta *</label>
+            <input type="email" id="contactEmail" name="email" data-i18n-ph="ph_email" placeholder="ornek@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactSubject" data-i18n="lb_subject">Konu *</label>
+          <input type="text" id="contactSubject" name="user_subject" data-i18n-ph="ph_subject" placeholder="Mesajınızın konusu" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage" data-i18n="lb_message">Mesajınız *</label>
+          <textarea id="contactMessage" name="message" data-i18n-ph="ph_message" placeholder="Mesajınızı buraya yazın..." rows="6" required></textarea>
+        </div>
+
+        <div class="feedback-section">
+          <h3 data-i18n="fb_title">Web Sitemi Değerlendir</h3>
+          <div class="star-rating" id="starRating" role="radiogroup" aria-label="Site değerlendirmesi">
+            <span class="star" data-value="1" role="radio" tabindex="0" aria-label="1">★</span>
+            <span class="star" data-value="2" role="radio" tabindex="0" aria-label="2">★</span>
+            <span class="star" data-value="3" role="radio" tabindex="0" aria-label="3">★</span>
+            <span class="star" data-value="4" role="radio" tabindex="0" aria-label="4">★</span>
+            <span class="star" data-value="5" role="radio" tabindex="0" aria-label="5">★</span>
+          </div>
+          <p class="rating-text" id="ratingText" data-i18n="rating_none">Henüz değerlendirmediniz</p>
+          <input type="hidden" name="rating" id="ratingValue" value="0">
+        </div>
+
+        <div id="formFeedback" class="form-feedback" style="display:none"></div>
+        <button type="submit" class="btn btn-solid" data-i18n="btn_send">Gönder</button>
+      </form>
+    </div>
+
+    <!-- GÖRÜŞ & ÖNERİ FORMU -->
+    <div id="group-oneri" class="contact-form-group">
+      <form id="surveyForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="89cd6b30-1faa-4403-9ec4-e698874407d3">
+        <input type="hidden" name="subject" value="Ilm & Code • Görüş & Öneri mesajı">
+        <input type="hidden" name="from_name" value="Ilm &amp; Code Web Sitesi">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="surveyName" data-i18n="sv_lb_name">Adınız</label>
+            <input type="text" id="surveyName" name="name" data-i18n-ph="ph_name" placeholder="Adınız Soyadınız" required>
+          </div>
+          <div class="form-group">
+            <label for="surveyEmail" data-i18n="sv_lb_email">E-posta</label>
+            <input type="email" id="surveyEmail" name="email" data-i18n-ph="ph_email" placeholder="ornek@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="surveyAge" data-i18n="sv_lb_age">Yaşınız (isteğe bağlı)</label>
+          <input type="number" id="surveyAge" name="age" data-i18n-ph="ph_age" placeholder="Yaş" min="10" max="99">
+        </div>
+
+        <div class="form-group">
+          <label for="surveyRole" data-i18n="sv_lb_role">Sizi en iyi tanımlayan nedir?</label>
+          <select id="surveyRole" name="role">
+            <option value="" data-i18n="sv_role_pick">Seçiniz</option>
+            <option value="ilim-talebesi" data-i18n="sv_role1">İlim Talebesi</option>
+            <option value="ogrenci" data-i18n="sv_role2">Öğrenci</option>
+            <option value="calisan" data-i18n="sv_role3">Tam Zamanlı Çalışan</option>
+            <option value="veli" data-i18n="sv_role4">Veli</option>
+            <option value="diger" data-i18n="sv_role5">Diğer</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend data-i18n="sv_reco_legend">Siteyi bir yakınınıza tavsiye eder misiniz?</legend>
+          <label class="choice"><input type="radio" name="recommend" value="kesinlikle" checked><span data-i18n="sv_reco1">Kesinlikle</span></label>
+          <label class="choice"><input type="radio" name="recommend" value="belki"><span data-i18n="sv_reco2">Belki</span></label>
+          <label class="choice"><input type="radio" name="recommend" value="emin-degilim"><span data-i18n="sv_reco3">Emin değilim</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend data-i18n="sv_imp_legend">Neyi geliştirmemi istersiniz? (Birden fazla seçebilirsiniz)</legend>
+          <label class="choice"><input type="checkbox" name="improve" value="dijital-notlar"><span data-i18n="sv_imp1">Dijital Notlar</span></label>
+          <label class="choice"><input type="checkbox" name="improve" value="web-uygulamalari"><span data-i18n="sv_imp2">Web Uygulamaları</span></label>
+          <label class="choice"><input type="checkbox" name="improve" value="shop"><span data-i18n="sv_imp3">Shop Ürünleri</span></label>
+          <label class="choice"><input type="checkbox" name="improve" value="tasarim"><span data-i18n="sv_imp4">Tasarım ve Okunabilirlik</span></label>
+          <label class="choice"><input type="checkbox" name="improve" value="icerik"><span data-i18n="sv_imp5">Yeni İçerik</span></label>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="surveyComments" data-i18n="sv_lb_comments">Yorum ve önerileriniz</label>
+          <textarea id="surveyComments" name="comments" data-i18n-ph="ph_comments" placeholder="Düşüncelerinizi buraya yazabilirsiniz..." rows="6"></textarea>
+        </div>
+
+        <div id="surveyFeedback" class="form-feedback" style="display:none"></div>
+        <button type="submit" class="btn btn-solid" data-i18n="btn_send">Gönder</button>
+      </form>
+    </div>
+    
     <!-- ───────── SAYFA SONU ÇAĞRI ───────── -->
     <div class="page-cta">
       <h3 data-i18n="cta_title">Aradığınız hizmeti bulamadınız mı?</h3>
@@ -483,6 +644,19 @@ const I18N = {
     f_rights:"Tüm hakları saklıdır.",
     f_brands:"Markalar:",
     f_note:"™ tescilsiz ticari marka anlamına gelir. Kişisel marka projesi • Almanya", foot_tagline:"İlim ve kodun buluştuğu yer", foot_portal:"Panel",
+    form_section_title:"İletişim", form_section_desc:"Bir sorunuz mu var? Aşağıdaki formlardan size uygun olanı seçebilirsiniz.",
+tab_contact:"İletişim Formu", tab_survey:"Görüş & Öneri",
+lb_name:"Adınız *", lb_email:"E-posta *", lb_subject:"Konu *", lb_message:"Mesajınız *",
+ph_name:"Adınız Soyadınız", ph_email:"ornek@email.com", ph_subject:"Mesajınızın konusu", ph_message:"Mesajınızı buraya yazın...",
+fb_title:"Web Sitemi Değerlendir", rating_none:"Henüz değerlendirmediniz", btn_send:"Gönder",
+sv_lb_name:"Adınız", sv_lb_email:"E-posta", sv_lb_age:"Yaşınız (isteğe bağlı)", ph_age:"Yaş",
+sv_lb_role:"Sizi en iyi tanımlayan nedir?", sv_role_pick:"Seçiniz",
+sv_role1:"İlim Talebesi", sv_role2:"Öğrenci", sv_role3:"Tam Zamanlı Çalışan", sv_role4:"Veli", sv_role5:"Diğer",
+sv_reco_legend:"Siteyi bir yakınınıza tavsiye eder misiniz?", sv_reco1:"Kesinlikle", sv_reco2:"Belki", sv_reco3:"Emin değilim",
+sv_imp_legend:"Neyi geliştirmemi istersiniz? (Birden fazla seçebilirsiniz)", sv_imp1:"Dijital Notlar", sv_imp2:"Web Uygulamaları", sv_imp3:"Shop Ürünleri", sv_imp4:"Tasarım ve Okunabilirlik", sv_imp5:"Yeni İçerik",
+sv_lb_comments:"Yorum ve önerileriniz", ph_comments:"Düşüncelerinizi buraya yazabilirsiniz...",
+msg_ok:"Mesajınız iletildi. Teşekkürler!", msg_err:"Gönderim başarısız oldu. Lütfen tekrar deneyin.",
+r1:"Beğenmedim", r2:"Yeterli değil", r3:"İdare eder", r4:"Beğendim", r5:"Harika!",
     aria_lang:"Dili değiştir", aria_theme:"Temayı değiştir", aria_menu:"Menüyü aç", aria_top:"Yukarı çık"
   },
 
@@ -514,6 +688,19 @@ const I18N = {
     f_rights:"All rights reserved.",
     f_brands:"Brands:",
     f_note:"™ indicates an unregistered trademark. Personal brand project • Germany", foot_tagline:"Where ilm and code meet", foot_portal:"Panel",
+    form_section_title:"Contact", form_section_desc:"Do you have a question? Pick the form that suits you below.",
+tab_contact:"Contact Form", tab_survey:"Feedback & Suggestions",
+lb_name:"Your name *", lb_email:"E-mail *", lb_subject:"Subject *", lb_message:"Your message *",
+ph_name:"Full name", ph_email:"example@email.com", ph_subject:"Subject of your message", ph_message:"Write your message here...",
+fb_title:"Rate this website", rating_none:"Not rated yet", btn_send:"Send",
+sv_lb_name:"Your name", sv_lb_email:"E-mail", sv_lb_age:"Your age (optional)", ph_age:"Age",
+sv_lb_role:"What describes you best?", sv_role_pick:"Select",
+sv_role1:"Student of Islamic studies", sv_role2:"Student", sv_role3:"Full-time employee", sv_role4:"Parent", sv_role5:"Other",
+sv_reco_legend:"Would you recommend this site to someone close to you?", sv_reco1:"Definitely", sv_reco2:"Maybe", sv_reco3:"Not sure",
+sv_imp_legend:"What would you like me to improve? (multiple choices allowed)", sv_imp1:"Digital notes", sv_imp2:"Web apps", sv_imp3:"Shop products", sv_imp4:"Design & readability", sv_imp5:"New content",
+sv_lb_comments:"Your comments and suggestions", ph_comments:"You can write your thoughts here...",
+msg_ok:"Your message has been sent. Thank you!", msg_err:"Sending failed. Please try again.",
+r1:"Disliked", r2:"Not good enough", r3:"Fair", r4:"Liked", r5:"Excellent!",
     aria_lang:"Change language", aria_theme:"Toggle theme", aria_menu:"Open menu", aria_top:"Back to top"
   },
 
@@ -545,6 +732,19 @@ const I18N = {
     f_rights:"Alle Rechte vorbehalten.",
     f_brands:"Marken:",
     f_note:"™ steht für eine nicht eingetragene Marke. Persönliches Markenprojekt • Deutschland", foot_tagline:"Wo Ilm und Code sich treffen", foot_portal:"Panel",
+    form_section_title:"Kontakt", form_section_desc:"Du hast eine Frage? Wähle unten das passende Formular.",
+tab_contact:"Kontaktformular", tab_survey:"Feedback & Vorschläge",
+lb_name:"Dein Name *", lb_email:"E-Mail *", lb_subject:"Betreff *", lb_message:"Deine Nachricht *",
+ph_name:"Vor- und Nachname", ph_email:"beispiel@email.com", ph_subject:"Betreff deiner Nachricht", ph_message:"Schreibe hier deine Nachricht...",
+fb_title:"Bewerte diese Website", rating_none:"Noch nicht bewertet", btn_send:"Senden",
+sv_lb_name:"Dein Name", sv_lb_email:"E-Mail", sv_lb_age:"Dein Alter (optional)", ph_age:"Alter",
+sv_lb_role:"Was beschreibt dich am besten?", sv_role_pick:"Auswählen",
+sv_role1:"Studierende(r) der Islamwissenschaft", sv_role2:"Schüler(in) / Student(in)", sv_role3:"Berufstätig", sv_role4:"Elternteil", sv_role5:"Andere",
+sv_reco_legend:"Würdest du diese Seite einem nahen Menschen empfehlen?", sv_reco1:"Auf jeden Fall", sv_reco2:"Vielleicht", sv_reco3:"Nicht sicher",
+sv_imp_legend:"Was soll ich verbessern? (Mehrfachauswahl möglich)", sv_imp1:"Digitale Notizen", sv_imp2:"Web-Apps", sv_imp3:"Shop-Produkte", sv_imp4:"Design & Lesbarkeit", sv_imp5:"Neue Inhalte",
+sv_lb_comments:"Kommentare und Vorschläge", ph_comments:"Du kannst deine Gedanken hier schreiben...",
+msg_ok:"Deine Nachricht wurde gesendet. Danke!", msg_err:"Senden fehlgeschlagen. Bitte versuche es erneut.",
+r1:"Gefiel mir nicht", r2:"Nicht gut genug", r3:"Geht so", r4:"Gefiel mir", r5:"Ausgezeichnet!",
     aria_lang:"Sprache ändern", aria_theme:"Design wechseln", aria_menu:"Menü öffnen", aria_top:"Nach oben"
   },
 
@@ -576,6 +776,19 @@ const I18N = {
     f_rights:"Tous droits réservés.",
     f_brands:"Marques :",
     f_note:"™ désigne une marque non déposée. Projet de marque personnel • Allemagne", foot_tagline:"Où l'ilm et le code se rencontrent", foot_portal:"Panel",
+    form_section_title:"Contact", form_section_desc:"Une question ? Choisissez ci-dessous le formulaire qui vous convient.",
+tab_contact:"Formulaire de contact", tab_survey:"Avis & suggestions",
+lb_name:"Votre nom *", lb_email:"E-mail *", lb_subject:"Objet *", lb_message:"Votre message *",
+ph_name:"Nom et prénom", ph_email:"exemple@email.com", ph_subject:"Objet de votre message", ph_message:"Écrivez votre message ici...",
+fb_title:"Évaluez ce site", rating_none:"Pas encore évalué", btn_send:"Envoyer",
+sv_lb_name:"Votre nom", sv_lb_email:"E-mail", sv_lb_age:"Votre âge (facultatif)", ph_age:"Âge",
+sv_lb_role:"Qu'est-ce qui vous décrit le mieux ?", sv_role_pick:"Choisir",
+sv_role1:"Étudiant(e) en sciences islamiques", sv_role2:"Étudiant(e)", sv_role3:"Salarié(e) à plein temps", sv_role4:"Parent", sv_role5:"Autre",
+sv_reco_legend:"Recommanderiez-vous ce site à un proche ?", sv_reco1:"Certainement", sv_reco2:"Peut-être", sv_reco3:"Pas sûr(e)",
+sv_imp_legend:"Que souhaitez-vous que j'améliore ? (choix multiples possibles)", sv_imp1:"Notes numériques", sv_imp2:"Applications web", sv_imp3:"Produits de la boutique", sv_imp4:"Design & lisibilité", sv_imp5:"Nouveau contenu",
+sv_lb_comments:"Commentaires et suggestions", ph_comments:"Vous pouvez écrire vos impressions ici...",
+msg_ok:"Votre message a été envoyé. Merci !", msg_err:"Échec de l'envoi. Veuillez réessayer.",
+r1:"Je n'ai pas aimé", r2:"Insuffisant", r3:"Correct", r4:"J'ai aimé", r5:"Excellent !",
     aria_lang:"Changer de langue", aria_theme:"Changer de thème", aria_menu:"Ouvrir le menu", aria_top:"Retour en haut"
   },
 
@@ -607,9 +820,24 @@ const I18N = {
     f_rights:"جميع الحقوق محفوظة.",
     f_brands:"العلامات:",
     f_note:"™ تعني علامة تجارية غير مسجّلة. مشروع علامة شخصية • ألمانيا", foot_tagline:"حيث يلتقي العلم والبرمجة", foot_portal:"اللوحة",
+    form_section_title:"تواصل", form_section_desc:"لديك سؤال؟ اختر النموذج المناسب لك أدناه.",
+tab_contact:"نموذج التواصل", tab_survey:"الآراء والاقتراحات",
+lb_name:"اسمك *", lb_email:"البريد الإلكتروني *", lb_subject:"الموضوع *", lb_message:"رسالتك *",
+ph_name:"الاسم الكامل", ph_email:"example@email.com", ph_subject:"موضوع رسالتك", ph_message:"اكتب رسالتك هنا...",
+fb_title:"قيّم هذا الموقع", rating_none:"لم تقيّم بعد", btn_send:"إرسال",
+sv_lb_name:"اسمك", sv_lb_email:"البريد الإلكتروني", sv_lb_age:"عمرك (اختياري)", ph_age:"العمر",
+sv_lb_role:"ما الذي يصفك على أفضل وجه؟", sv_role_pick:"اختر",
+sv_role1:"طالب علوم شرعية", sv_role2:"طالب", sv_role3:"موظف بدوام كامل", sv_role4:"ولي أمر", sv_role5:"أخرى",
+sv_reco_legend:"هل توصي بهذا الموقع لشخص مقرب منك؟", sv_reco1:"بالتأكيد", sv_reco2:"ربما", sv_reco3:"غير متأكد",
+sv_imp_legend:"ما الذي تريد مني تحسينه؟ (يمكن اختيار أكثر من خيار)", sv_imp1:"الملاحظات الرقمية", sv_imp2:"تطبيقات الويب", sv_imp3:"منتجات المتجر", sv_imp4:"التصميم وسهولة القراءة", sv_imp5:"محتوى جديد",
+sv_lb_comments:"تعليقاتك واقتراحاتك", ph_comments:"يمكنك كتابة أفكارك هنا...",
+msg_ok:"تم إرسال رسالتك. شكرًا لك!", msg_err:"فشل الإرسال. حاول مرة أخرى.",
+r1:"لم يعجبني", r2:"غير كافٍ", r3:"مقبول", r4:"أعجبني", r5:"رائع!",
     aria_lang:"تغيير اللغة", aria_theme:"تبديل المظهر", aria_menu:"فتح القائمة", aria_top:"العودة إلى الأعلى"
   }
 };
+
+  let curLang = 'tr';
 
 /* ═════════════ TEMA ═════════════ */
 const root = document.documentElement;
@@ -631,6 +859,7 @@ const langBtn  = document.getElementById('langBtn');
 const langMenu = document.getElementById('langMenu');
 
 function setLang(lang){
+  curLang = lang;
   const dict = I18N[lang] || I18N.tr;
   root.setAttribute('lang', lang);
   root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
@@ -646,6 +875,10 @@ function setLang(lang){
       if (el.hasAttribute('title')) el.setAttribute('title', dict[key]);
     }
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (dict[key] != null) el.placeholder = dict[key];
+  });
 
   if (dict.doc_title) document.title = dict.doc_title;
 
@@ -654,6 +887,8 @@ function setLang(lang){
   });
 
   try { localStorage.setItem('portalLang', lang); } catch (e) {}
+
+  if (typeof updateRatingText === 'function') updateRatingText();
 }
 
 langBtn.addEventListener('click', (e) => {
@@ -704,6 +939,80 @@ toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth'
 /* ═════════════ YIL ═════════════ */
 document.getElementById('current-year').textContent = new Date().getFullYear();
 
+/* ═════════════ İLETİŞİM FORMLARI ═════════════ */
+
+/* 1) Sekme değiştirici */
+const ctBtns = document.querySelectorAll('.contact-tab-btn');
+ctBtns.forEach(btn => btn.addEventListener('click', () => {
+  ctBtns.forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+  });
+  document.querySelectorAll('.contact-form-group').forEach(g =>
+    g.classList.toggle('active', g.id === 'group-' + btn.dataset.form));
+}));
+
+/* 2) Yıldız değerlendirme */
+const stars = [...document.querySelectorAll('#starRating .star')];
+const ratingInput = document.getElementById('ratingValue');
+const ratingText = document.getElementById('ratingText');
+
+function paintStars(n){
+  stars.forEach((s, i) => s.classList.toggle('filled', i < n));
+}
+function updateRatingText(){
+  const v = +ratingInput.value, d = I18N[curLang] || I18N.tr;
+  ratingText.textContent = v ? (d['r' + v] || '') : d.rating_none;
+}
+
+stars.forEach(s => {
+  s.addEventListener('mouseenter', () => paintStars(+s.dataset.value));
+  s.addEventListener('mouseleave', () => paintStars(+ratingInput.value));
+  s.addEventListener('click', () => {
+    ratingInput.value = s.dataset.value;
+    paintStars(+s.dataset.value);
+    updateRatingText();
+  });
+  s.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); }
+  });
+});
+
+/* 3) Gönderim (Web3Forms) */
+async function sendForm(form, fbId){
+  const fb = document.getElementById(fbId);
+  const d = I18N[curLang] || I18N.tr;
+  fb.style.display = 'block';
+  fb.className = 'form-feedback';
+  fb.textContent = '...';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) throw new Error('http ' + res.status);
+    fb.className = 'form-feedback ok';
+    fb.textContent = d.msg_ok;
+    form.reset();
+    ratingInput.value = '0';
+    paintStars(0);
+    updateRatingText();
+  } catch (e) {
+    fb.className = 'form-feedback err';
+    fb.textContent = d.msg_err;
+  }
+}
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  sendForm(e.target, 'formFeedback');
+});
+document.getElementById('surveyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  sendForm(e.target, 'surveyFeedback');
+});
+  
 /* ═════════════ BAŞLAT ═════════════ */
 (function init(){
   let saved = 'tr';
