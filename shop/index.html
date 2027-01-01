@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop • Ilm &amp; Code — İlim ve Kod Buluşuyor</title>
-<meta name="description" content="Ilm &amp; Code Shop: dijital defterler, PDF şablonlar ve el yapımı hat çalışmaları. GoodNotes ve dijital not alma için özenle hazırlanmış ürünler.">
+<title>Shop • Ilm &amp; Code &amp; Eslem Nur Kalligrafie</title>
+<meta name="description" content="Ilm &amp; Code Shop: dijital defterler, PDF şablonlar ve Eslem Nur Kalligrafie'nin el yapımı hat çalışmaları.">
 <meta name="theme-color" content="#A06872">
 <link rel="canonical" href="https://eslem-nur.github.io/ilmandcode/shop/index.html">
 
@@ -212,6 +212,20 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 .foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:20px;font-size:.8rem;color:var(--muted)}
 .foot-quote{font-family:'Scheherazade New',var(--serif);color:var(--primary);font-size:1.05rem}
 
+/* ── Grup marka etiketi ── */
+.brand-tag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--primary);background:var(--note);border:1px solid var(--border);border-radius:20px;padding:6px 16px;margin-bottom:16px;line-height:1.4}
+.brand-tag i{font-size:.8rem;color:inherit}
+[dir="rtl"] .brand-tag{font-family:'Scheherazade New',var(--serif)}
+.brand-tag .tag-sep{color:var(--primary-light);font-weight:400}
+.brand-tag .tag-note{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+.brand-tag .tag-note i{font-size:.7rem;color:var(--primary)}
+
+/* ── Footer marka satırı ── */
+.foot-brands{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding-top:16px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.foot-brands .chip{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;color:var(--primary);transition:all var(--t)}
+.foot-brands .chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.foot-brands .sep{color:var(--primary-light)}
+
 @keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -295,6 +309,7 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 
     <!-- GRUP 1: PDF -->
     <div id="group-PDF" class="shop-group">
+      <div class="brand-tag"><i class="fa-solid fa-code"></i><span>Ilm &amp; Code</span></div>
       <div class="shop-slider">
         <button class="slider-nav prev" type="button" data-prev aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="slider-track" data-track>
@@ -427,9 +442,11 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
 
     <!-- GRUP 2: HAT -->
     <div id="group-Hat" class="shop-group hidden">
-      <div class="shop-info-box">
-        <i class="fa-solid fa-circle-info"></i>
-        <span data-i18n="hat_note">Sadece Almanya içinde siparişe açıktır.</span>
+      <div class="brand-tag">
+        <i class="fa-solid fa-pen-nib"></i>
+        <span>Eslem Nur Kalligrafie</span>
+        <span class="tag-sep">•</span>
+        <span class="tag-note"><i class="fa-solid fa-location-dot"></i><span data-i18n="hat_note">Sadece Almanya içinde siparişe açıktır.</span></span>
       </div>
       <div class="shop-slider">
         <button class="slider-nav prev" type="button" data-prev aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
@@ -552,6 +569,11 @@ footer.site{background:var(--card);border-top:1px solid var(--border);padding:38
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> Ilm &amp; Code | Eslem Nur Çetin</span>
       <span class="foot-quote" data-i18n="foot_quote">رَبِّ زِدْنَا عِلْمًا</span>
+    <p class="foot-brands">
+      <span class="chip">Ilm &amp; Code™</span>
+      <span class="sep">•</span>
+      <span class="chip">Eslem Nur Kalligrafie™</span>
+    </p>
     </div>
   </div>
 </footer>
@@ -571,7 +593,7 @@ var cur = 'tr';
 
 var I18N = {
 tr:{
-  docTitle:"Shop • Ilm & Code — İlim ve Kod Buluşuyor",
+  docTitle:"Shop • Ilm & Code & Eslem Nur Kalligrafie",
   nav_home:"Ana Sayfa", nav_apps:"Uygulamalar", nav_shop:"Shop", nav_account:"Hesap & Veriler", nav_privacy:"Gizlilik",
   nav_portal:"Panele Gir", nav_portfolio:"Portfolyo",
   crumb_home:"Ana Sayfa", page_title:"Shop",
@@ -594,7 +616,7 @@ tr:{
   to_top:"Yukarı çık", prev:"Önceki ürünler", next:"Sonraki ürünler", dot:"{n}. ürüne git"
 },
 en:{
-  docTitle:"Shop • Ilm & Code — Where Ilm and Code Meet",
+  docTitle:"Shop • Ilm & Code & Eslem Nur Kalligrafie",
   nav_home:"Home", nav_apps:"Apps", nav_shop:"Shop", nav_account:"Account & Data", nav_privacy:"Privacy",
   nav_portal:"Go to Panel", nav_portfolio:"Portfolio",
   crumb_home:"Home", page_title:"Shop",
@@ -617,7 +639,7 @@ en:{
   to_top:"Back to top", prev:"Previous products", next:"Next products", dot:"Go to product {n}"
 },
 de:{
-  docTitle:"Shop • Ilm & Code — Wo Ilm und Code sich treffen",
+  docTitle:"Shop • Ilm & Code & Eslem Nur Kalligrafie",
   nav_home:"Startseite", nav_apps:"Apps", nav_shop:"Shop", nav_account:"Konto & Daten", nav_privacy:"Datenschutz",
   nav_portal:"Zum Panel", nav_portfolio:"Portfolio",
   crumb_home:"Startseite", page_title:"Shop",
@@ -640,7 +662,7 @@ de:{
   to_top:"Nach oben", prev:"Vorherige Produkte", next:"Nächste Produkte", dot:"Zu Produkt {n} gehen"
 },
 fr:{
-  docTitle:"Shop • Ilm & Code — Là où l'ilm et le code se rencontrent",
+  docTitle:"Shop • Ilm & Code & Eslem Nur Kalligrafie",
   nav_home:"Accueil", nav_apps:"Applications", nav_shop:"Shop", nav_account:"Compte & données", nav_privacy:"Confidentialité",
   nav_portal:"Ouvrir le panneau", nav_portfolio:"Portfolio",
   crumb_home:"Accueil", page_title:"Shop",
@@ -663,7 +685,7 @@ fr:{
   to_top:"Haut de page", prev:"Produits précédents", next:"Produits suivants", dot:"Aller au produit {n}"
 },
 ar:{
-  docTitle:"المتجر • Ilm & Code — حيث يلتقي العلم بالكود",
+  docTitle:"المتجر • Ilm & Code و Eslem Nur Kalligrafie",
   nav_home:"الرئيسية", nav_apps:"التطبيقات", nav_shop:"المتجر", nav_account:"الحساب والبيانات", nav_privacy:"الخصوصية",
   nav_portal:"افتح اللوحة", nav_portfolio:"أعمالي",
   crumb_home:"الرئيسية", page_title:"المتجر",
